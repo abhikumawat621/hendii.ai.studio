@@ -505,6 +505,8 @@ async function startServer() {
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
+        // The hosted preview does not expose Vite's HMR WebSocket endpoint.
+        hmr: false,
       },
       appType: "spa",
     });
