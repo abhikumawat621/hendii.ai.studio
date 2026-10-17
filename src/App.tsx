@@ -7,7 +7,9 @@ import { ContactSection } from "./components/ContactSection.tsx";
 import { LeadsSection } from "./components/LeadsSection.tsx";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp.tsx";
 import { AnimatePresence, motion } from "motion/react";
-import { Heart, Globe, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+import { AboutSection } from "./components/AboutSection.tsx";
+import { ServicesSection } from "./components/ServicesSection.tsx";
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>("overview");
@@ -25,6 +27,18 @@ export function App() {
       {/* Main Tab Content with Transitions */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
         <AnimatePresence mode="wait" initial={false}>
+          {activeTab === "about" && (
+            <motion.div key="about" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
+              <AboutSection onSelectTab={setActiveTab} />
+            </motion.div>
+          )}
+
+          {activeTab === "services" && (
+            <motion.div key="services" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
+              <ServicesSection onSelectTab={setActiveTab} />
+            </motion.div>
+          )}
+
           {activeTab === "overview" && (
             <motion.div
               key="overview"

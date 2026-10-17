@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { HelpCircle, Globe, PhoneCall, Shield, Menu, X, Bot, FileSpreadsheet } from "lucide-react";
+import { HelpCircle, Globe, PhoneCall, Shield, Menu, X, Bot, FileSpreadsheet, Users, BriefcaseBusiness } from "lucide-react";
 
 interface HeaderProps {
   activeTab: string;
@@ -11,6 +11,8 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
 
   const navItems = [
     { id: "overview", label: "Overview", icon: Globe },
+    { id: "about", label: "About Us", icon: Users },
+    { id: "services", label: "Services", icon: BriefcaseBusiness },
     { id: "faq", label: "Questions & Answers", icon: HelpCircle },
     { id: "ai_tools", label: "AI Marketing Studio", icon: Bot },
     { id: "leads", label: "Client Inquiries", icon: FileSpreadsheet, isPrivate: true },
