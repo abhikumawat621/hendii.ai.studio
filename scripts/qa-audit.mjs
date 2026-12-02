@@ -111,8 +111,8 @@ for (const file of htmlFiles) {
   if (h1Count !== 1) seoWarnings.push(`${route}: found ${h1Count} <h1> tags (expected 1)`);
 
   // 4. Canonical & GTM & GSC check
-  if (!html.includes('GTM-MPVS2JZF')) seoWarnings.push(`${route}: missing GTM-MPVS2JZF`);
-  if (route === '/' && !html.includes('KD2rxHN-NX01Y9_LC0qF4SGHdu0z05oSNyQ3crQw_0Q')) {
+  if (!html.includes('GTM-53HDXJH5')) seoWarnings.push(`${route}: missing GTM-53HDXJH5`);
+  if (route === '/' && !html.includes('TFaNQ0Rd-2HhTiuvDKDCe1dewiFvs640rcMJ8N-qa5A')) {
     seoWarnings.push(`${route}: missing Search Console verification tag`);
   }
   if (!html.includes('<link rel="canonical"')) seoWarnings.push(`${route}: missing canonical tag`);

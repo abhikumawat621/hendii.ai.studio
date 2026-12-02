@@ -64,9 +64,9 @@ async function main() {
     const robots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1] || '';
     const lang = html.match(/<html[^>]*\slang="([^"]*)"/i)?.[1] || '';
     const hasViewport = /<meta\s+name="viewport"/i.test(html);
-    const hasGtmHead = html.includes('GTM-MPVS2JZF') && html.includes('googletagmanager.com/gtm.js');
-    const hasGtmBody = html.includes('googletagmanager.com/ns.html?id=GTM-MPVS2JZF');
-    const hasGsc = html.includes('KD2rxHN-NX01Y9_LC0qF4SGHdu0z05oSNyQ3crQw_0Q');
+    const hasGtmHead = html.includes('GTM-53HDXJH5') && html.includes('googletagmanager.com/gtm.js');
+    const hasGtmBody = html.includes('googletagmanager.com/ns.html?id=GTM-53HDXJH5');
+    const hasGsc = html.includes('TFaNQ0Rd-2HhTiuvDKDCe1dewiFvs640rcMJ8N-qa5A');
 
     // OG & Twitter
     const ogTitle = html.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i)?.[1] || '';

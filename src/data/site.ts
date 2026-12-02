@@ -13,8 +13,8 @@ export const SITE = {
   baseCity: 'Jaipur',
   region: 'Rajasthan',
   country: 'India',
-  gtmId: 'GTM-MPVS2JZF',
-  gscVerification: 'KD2rxHN-NX01Y9_LC0qF4SGHdu0z05oSNyQ3crQw_0Q',
+  gtmId: 'GTM-53HDXJH5',
+  gscVerification: 'TFaNQ0Rd-2HhTiuvDKDCe1dewiFvs640rcMJ8N-qa5A',
   lastUpdated: '2026-11-30',
   lastUpdatedHuman: 'November 30, 2026',
   // TODO: add real Hendii social URLs (Instagram, LinkedIn, X, YouTube, GBP) to sameAs once verified
