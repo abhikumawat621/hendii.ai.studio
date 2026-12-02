@@ -1,0 +1,21 @@
+---
+interface Props {
+  label?: string;
+  question: string;
+  answer: string;
+}
+
+const { label = 'Quick Answer', question, answer } = Astro.props;
+---
+
+<aside
+  aria-label={question}
+  class="my-6 rounded-2xl border border-[#DDD6FE] bg-[#F5F3FF]/80 p-5 sm:p-6 shadow-sm"
+>
+  <div class="flex items-center gap-2 mb-2">
+    <span class="w-2 h-2 rounded-full bg-[#6D28D9]" aria-hidden="true"></span>
+    <span class="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">{label}</span>
+  </div>
+  <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">{question}</h2>
+  <p class="text-sm sm:text-base text-slate-700 leading-relaxed m-0">{answer}</p>
+</aside>

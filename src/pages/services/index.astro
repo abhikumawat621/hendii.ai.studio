@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_SERVICES } from '@/data/services';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+];
+
+const categories = ['SEO', 'Paid Ads', 'Web & Content', 'AI & Automation'] as const;
+
+const hubFaqs = [
+  {
+    question: 'Can I hire you for one service alone, or do I need a monthly bundle?',
+    answer:
+      'You can hire me for any single service—whether that is only Technical SEO, only Local Google Maps SEO, only a new website build, or only Meta Ads—or combine services into one coordinated plan.',
+  },
+  {
+    question: 'Who will actually work on these 13 services?',
+    answer:
+      'I handle every service personally. I limit active client capacity so your campaigns, website code, and SEO deliverables receive direct 1-on-1 execution rather than agency handoffs.',
+  },
+  {
+    question: 'How do I decide which service my business needs first?',
+    answer:
+      'If you have no fast website or your current site fails Core Web Vitals, start with Website Development or Technical SEO. If you want inquiries this week, start with Meta Ads or Google Ads. If you want compounding free local calls, start with Local SEO & SEO Services.',
+  },
+  {
+    question: 'Do you work with businesses outside Jaipur and Rajasthan?',
+    answer:
+      'Yes—while Jaipur is my base and I serve cities across Rajasthan closely, I work remotely with startups, D2C brands, and SMEs across India.',
+  },
+  {
+    question: 'How can I get a custom scope and price quote?',
+    answer:
+      'Check my Packages page or request a Free SEO Audit / Book a Call so I can inspect your current setup and recommend an exact scope.',
+  },
+];
+---
+
+<BaseLayout
+  title="Digital Marketing, SEO & Web Services | Hendii Jaipur"
+  description="Explore 13 specialized services handled 1-on-1 by Hendii in Jaipur: SEO, Local Maps, Technical and Ecommerce SEO, Meta and Google Ads, Websites, and AI Flows."
+  ogImage="/images/og/services-hub.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(hubFaqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        13 Dedicated Services • Solo Specialist Execution
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Digital Marketing, SEO, Web &amp; AI Services Handled Directly by Me
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        Instead of cramming everything onto one vague summary page, every core capability has its own deep guide detailing deliverables, my 5-step execution plan, tools used, and honest timelines.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 13 Specialized Services</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <AnswerBlock
+        label="Services Overview"
+        question="What services does Hendii offer to businesses in Rajasthan and India?"
+        answer="I provide 13 core digital growth services across four pillars: Organic Search (SEO, Local SEO, Technical SEO, Ecommerce SEO), Paid & Social Growth (Meta Ads, Google Ads PPC, Social Media Management), Web & Creative (Website Development, Content Marketing, Branding & Creatives), and AI Systems (AI Marketing Automation, Email & WhatsApp Marketing, AI Video & Reels)."
+      />
+
+      {categories.map((cat) => {
+        const items = ALL_SERVICES.filter((s) => s.category === cat);
+        return (
+          <div class="space-y-6">
+            <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+              <h2 class="text-2xl font-extrabold text-slate-900">{cat} Services</h2>
+              <span class="text-xs font-bold text-[#6D28D9]">{items.length} Dedicated Pages</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {items.map((srv) => (
+                <a
+                  href={`/services/${srv.slug}/`}
+                  class="card-3d-surface tilt-card rounded-3xl overflow-hidden flex flex-col justify-between group"
+                >
+                  <div>
+                    <img
+                      src={`/images/services/${srv.slug}.webp`}
+                      srcset={`/images/services/${srv.slug}-480w.webp 480w, /images/services/${srv.slug}.webp 960w`}
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      alt={`${srv.shortTitle} by Hendii`}
+                      width="960"
+                      height="560"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-44 object-cover border-b border-slate-100"
+                    />
+                    <div class="p-6 space-y-2.5">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-bold">
+                        {srv.heroBadge}
+                      </span>
+                      <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#6D28D9] transition">
+                        {srv.title}
+                      </h3>
+                      <p class="text-sm text-slate-600 leading-relaxed">{srv.heroSubheadline}</p>
+                    </div>
+                  </div>
+                  <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-bold text-[#6D28D9]">
+                    <span>Explore full deliverables</span>
+                    <span>→</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={hubFaqs} heading="Questions About My Services" />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

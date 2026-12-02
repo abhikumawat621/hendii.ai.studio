@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Terms & Conditions', url: '/terms-and-conditions/' },
+];
+---
+
+<BaseLayout
+  title="Terms & Conditions | Freelance Scope | Hendii Jaipur"
+  description="Read transparent freelance terms and conditions covering website development, Technical SEO, Meta Ads, Google Ads, billing milestones, and AI work by Hendii."
+  ogImage="/images/og/legal.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-12 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Terms &amp; Conditions</h1>
+      <p class="text-sm text-slate-600">Last updated: {SITE.lastUpdatedHuman} • Independent Freelance Practice: Hendii</p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 hendii-prose">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing <strong>https://hendii.com/</strong> or engaging <strong>Hendii</strong> for digital marketing, SEO, website development, paid advertising management, or automation consulting, you agree to these Terms &amp; Conditions along with the specific written scope confirmed via email or WhatsApp prior to project kickoff.
+      </p>
+
+      <h2>2. Nature of Freelance Relationship</h2>
+      <p>
+        Hendii operates as an independent solo freelancer based in Jaipur, Rajasthan, India. All project deliverables, strategy calls, and optimizations are performed directly by me within the mutually agreed scope, timeline, and revision limits.
+      </p>
+
+      <h2>3. Client Ownership &amp; Third-Party Accounts</h2>
+      <ul>
+        <li><strong>Domains, Hosting &amp; Ad Accounts:</strong> You are responsible for registering and paying directly for your own domain name, web hosting, SSL/CDN services, WhatsApp Business API BSP subscriptions, and Meta/Google ad spend inside accounts owned by you.</li>
+        <li><strong>Work Deliverables:</strong> Upon full milestone payment for custom website builds, creative kits, or written content, full ownership and rights transfer to you (excluding third-party open-source or licensed fonts/plugins governed by their respective licenses).</li>
+      </ul>
+
+      <h2>4. Project Scope, Client Inputs &amp; Timelines</h2>
+      <p>
+        Estimated timelines (such as 5–10 working days for business websites or 48 hours for ad launch) begin only after receipt of the agreed advance payment, required account permissions, and essential business information/assets from you. Delays in client feedback or content approvals shift target delivery dates proportionally. Requests outside the confirmed scope are quoted transparently before execution.
+      </p>
+
+      <h2>5. Payment Terms</h2>
+      <ul>
+        <li><strong>One-Time Projects:</strong> Generally structured as 50% advance to reserve schedule capacity and begin work, with the remaining 50% payable upon staging review prior to live domain launch or final file handover.</li>
+        <li><strong>Monthly Retainers:</strong> Billed monthly in advance. Monthly retainers run month-to-month without mandatory long-term lock-ins; either party may choose not to renew with prior notice before the next billing cycle.</li>
+      </ul>
+
+      <h2>6. Platform Policies &amp; No Guaranteed Rankings/ROAS</h2>
+      <p>
+        I follow white-hat Google Search Central guidelines and Meta/Google advertising policies. Because search ranking algorithms, ad auction costs, competitor bids, and platform review systems are controlled independently by Google, Meta, and AI engines, no ethical specialist can guarantee fixed #1 search positions or guaranteed sales/ROAS figures.
+      </p>
+
+      <h2>7. Confidentiality, Revisions &amp; Client Responsibilities</h2>
+      <ul>
+        <li><strong>Mutual Confidentiality:</strong> Business pricing, unreleased campaigns, customer data, and analytics shared during discovery or active work stay strictly confidential and are never shared with competitors or unauthorized third parties.</li>
+        <li><strong>Reasonable Revisions:</strong> Website and creative builds include 2–3 structured feedback rounds per milestone so projects stay focused and ship on schedule without endless scope drift. Major post-approval layout changes are scoped separately in writing.</li>
+        <li><strong>Lawful Business Content:</strong> You confirm that all logos, photos, product descriptions, medical/educational claims, and offers you provide for publication or ads comply with Indian law and advertising standards.</li>
+        <li><strong>Timely Account &amp; Asset Access:</strong> Smooth execution requires timely user-role invitations (Search Console, GA4, WordPress/Shopify, Meta/Google Ads) and review confirmations within reasonable turnaround windows.</li>
+      </ul>
+
+      <h2>8. Intellectual Property &amp; Portfolio Rights</h2>
+      <p>
+        Upon final payment for custom website builds, copywriting, or visual assets, full ownership transfers cleanly to you. Unless you request written confidentiality or an NDA, I reserve the right to reference completed non-confidential design/technical work only with your permission, and never publish private revenue numbers or internal lead records without explicit written approval.
+      </p>
+
+      <h2>9. Limitation of Liability &amp; Governing Law</h2>
+      <p>
+        To the maximum extent permitted by law, my total liability for any claim arising out of a project is limited to the service fees actually paid by you to Hendii for the specific active milestone or current monthly cycle. Neither party is liable for indirect lost profits or third-party platform outages (such as Meta ad account reviews, hosting downtime, or Google algorithm updates). These terms are governed by the laws of India, with jurisdiction in Jaipur, Rajasthan.
+      </p>
+
+      <h2>10. Questions &amp; Related Policies</h2>
+      <p>
+        Contact me directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.whatsappUrl}>{SITE.phone}</a> during working hours ({SITE.hours}) before starting if anything needs clarification. Clear written expectations protect both you and me throughout every project, ensuring zero billing surprises or hidden lock-ins from initial consultation to final handover. If any section of these terms is held unenforceable under applicable Indian law, the remaining terms continue in full effect across all active engagements. Please also read my <a href="/privacy-policy/">Privacy Policy</a>, <a href="/refund-policy/">Refund Policy</a>, <a href="/how-i-work/">How I Work</a> guide, and <a href="/disclaimer/">Disclaimer</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

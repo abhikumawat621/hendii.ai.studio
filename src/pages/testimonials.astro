@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Testimonials', url: '/testimonials/' },
+];
+
+// TODO: add verified client review cards & approved quotes from Google Business Profile once published
+const trustProofPillars = [
+  {
+    tag: 'Pillar 01 • Live Audit First',
+    title: 'Evaluate My Real Thinking Before Any Payment',
+    detail:
+      'Request a Free Manual SEO Audit of your website or Google Maps profile—see real technical, speed, and conversion fixes in writing within 24–48 hours before deciding to hire me.',
+  },
+  {
+    tag: 'Pillar 02 • Total Asset Ownership',
+    title: 'Zero Vendor Lock-In Across Any Platform',
+    detail:
+      'Your domain, hosting, Google Search Console, GA4, Google Business Profile, and Meta/Google Ads billing stay strictly under your own email and control from day one.',
+  },
+  {
+    tag: 'Pillar 03 • Verified Feedback Only',
+    title: 'Published Only With Client Consent',
+    detail:
+      'I never publish anonymous invented testimonials or fake star-rating schema. Verified Google reviews and named client stories are added only with explicit client permission.',
+  },
+];
+---
+
+<BaseLayout
+  title="Client Testimonials & Verified Reviews | Hendii Jaipur"
+  description="Verified client feedback and real review slots for Hendii solo freelance SEO, website development, and Meta Ads services in Jaipur with zero fake quotes ever."
+  ogImage="/images/og/testimonials.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        100% Authentic Only • Zero Fake Quotes
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Client Testimonials &amp; Verified Working Experience
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        I never publish invented five-star quotes or AI-generated testimonials. Verified client reviews (and Google Business Profile links) will appear here strictly as real clients grant permission.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Verified Feedback Policy</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <AnswerBlock
+        label="Trust & Schema Integrity"
+        question="How does Hendii handle client reviews and testimonial verification?"
+        answer="Many marketing websites fabricate glowing testimonials and inject fake Review schema to manipulate Google rich stars. I keep this page 100% honest: no invented quotes and no Review or AggregateRating schema appear until verified, genuine client feedback is approved and published directly."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {trustProofPillars.map((item) => (
+          <div class="card-3d-surface rounded-3xl p-6 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">{item.tag}</span>
+            <h2 class="text-base font-bold text-slate-900">{item.title}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="hendii-prose">
+        <h2>How I Earn Client Trust Before You Spend a Rupee</h2>
+        <p>
+          Rather than asking you to trust anonymous quotes, I prefer proving my approach directly on your own business before any retainer starts:
+        </p>
+        <ul>
+          <li><strong>Free Manual Audit:</strong> Request a <a href="/free-seo-audit/">Free SEO Audit</a> and see the exact issues I find on your live website or Google Business Profile.</li>
+          <li><strong>Clear Scope First:</strong> Review my <a href="/pricing/">Packages</a> and <a href="/how-i-work/">5-Step Process</a> so every deliverable is clear before payment.</li>
+          <li><strong>No Lock-In Contracts:</strong> Work with me month-to-month with full ownership of your domain, Search Console, GA4, and ad accounts.</li>
+          <li><strong>Direct Specialist Communication:</strong> Speak directly with me via WhatsApp ({SITE.phone}) or email ({SITE.email}) instead of chasing junior account coordinators.</li>
+        </ul>
+
+        <h2>What Clients Value Most When Working 1-on-1 With a Solo Freelancer</h2>
+        <p>
+          Most small business owners switching from a traditional marketing agency to a solo specialist mention three immediate differences: first, zero translation loss between what you explain on a call and what actually gets built on your website or ad account; second, practical budget efficiency because you are not paying for commercial office rent and multi-person sales overhead; and third, honest feedback whenever an idea or ad angle is not performing instead of hiding behind polished vanity reports.
+        </p>
+        <p>
+          As verified client reviews and Google Business Profile links are approved for publication, they will be added directly into the review cards above—and only then will verified `Review` schema ever be published on this site. In the meantime, feel free to explore <a href="/about/">my About page</a>, read my <a href="/blog/">practical SEO &amp; ads guides</a>, or <a href="/contact/">book a free 15-minute intro call</a> to evaluate my thinking firsthand.
+        </p>
+
+        <h2>What Real Accountability Means in Practice</h2>
+        <p>
+          Instead of hiding behind generic agency satisfaction scores, I keep every engagement grounded in verifiable habits you can observe from week one: clear written scope before work starts, staging preview links every few days during website builds, shared ownership inside your own Google Analytics 4 and Search Console accounts, and direct WhatsApp responses within working hours ({SITE.hours}).
+        </p>
+        <p>
+          If you have previously felt disappointed by a marketing vendor who stopped answering messages after collecting an advance or sent confusing automated PDFs each month, I encourage you to test my working style risk-free via a <a href="/free-seo-audit/">Free Manual SEO Audit</a> first. You will see immediately how thoroughly I inspect your website, local search footprint, and conversion path before quoting a single rupee.
+        </p>
+        <p>
+          Clients who work with me across Jaipur, Jodhpur, Udaipur, Kota, Sikar, and pan-India value practical speed, plain-language reporting, and direct ownership of every digital asset—domains, hosting, Search Console, Google Analytics 4, and Meta/Google Ad billing. Reach out anytime at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or WhatsApp <a href={SITE.whatsappUrl}>{SITE.phone}</a> during working hours ({SITE.hours}) to start an honest conversation, or check <a href="/portfolio/">my Portfolio</a>, <a href="/case-studies/">Case Studies</a>, <a href="/how-i-work/">How I Work</a>, <a href="/faq/">FAQs</a>, and <a href="/pricing/">My Packages</a> to see exact deliverables upfront before scheduling a free 15-minute introductory discovery call with me directly for your growing business anywhere in Rajasthan or India.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

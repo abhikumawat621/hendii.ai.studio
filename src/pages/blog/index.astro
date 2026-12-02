@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_BLOG_POSTS } from '@/data/blog';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+];
+
+const categories = ['All', ...Array.from(new Set(ALL_BLOG_POSTS.map((p) => p.category)))];
+---
+
+<BaseLayout
+  title="Digital Marketing, SEO & AI Growth Blog | Hendii Jaipur"
+  description="Read 12 practical, no-fluff guides written personally by Hendii on SEO pricing, Local Maps, Meta and Google Ads, Core Web Vitals, WhatsApp flows, and GEO/AEO."
+  ogImage="/images/og/blog-index.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        Written Personally by Hendii • 12 Field Guides
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Practical SEO, Paid Ads, Website &amp; AI Growth Guides
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        Zero AI fluff. Every guide here answers real questions asked by business owners across Jaipur, Rajasthan, and India—with transparent pricing, checklists, and Hinglish clarity.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 12 In-Depth Field Guides</p>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Filter articles by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-blog-filter={cat}
+            class={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              idx === 0
+                ? 'bg-[#6D28D9] text-white'
+                : 'bg-white border border-slate-200 text-slate-700 hover:border-[#6D28D9]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+      <div class="hendii-prose pt-4">
+        <h2>Why I Write Long-Form Guides Instead of Short Social Captions</h2>
+        <p>
+          Short tips on Instagram barely scratch the surface when you are deciding whether to rebuild your website, start Google Ads vs Meta Ads, or evaluate an SEO quote in Jaipur. Every guide above is written personally by me to give Indian small business owners, clinic doctors, exporters, and startup founders clear step-by-step frameworks—not generic fluff.
+        </p>
+        <p>
+          Want help applying any of these guides to your own website? Request a <a href="/free-seo-audit/">Free SEO Audit</a>, explore <a href="/services/">my 13 core services</a>, or test my <a href="/resources/">free Strategy &amp; Prompt Generator</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <AnswerBlock
+        label="Editorial Standard"
+        question="What will you learn from Hendii’s blog?"
+        answer="My articles break down realistic SEO pricing in Jaipur, Freelancer versus Agency trade-offs, Google Business Profile checklists, Click-to-WhatsApp Meta Ads, Core Web Vitals fixes, DPDP-safe WhatsApp automation, and GEO or AEO visibility—written personally in plain language so business owners can apply every step immediately."
+      />
+
+      <div id="blog-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {ALL_BLOG_POSTS.map((post) => (
+          <article
+            data-post-category={post.category}
+            class="card-3d-surface tilt-card rounded-3xl overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <a href={`/blog/${post.slug}/`} class="block">
+                <img
+                  src={`/images/blog/${post.slug}.webp`}
+                  srcset={`/images/blog/${post.slug}-480w.webp 480w, /images/blog/${post.slug}.webp 960w`}
+                  sizes="(max-width: 768px) 100vw, 380px"
+                  alt={post.title}
+                  width="960"
+                  height="560"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-44 object-cover border-b border-slate-100"
+                />
+              </a>
+              <div class="p-6 space-y-3">
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] font-bold">
+                    {post.category}
+                  </span>
+                  <span>{post.readTime}</span>
+                </div>
+                <h2 class="text-lg font-bold text-slate-900 leading-snug">
+                  <a href={`/blog/${post.slug}/`} class="hover:text-[#6D28D9] transition">
+                    {post.title}
+                  </a>
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">{post.metaDescription}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 text-xs">
+              <span class="text-slate-500">Updated {post.updatedDate}</span>
+              <a href={`/blog/${post.slug}/`} class="font-bold text-[#6D28D9] hover:underline">
+                Read guide →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="hendii-prose pt-4">
+        <h2>Why I Write Long-Form Guides Instead of Short Social Captions</h2>
+        <p>
+          Short tips on Instagram barely scratch the surface when you are deciding whether to rebuild your website, start Google Ads vs Meta Ads, or evaluate an SEO quote in Jaipur. Every guide above is written personally by me to give Indian small business owners, clinic doctors, exporters, and startup founders clear step-by-step frameworks—not generic fluff.
+        </p>
+        <p>
+          Want help applying any of these guides to your own website? Request a <a href="/free-seo-audit/">Free SEO Audit</a>, explore <a href="/services/">my 13 core services</a>, or test my <a href="/resources/">free Strategy &amp; Prompt Generator</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-post-category]');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.blogFilter || 'All';
+      buttons.forEach((b) => {
+        b.className =
+          b === btn
+            ? 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-[#6D28D9] text-white'
+            : 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white border border-slate-200 text-slate-700 hover:border-[#6D28D9]';
+      });
+      cards.forEach((c) => {
+        const match = target === 'All' || c.dataset.postCategory === target;
+        c.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>

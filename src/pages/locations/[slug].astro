@@ -1,0 +1,228 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_LOCATIONS, getLocationBySlug, type LocationData } from '@/data/locations';
+import { getServiceBySlug } from '@/data/services';
+import { SITE, buildWhatsAppLink } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+export function getStaticPaths() {
+  return ALL_LOCATIONS.map((location) => ({
+    params: { slug: location.slug },
+    props: { location },
+  }));
+}
+
+interface Props {
+  location: LocationData;
+}
+
+const { location } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Locations', url: '/locations/' },
+  { name: location.city, url: `/locations/${location.slug}/` },
+];
+
+const recommendedServiceObjs = location.recommendedServices
+  .map((s) => getServiceBySlug(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const nearbyCityObjs = location.nearbyCities
+  .map((c) => getLocationBySlug(c))
+  .filter((x): x is LocationData => Boolean(x));
+
+const localServiceSchema = {
+  '@type': 'Service',
+  name: `Digital Marketing & SEO Freelancer in ${location.city}, Rajasthan`,
+  description: location.metaDescription,
+  url: `${SITE.url}/locations/${location.slug}/`,
+  provider: { '@id': `${SITE.url}/#person` },
+  areaServed: {
+    '@type': 'City',
+    name: location.city,
+    containedInPlace: { '@type': 'State', name: 'Rajasthan' },
+  },
+};
+
+const waUrl = buildWhatsAppLink(
+  `Hi Hendii! I run a business in ${location.city}, Rajasthan and want to discuss SEO, a website, or paid ads.`
+);
+---
+
+<BaseLayout
+  title={location.metaTitle}
+  description={location.metaDescription}
+  ogImage={`/images/og/location-${location.slug}.png`}
+  schemas={[getBreadcrumbSchema(breadcrumbs), localServiceSchema, getFAQSchema(location.faqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+            {location.city}, Rajasthan • {location.nickname}
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            {location.heroHeadline}
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            {location.heroSubheadline}
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="/free-seo-audit/" class="px-6 py-3.5 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-sm font-bold transition">
+              Get Your Free {location.city} SEO Audit
+            </a>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3.5 rounded-2xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-bold transition"
+            >
+              WhatsApp Me Directly
+            </a>
+          </div>
+          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 1-on-1 Freelancer Execution</p>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src={`/images/locations/${location.slug}.webp`}
+            srcset={`/images/locations/${location.slug}-480w.webp 480w, /images/locations/${location.slug}.webp 960w`}
+            sizes="(max-width: 1024px) 100vw, 480px"
+            alt={`Digital marketing and SEO services in ${location.city}, Rajasthan`}
+            width="960"
+            height="560"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto rounded-3xl border border-slate-200 shadow-xl"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label={`${location.city} Overview`}
+        question={location.answerBlockQuestion}
+        answer={location.answerBlockText}
+      />
+
+      <div class="hendii-prose">
+        <h2>Understanding {location.city}’s Local Market &amp; Business Landscape</h2>
+        {location.localEconomyParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>How Buyers Search Online in {location.city}</h2>
+        {location.searchBehaviorParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h3>Key Commercial Hubs &amp; Corridors I Target in {location.city}</h3>
+        <ul>
+          {location.commercialHubs.map((hub) => (
+            <li>{hub}</li>
+          ))}
+        </ul>
+
+        <h3>Top {location.city} Industries I Serve</h3>
+        <ul>
+          {location.keyIndustries.map((ind) => (
+            <li>{ind}</li>
+          ))}
+        </ul>
+
+        <h2>My Digital Growth Strategy for {location.city} Businesses</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {location.strategicPillars.map((pillar) => (
+          <div class="card-3d-surface rounded-2xl p-6 space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{pillar.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{pillar.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="hendii-prose">
+        <h2>Real {location.city} Search Queries Buyers Type</h2>
+        <p>
+          When planning local SEO pages, Google Business Profile categories, and Google/Meta Ads for {location.city}, I map high-intent English and Hinglish searches such as:
+        </p>
+        <ul>
+          {location.localSearchQueries.map((q) => (
+            <li><code>{q}</code></li>
+          ))}
+        </ul>
+
+        <h2>{location.hinglishHeading}</h2>
+        <p>{location.hinglishParagraph}</p>
+
+        <h2>Why Work With Hendii From {location.city}?</h2>
+        {location.whyHendiiHereParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>How Onboarding &amp; Remote Collaboration Work for {location.city} Clients</h2>
+        <p>
+          You do not need a local agency sitting in a glass office charging double to cover commercial rent. When you work with me from {location.city}, my workflow stays simple and fast:
+        </p>
+        <ul>
+          <li><strong>Step 1 — Free {location.city} Baseline Audit:</strong> Send me your website or Google Business Profile on WhatsApp ({SITE.phone}). Within 24–48 hours, I inspect how your listing compares against top {location.city} competitors.</li>
+          <li><strong>Step 2 — Plain-Language Scope &amp; Account Ownership:</strong> I confirm deliverables, timeline, and fee transparently in writing, keeping your domain, hosting, Search Console, and ad billing 100% in your own accounts.</li>
+          <li><strong>Step 3 — Direct Weekly Execution:</strong> I build your pages, local SEO signals, or Meta/Google Ad funnels directly and share weekly progress updates on WhatsApp and Google Meet.</li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Recommended Services for {location.city}</h3>
+          <ul class="space-y-2 text-sm">
+            {recommendedServiceObjs.map((srv) => (
+              <li>
+                <a href={`/services/${srv.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                  {srv.shortTitle} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Other Rajasthan Hubs I Serve</h3>
+          <ul class="space-y-2 text-sm">
+            {nearbyCityObjs.map((cityObj) => (
+              <li>
+                <a href={`/locations/${cityObj.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                  Digital Marketing in {cityObj.city} →
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/locations/" class="text-slate-700 font-semibold hover:text-[#6D28D9]">
+                All 9 Rajasthan Cities →
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={location.faqs} heading={`${location.city} Digital Marketing FAQs`} />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner
+        heading={`Ready to Grow Your ${location.city} Business?`}
+        description={`Message me directly on WhatsApp or book a free call—let’s build a practical SEO, website, or ads plan tailored to ${location.city}.`}
+      />
+    </div>
+  </div>
+</BaseLayout>

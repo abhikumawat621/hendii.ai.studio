@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light only;
+    --font-heading: 'Outfit', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+    --color-bg: #ffffff;
+    --color-surface: #f8fafc;
+    --color-tint: #ede9fe;
+    --color-accent: #6d28d9;
+    --color-accent-hover: #7c3aed;
+    --color-accent-dark: #4c1d95;
+    --color-text: #0f172a;
+    --color-body: #334155;
+    --color-muted: #475569;
+    --color-border: #e2e8f0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    overflow-x: hidden;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft subtle architectural dot grid for white theme */
+.hendii-dot-grid {
+  background-image: radial-gradient(rgba(109, 40, 217, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hendii-soft-mesh {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(237, 233, 254, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(221, 214, 254, 0.65) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(245, 243, 255, 0.85) 0%, transparent 50%);
+}
+
+/* Layered 3D depth cards & tilt surfaces */
+.card-3d-surface {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 28px -8px rgba(109, 40, 217, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-3d-surface:hover {
+  border-color: #c4b5fd;
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.05),
+    0 22px 44px -12px rgba(109, 40, 217, 0.18);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* Progress scroll bar */
+#scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Marquee animation (transform only, 60fps) */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Floating CSS 3D object keyframes (transform only) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Split-text word reveal keeps text visible in DOM even if JS fails */
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Custom desktop cursor (hidden on touch/reduced motion) */
+.custom-cursor-dot,
+.custom-cursor-ring {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Page transition curtain (never hides content if JS is off) */
+.page-transition-overlay {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .animate-float-slow {
+    animation: none !important;
+  }
+  .card-3d-surface {
+    transition: none !important;
+  }
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Clean prose styling for long-form guides & blog articles */
+.hendii-prose h2 {
+  font-size: 1.625rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.875rem;
+  color: #0f172a;
+}
+
+.hendii-prose h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
+  color: #1e293b;
+}
+
+.hendii-prose p {
+  margin-bottom: 1.125rem;
+  color: #334155;
+}
+
+.hendii-prose ul,
+.hendii-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.35rem;
+  color: #334155;
+}
+
+.hendii-prose ul {
+  list-style-type: disc;
+}
+
+.hendii-prose ol {
+  list-style-type: decimal;
+}
+
+.hendii-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.hendii-prose a {
+  color: #6d28d9;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hendii-prose a:hover {
+  color: #4c1d95;
+}
+
+.hendii-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.925rem;
+}
+
+.hendii-prose th,
+.hendii-prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.hendii-prose th {
+  background-color: #f5f3ff;
+  color: #0f172a;
+  font-weight: 700;
+}

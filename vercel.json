@@ -1,0 +1,37 @@
+{
+  "trailingSlash": true,
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/overview", "destination": "/", "permanent": true },
+    { "source": "/ai-tools", "destination": "/resources/", "permanent": true },
+    { "source": "/ai_tools", "destination": "/resources/", "permanent": true },
+    { "source": "/ai-marketing-studio", "destination": "/resources/", "permanent": true },
+    { "source": "/faqs", "destination": "/faq/", "permanent": true },
+    { "source": "/seo", "destination": "/services/seo-services/", "permanent": true },
+    { "source": "/local-seo", "destination": "/services/local-seo/", "permanent": true },
+    { "source": "/meta-ads", "destination": "/services/meta-ads-management/", "permanent": true },
+    { "source": "/google-ads", "destination": "/services/google-ads-ppc/", "permanent": true },
+    { "source": "/web-development", "destination": "/services/website-development/", "permanent": true },
+    { "source": "/audit", "destination": "/free-seo-audit/", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy/", "permanent": true },
+    { "source": "/terms", "destination": "/terms-and-conditions/", "permanent": true },
+    { "source": "/refund", "destination": "/refund-policy/", "permanent": true },
+    { "source": "/html-sitemap", "destination": "/sitemap/", "permanent": true },
+    { "source": "/html-sitemap/", "destination": "/sitemap/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
+      ]
+    }
+  ]
+}

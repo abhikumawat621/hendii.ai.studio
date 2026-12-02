@@ -1,0 +1,38 @@
+# Apache / cPanel Routing, 301 Redirects & Caching for hendii.com
+RewriteEngine On
+
+# Force HTTPS & non-www (canonical https://hendii.com/)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.hendii\.com$ [NC]
+RewriteRule ^ https://hendii.com%{REQUEST_URI} [L,R=301]
+
+# Custom 404
+ErrorDocument 404 /404.html
+
+# Legacy URL 301 Redirects
+Redirect 301 /overview /
+Redirect 301 /ai-tools /resources/
+Redirect 301 /ai_tools /resources/
+Redirect 301 /ai-marketing-studio /resources/
+Redirect 301 /faqs /faq/
+Redirect 301 /seo /services/seo-services/
+Redirect 301 /local-seo /services/local-seo/
+Redirect 301 /meta-ads /services/meta-ads-management/
+Redirect 301 /google-ads /services/google-ads-ppc/
+Redirect 301 /web-development /services/website-development/
+Redirect 301 /audit /free-seo-audit/
+Redirect 301 /privacy /privacy-policy/
+Redirect 301 /terms /terms-and-conditions/
+Redirect 301 /refund /refund-policy/
+Redirect 301 /html-sitemap /sitemap/
+Redirect 301 /html-sitemap/ /sitemap/
+
+# Cache static assets cleanly
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

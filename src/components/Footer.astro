@@ -1,0 +1,113 @@
+---
+import HendiiLogo from './HendiiLogo.astro';
+import { SITE } from '@/data/site';
+---
+
+<footer class="bg-slate-50 border-t border-slate-200 pt-16 pb-12 text-slate-600">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <!-- Brand Summary -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" aria-label="Hendii Digital Marketing Home" class="inline-block">
+          <HendiiLogo compact />
+        </a>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
+          Independent Digital Marketer &amp; SEO Freelancer
+        </p>
+        <p class="text-sm text-slate-600 leading-relaxed max-w-sm">
+          I work directly 1-on-1 with business owners in Jaipur, across Rajasthan, and throughout India to build fast SEO-friendly websites, rank on Google, and run ROI-focused Meta &amp; Google Ads.
+        </p>
+        <div class="space-y-1.5 text-sm text-slate-700 pt-1">
+          <p><strong class="text-slate-900">Base:</strong> Jaipur, Rajasthan, India</p>
+          <p><strong class="text-slate-900">Hours:</strong> {SITE.hours}</p>
+          <p>
+            <strong class="text-slate-900">Phone / WhatsApp:</strong>{' '}
+            <a href={`tel:${SITE.phone.replace(/\s+/g, '')}`} class="text-[#6D28D9] font-semibold hover:underline">
+              {SITE.phone}
+            </a>
+          </p>
+          <p>
+            <strong class="text-slate-900">Email:</strong>{' '}
+            <a href={`mailto:${SITE.email}`} class="text-[#6D28D9] font-semibold hover:underline">
+              {SITE.email}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Core Services -->
+      <div class="lg:col-span-3 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">Core Services</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/services/seo-services/" class="hover:text-[#6D28D9] transition">SEO Services</a></li>
+          <li><a href="/services/local-seo/" class="hover:text-[#6D28D9] transition">Local SEO &amp; Google Maps</a></li>
+          <li><a href="/services/technical-seo/" class="hover:text-[#6D28D9] transition">Technical SEO</a></li>
+          <li><a href="/services/ecommerce-seo/" class="hover:text-[#6D28D9] transition">Ecommerce SEO</a></li>
+          <li><a href="/services/meta-ads-management/" class="hover:text-[#6D28D9] transition">Meta Ads Management</a></li>
+          <li><a href="/services/google-ads-ppc/" class="hover:text-[#6D28D9] transition">Google Ads (PPC)</a></li>
+          <li><a href="/services/website-development/" class="hover:text-[#6D28D9] transition">Website Development</a></li>
+          <li><a href="/services/ai-marketing-automation/" class="hover:text-[#6D28D9] transition">AI Marketing Automation</a></li>
+          <li><a href="/services/" class="font-semibold text-[#6D28D9] hover:underline">View All 13 Services →</a></li>
+        </ul>
+      </div>
+
+      <!-- Explore & Locations -->
+      <div class="lg:col-span-3 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">Explore &amp; Rajasthan</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/about/" class="hover:text-[#6D28D9] transition">About Me (Freelancer Story)</a></li>
+          <li><a href="/how-i-work/" class="hover:text-[#6D28D9] transition">How I Work</a></li>
+          <li><a href="/pricing/" class="hover:text-[#6D28D9] transition">My Packages &amp; Pricing</a></li>
+          <li><a href="/free-seo-audit/" class="hover:text-[#6D28D9] transition">Free SEO Audit</a></li>
+          <li><a href="/industries/" class="hover:text-[#6D28D9] transition">Industries I Serve</a></li>
+          <li><a href="/locations/" class="hover:text-[#6D28D9] transition">Rajasthan Locations Hub</a></li>
+          <li><a href="/locations/jaipur/" class="hover:text-[#6D28D9] transition">Jaipur Digital Marketing &amp; SEO</a></li>
+          <li><a href="/resources/" class="hover:text-[#6D28D9] transition">Resources &amp; Strategy Tool</a></li>
+          <li><a href="/blog/" class="hover:text-[#6D28D9] transition">Blog &amp; Guides</a></li>
+        </ul>
+      </div>
+
+      <!-- Work With Me & Socials -->
+      <div class="lg:col-span-2 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">Connect Directly</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/contact/" class="hover:text-[#6D28D9] transition font-semibold text-slate-900">Book a Free Call</a></li>
+          <li>
+            <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#15803D] font-semibold hover:underline">
+              WhatsApp Me →
+            </a>
+          </li>
+          <li><a href="/portfolio/" class="hover:text-[#6D28D9] transition">Portfolio</a></li>
+          <li><a href="/case-studies/" class="hover:text-[#6D28D9] transition">Case Studies</a></li>
+          <li><a href="/testimonials/" class="hover:text-[#6D28D9] transition">Testimonials</a></li>
+          <li><a href="/faq/" class="hover:text-[#6D28D9] transition">FAQs (30+ Answers)</a></li>
+        </ul>
+        {/* TODO: render verified Hendii social profile links from SITE.socialProfiles once real URLs are added */}
+        <div class="pt-2 text-xs text-slate-600">
+          <p class="font-semibold text-slate-800">Working Hours:</p>
+          <p>{SITE.hours}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal & Crawl Bar -->
+    <div class="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <p>© 2026 Hendii. Independent Freelance Digital Marketing &amp; SEO Specialist. All rights reserved.</p>
+      <nav aria-label="Legal and utility links" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="/privacy-policy/" class="hover:text-[#6D28D9] transition">Privacy Policy</a>
+        <span aria-hidden="true">•</span>
+        <a href="/terms-and-conditions/" class="hover:text-[#6D28D9] transition">Terms &amp; Conditions</a>
+        <span aria-hidden="true">•</span>
+        <a href="/refund-policy/" class="hover:text-[#6D28D9] transition">Refund Policy</a>
+        <span aria-hidden="true">•</span>
+        <a href="/disclaimer/" class="hover:text-[#6D28D9] transition">Disclaimer</a>
+        <span aria-hidden="true">•</span>
+        <a href="/sitemap/" class="hover:text-[#6D28D9] transition">HTML Sitemap</a>
+        <span aria-hidden="true">•</span>
+        <a href="/sitemap.xml" class="hover:text-[#6D28D9] transition">XML Sitemap</a>
+        <span aria-hidden="true">•</span>
+        <a href="/llms.txt" class="hover:text-[#6D28D9] transition">llms.txt</a>
+      </nav>
+    </div>
+  </div>
+</footer>

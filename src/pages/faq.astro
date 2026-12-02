@@ -1,0 +1,185 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_FAQS } from '@/data/faqs';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'FAQs', url: '/faq/' },
+];
+
+const categories = [
+  { id: 'all', label: 'All Questions (32)' },
+  { id: 'working', label: 'Working With Me' },
+  { id: 'website', label: 'Website Development' },
+  { id: 'seo', label: 'SEO & Google Maps' },
+  { id: 'ads', label: 'Meta & Google Ads' },
+  { id: 'ai-whatsapp', label: 'AI & WhatsApp' },
+  { id: 'pricing', label: 'Pricing & Scope' },
+];
+---
+
+<BaseLayout
+  title="30+ Digital Marketing, SEO & Website FAQs | Hendii"
+  description="Clear English and Hindi answers to 32 questions about working 1-on-1 with Hendii, SEO timelines, Google Maps, Meta Ads, WhatsApp workflows, and pricing scope."
+  ogImage="/images/og/faq.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(ALL_FAQS)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-12 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 text-center">
+      <div class="flex justify-center">
+        <Breadcrumbs items={breadcrumbs} />
+      </div>
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        Bilingual Help Center • English + हिंदी / Hinglish
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+        Frequently Asked Questions About SEO, Websites, Ads &amp; Working With Me
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        Every question a business owner in Rajasthan or India asks before starting—answered honestly in plain language, with zero agency jargon.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 32 Bilingual FAQs</p>
+
+      <!-- Live Search Input -->
+      <div class="max-w-xl mx-auto pt-2">
+        <label for="faq-search-input" class="sr-only">Search frequently asked questions</label>
+        <input
+          id="faq-search-input"
+          type="search"
+          placeholder="Search questions (e.g. SEO, Jaipur, Meta Ads, WhatsApp, price)..."
+          class="w-full rounded-2xl border border-slate-300 bg-white px-5 py-3.5 text-sm text-slate-900 shadow-sm focus:border-[#6D28D9] focus:outline-none"
+        />
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-2" role="group" aria-label="Filter FAQs by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-faq-cat={cat.id}
+            class={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              idx === 0
+                ? 'bg-[#6D28D9] text-white'
+                : 'bg-white border border-slate-200 text-slate-700 hover:border-[#6D28D9]'
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <AnswerBlock
+        label="Quick Summary"
+        question="What is the quickest way to get a business-specific question answered by Hendii?"
+        answer="Browse the 32 grouped answers below by category, or send your exact business question straight to my WhatsApp (+91 9782546371). I answer personally Monday through Saturday between 9:00 AM and 8:00 PM IST in plain English or Hindi without routing you through coordinators."
+      />
+
+      <div id="faq-list" class="space-y-4">
+        {ALL_FAQS.map((faq, idx) => (
+          <details
+            data-faq-item
+            data-category={faq.category}
+            data-search={`${faq.question} ${faq.questionHindi || ''} ${faq.answer} ${(faq.points || []).join(' ')}`.toLowerCase()}
+            open={idx < 2}
+            class="group rounded-2xl border border-slate-200 bg-white open:border-[#C4B5FD] open:shadow-lg open:shadow-violet-950/5 transition-all"
+          >
+            <summary class="flex items-start justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none select-none">
+              <div class="space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-bold">
+                  {faq.categoryLabel}
+                </span>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 group-open:text-[#6D28D9] transition leading-snug">
+                  {faq.question}
+                </h2>
+                {faq.questionHindi && (
+                  <p class="text-xs text-slate-500 font-medium">{faq.questionHindi}</p>
+                )}
+              </div>
+              <span
+                aria-hidden="true"
+                class="w-8 h-8 rounded-xl bg-slate-100 group-open:bg-[#EDE9FE] text-slate-600 group-open:text-[#6D28D9] flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-180"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </span>
+            </summary>
+
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-100 text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+              <p>{faq.answer}</p>
+              {faq.points && faq.points.length > 0 && (
+                <ul class="space-y-1.5 text-sm">
+                  {faq.points.map((pt) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-[#6D28D9] font-bold" aria-hidden="true">✓</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <div id="faq-empty-state" class="hidden rounded-3xl border border-slate-200 bg-slate-50 p-10 text-center space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">No matching FAQ found</h2>
+        <p class="text-sm text-slate-600">Ask me directly on WhatsApp and I will answer your specific business question right away.</p>
+        <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 rounded-xl bg-[#15803D] text-white text-sm font-bold">
+          WhatsApp Me ({SITE.phone})
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('faq-search-input') as HTMLInputElement | null;
+  const catButtons = document.querySelectorAll<HTMLButtonElement>('[data-faq-cat]');
+  const faqItems = document.querySelectorAll<HTMLElement>('[data-faq-item]');
+  const emptyState = document.getElementById('faq-empty-state');
+  let activeCat = 'all';
+
+  const applyFilter = () => {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+    faqItems.forEach((item) => {
+      const catMatch = activeCat === 'all' || item.dataset.category === activeCat;
+      const textMatch = !query || (item.dataset.search || '').includes(query);
+      const show = catMatch && textMatch;
+      item.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+  };
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.faqCat || 'all';
+      catButtons.forEach((b) => {
+        b.className =
+          b === btn
+            ? 'px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-[#6D28D9] text-white'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white border border-slate-200 text-slate-700 hover:border-[#6D28D9]';
+      });
+      applyFilter();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilter);
+</script>

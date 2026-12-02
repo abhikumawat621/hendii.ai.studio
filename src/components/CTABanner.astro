@@ -1,0 +1,80 @@
+---
+import { SITE } from '@/data/site';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  primaryText?: string;
+  primaryHref?: string;
+  whatsappText?: string;
+}
+
+const {
+  eyebrow = 'Work Directly With Me',
+  heading = 'Ready to Grow Your Business Without Agency Overhead?',
+  description = 'Talk directly with me—the exact specialist who will audit your website, fix your SEO, build your landing pages, or manage your Meta & Google Ads.',
+  primaryText = 'Book a Free Call',
+  primaryHref = '/contact/',
+  whatsappText = 'WhatsApp Me Directly',
+} = Astro.props;
+---
+
+<section class="py-12">
+  <div class="relative overflow-hidden rounded-3xl border border-[#DDD6FE] bg-gradient-to-br from-[#F5F3FF] via-white to-[#EDE9FE]/60 p-8 sm:p-12 shadow-xl shadow-violet-950/5">
+    <div aria-hidden="true" class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#7C3AED]/10 blur-3xl pointer-events-none"></div>
+    <div aria-hidden="true" class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#6D28D9]/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center space-y-5">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        {eyebrow}
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+        {heading}
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+        {description}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+        <a
+          href={primaryHref}
+          class="magnetic-btn px-7 py-3.5 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white font-bold text-sm shadow-lg shadow-violet-600/25 transition inline-flex items-center gap-2"
+        >
+          <span>{primaryText}</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <a
+          href="/free-seo-audit/"
+          class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#C4B5FD] text-slate-800 font-bold text-sm transition"
+        >
+          Get Your Free SEO Audit from Me
+        </a>
+
+        <a
+          href={SITE.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3.5 rounded-2xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm transition inline-flex items-center gap-2"
+        >
+          <span>{whatsappText}</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-slate-600 pt-1">
+        Direct phone:{' '}
+        <a href={`tel:${SITE.phone.replace(/\s+/g, '')}`} class="font-bold text-[#6D28D9] hover:underline">
+          {SITE.phone}
+        </a>{' '}
+        • Email:{' '}
+        <a href={`mailto:${SITE.email}`} class="font-bold text-[#6D28D9] hover:underline">
+          {SITE.email}
+        </a>{' '}
+        • {SITE.hours}
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,203 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema, getHowToSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'How I Work', url: '/how-i-work/' },
+];
+
+const processSteps = [
+  {
+    step: 'Step 01',
+    title: 'Free Discussion & Baseline Audit',
+    timing: 'Day 1–2',
+    detail:
+      'I start with a quick 15–20 minute call or WhatsApp chat about your business model, target city, and goals. I manually inspect your current website, Google Business Profile, Search Console, or ad account before quoting anything.',
+    deliverables: ['1-on-1 discovery call', 'Honest diagnosis of leaks & quick wins', 'No pushy sales pitch'],
+  },
+  {
+    step: 'Step 02',
+    title: 'Custom Strategy & Written Scope',
+    timing: 'Day 2–3',
+    detail:
+      'I send a clear plain-English scope outlining exact deliverables, keyword or campaign priorities, timeline milestones, and transparent pricing. I also confirm that everything stays in your own accounts (domain, hosting, GTM, ad billing).',
+    deliverables: ['Clear page/campaign roadmap', 'Fixed milestone or monthly fee', '100% client account ownership setup'],
+  },
+  {
+    step: 'Step 03',
+    title: 'Hands-On Build & Campaign Execution',
+    timing: 'Days 3–10 (Web/Ads) • Ongoing (SEO)',
+    detail:
+      'I personally build your website pages, implement technical SEO & schema, write copy, design ad creatives, configure Pixel/CAPI/GA4 tracking, or set up WhatsApp automation—sharing live staging previews every 2–3 days.',
+    deliverables: ['Live staging preview links', 'Tracking & schema built in', 'Direct WhatsApp progress check-ins'],
+  },
+  {
+    step: 'Step 04',
+    title: 'Quality Assurance, Speed & Tracking Checks',
+    timing: 'Pre-Launch',
+    detail:
+      'Before anything goes live or spends ad budget, I test mobile 360px–1920px responsiveness, Lighthouse Core Web Vitals, contact/WhatsApp triggers, canonical/noindex tags, and negative keywords.',
+    deliverables: ['Mobile & desktop QA', 'Lighthouse & Schema validation', 'End-to-end form & WhatsApp test'],
+  },
+  {
+    step: 'Step 05',
+    title: 'Launch, Reporting & Ongoing Optimization',
+    timing: 'Weekly / Monthly',
+    detail:
+      'Your site goes live cleanly (with Search Console sitemap submission and 301s if migrating) or your ads launch. You receive crisp weekly WhatsApp updates and honest monthly performance reviews focused on calls, leads, and ROI.',
+    deliverables: ['XML sitemap & Search Console indexing', 'Weekly WhatsApp check-ins', 'Monthly GA4 + GSC + Ads breakdown'],
+  },
+];
+
+const howToSchema = getHowToSchema({
+  name: 'How I Work With Clients on Websites, SEO, and Paid Ads',
+  description: 'My transparent 5-step solo freelance workflow from initial free audit to launch and monthly optimization.',
+  steps: processSteps.map((s) => ({ name: s.title, text: s.detail })),
+});
+
+const processFaqs = [
+  {
+    question: 'How fast can I get started with you once scope is agreed?',
+    answer:
+      'Usually within 24–48 hours of confirming scope and onboarding details. Because I do not have multi-department handoff delays, momentum starts immediately.',
+  },
+  {
+    question: 'What tools do you use to communicate and track progress?',
+    answer:
+      'WhatsApp and phone calls for fast day-to-day updates, Google Meet for strategy/screen-share reviews, and Google Search Console, GA4, plus clean Google Sheets/Looker summaries for performance reporting.',
+  },
+  {
+    question: 'What do you need from me to avoid delays?',
+    answer:
+      'Primarily timely access to your domain/hosting/ad accounts (all kept in your own ownership), honest photos of your business/products if available, and quick feedback on staging links or ad previews.',
+  },
+  {
+    question: 'Do I get to review website pages and ad creatives before they go live?',
+    answer:
+      'Always. Nothing publishes to your live domain or spends money inside your ad account without your clear approval.',
+  },
+  {
+    question: 'What happens after a one-time website project launches?',
+    answer:
+      'Every website includes post-launch technical support for bug checks and minor adjustments, plus optional ongoing SEO, Ads, or website care plans if you want continued growth.',
+  },
+];
+---
+
+<BaseLayout
+  title="How I Work | 5-Step Freelance SEO & Web Process | Hendii"
+  description="See my transparent 5-step process—from free baseline audit and clear scope to hands-on build, speed QA testing, clean launch, and weekly WhatsApp reports."
+  ogImage="/images/og/how-i-work.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs), howToSchema, getFAQSchema(processFaqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+            Transparent 5-Step Workflow
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            How I Work: Clear Milestones, Direct Updates &amp; Zero Guesswork
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Hiring a freelancer should feel calmer and clearer than hiring an agency—not chaotic. Here is the exact step-by-step system I follow on every website, SEO, Paid Ads, and AI automation project.
+          </p>
+          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 1-on-1 Freelancer Process</p>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src="/images/pages/how-i-work-blueprint.webp"
+            srcset="/images/pages/how-i-work-blueprint-480w.webp 480w, /images/pages/how-i-work-blueprint.webp 960w"
+            sizes="(max-width: 1024px) 100vw, 480px"
+            alt="Hendii 5-step freelance execution workflow blueprint"
+            width="960"
+            height="560"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Self-Drawing Scroll Timeline -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="Process Summary"
+        question="How does a project with Hendii run from start to finish?"
+        answer="Every engagement follows five structured steps: (1) a free baseline audit and discovery call, (2) a clear written scope and account ownership check, (3) hands-on build with previews every 2–3 days, (4) speed, schema, and tracking QA, and (5) clean launch with weekly WhatsApp check-ins and monthly reports."
+      />
+
+      <div id="how-i-work-timeline" class="relative pl-8 sm:pl-12 space-y-8">
+        <!-- Static track + GSAP self-drawing line -->
+        <div aria-hidden="true" class="absolute left-3 sm:left-5 top-2 bottom-2 w-0.5 bg-slate-200"></div>
+        <div id="how-i-work-timeline-line" aria-hidden="true" class="absolute left-3 sm:left-5 top-2 bottom-2 w-0.5 bg-[#6D28D9]"></div>
+
+        {processSteps.map((item, idx) => (
+          <div class="relative card-3d-surface rounded-3xl p-6 sm:p-8 space-y-4">
+            <span
+              aria-hidden="true"
+              class="absolute -left-[33px] sm:-left-[41px] top-7 w-7 h-7 rounded-full bg-[#6D28D9] text-white text-xs font-extrabold flex items-center justify-center shadow-md"
+            >
+              {idx + 1}
+            </span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">{item.step}</span>
+              <span class="px-3 py-1 rounded-full bg-[#F5F3FF] text-[#5B21B6] text-xs font-semibold">{item.timing}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">{item.title}</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{item.detail}</p>
+            <ul class="flex flex-wrap gap-2 pt-1">
+              {item.deliverables.map((d) => (
+                <li class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+                  ✓ {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <!-- Communication, Reporting & Timelines -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-2">
+          <h3 class="text-lg font-bold text-slate-900">Communication Rhythm</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Direct WhatsApp during {SITE.hours} for fast questions, plus scheduled Google Meet screen-share sessions for reviews and planning.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-2">
+          <h3 class="text-lg font-bold text-slate-900">Honest Reporting</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Every report pulls straight from your Search Console, GA4, GBP, and Ads Manager—focusing on calls, forms, WhatsApp clicks, and revenue impact.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-2">
+          <h3 class="text-lg font-bold text-slate-900">Realistic Timelines</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Websites launch in 5–10 working days; Meta/Google Ads launch in 48–72 hours; SEO builds meaningful organic momentum over 2–6 months.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={processFaqs} heading="Questions About My Process & Timelines" />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

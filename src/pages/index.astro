@@ -1,0 +1,490 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero3D from '@/components/Hero3D.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { ALL_SERVICES } from '@/data/services';
+import { ALL_LOCATIONS } from '@/data/locations';
+import { ALL_INDUSTRIES } from '@/data/industries';
+import { ALL_BLOG_POSTS } from '@/data/blog';
+import { getFAQSchema } from '@/utils/schema';
+
+const homeFaqs = [
+  {
+    question: 'Why should I hire Hendii instead of a digital marketing agency in Jaipur?',
+    questionHindi: 'जयपुर में डिजिटल मार्केटिंग एजेंसी के बजाय Hendii (फ्रीलांसर) क्यों चुनें?',
+    answer:
+      'When you hire me, you work directly 1-on-1 with the exact specialist auditing your website, optimizing your SEO, and managing your Google & Meta Ads. You skip agency overhead, junior account-manager handoffs, and slow ticket queues—getting faster execution, transparent pricing, and direct WhatsApp accountability.',
+  },
+  {
+    question: 'What digital marketing and web services do you handle personally?',
+    answer:
+      'I personally handle SEO (On-Page, Local SEO & Google Maps, Technical SEO, Ecommerce SEO), Meta Ads (Facebook & Instagram), Google Ads (PPC), Social Media Management, SEO-friendly Website Development (WordPress & Astro), Content Marketing, AI Marketing Automation, Email & WhatsApp Marketing, AI Video/Reels, and Branding/Creatives.',
+  },
+  {
+    question: 'Do you work only in Jaipur, or across Rajasthan and India?',
+    answer:
+      'I am based in Jaipur, Rajasthan, and serve businesses across Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, and remotely across all of India via WhatsApp, phone, and Google Meet.',
+  },
+  {
+    question: 'How long does it take to build a new SEO-friendly website?',
+    answer:
+      'A focused 5-to-8 page business website typically launches in 5 to 10 working days once your business details and visuals are ready. Larger ecommerce or multi-page custom builds take 10 to 18 working days.',
+  },
+  {
+    question: 'How soon do SEO and Meta/Google Ads start bringing inquiries?',
+    answer:
+      'Google Ads and Meta Ads typically go live within 48 hours of onboarding and begin generating clicks/inquiries right away. Local SEO and organic Google rankings usually build initial movement within 3–6 weeks and compound over 3–6 months.',
+  },
+  {
+    question: 'How do I start working with you?',
+    answer:
+      'Message me directly on WhatsApp (+91 9782546371), request a Free SEO Audit, or book a free 15-minute discovery call on the Contact page. I will inspect your online presence first and recommend only what genuinely fits your goals.',
+  },
+];
+
+const toolsMarquee = [
+  'Google Search Console',
+  'Google Analytics 4',
+  'Google Tag Manager',
+  'Meta Ads Manager',
+  'Meta Conversions API',
+  'Google Ads',
+  'WordPress & WooCommerce',
+  'Shopify',
+  'Astro Static Sites',
+  'Screaming Frog',
+  'Ahrefs & SEMrush',
+  'n8n & Make Automation',
+  'WhatsApp Business API',
+  'Figma & Canva',
+];
+
+const heroTitleWords = ['Digital', 'Marketing', '&', 'SEO', 'Specialist', 'in', 'Jaipur,', 'Rajasthan'];
+---
+
+<BaseLayout
+  title="Hendii | Freelance Digital Marketing & SEO Specialist Jaipur"
+  description="Hire Hendii, an independent digital marketing and SEO freelancer in Jaipur, Rajasthan. 1-on-1 SEO, websites, Meta and Google Ads, plus AI workflows in India."
+  ogImage="/images/og/home.png"
+  isHome={true}
+  schemas={[getFAQSchema(homeFaqs)]}
+>
+  <!-- 1. HERO SECTION -->
+  <section class="hendii-soft-mesh border-b border-slate-200/80 pt-10 pb-16 sm:pt-14 sm:pb-22 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#DDD6FE] shadow-sm text-xs font-bold text-[#5B21B6]">
+            <span class="w-2 h-2 rounded-full bg-[#6D28D9]" aria-hidden="true"></span>
+            <span>Independent Solo Freelancer • Jaipur, Rajasthan</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 data-split-reveal class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.08] tracking-tight">
+              <span class="block text-[#6D28D9] text-xl sm:text-2xl font-bold mb-1.5">Hi, I’m Hendii — Your 1-on-1</span>
+              {heroTitleWords.map((word) => (
+                <span class="split-word mr-[0.22em]">{word}</span>
+              ))}
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              I personally help businesses in Jaipur, across Rajasthan, and throughout India rank higher on Google &amp; AI search, launch fast SEO-friendly websites, run ROI-focused Meta &amp; Google Ads, and automate WhatsApp lead follow-ups—with zero agency middlemen.
+            </p>
+          </div>
+
+          <!-- Key Solo Freelancer Proofs -->
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-medium text-slate-800">
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
+              <span>I personally handle your project</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
+              <span>Direct WhatsApp &amp; phone access</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
+              <span>SEO + GEO/AEO + Fast Web</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
+              <span>Transparent scope, zero lock-ins</span>
+            </li>
+          </ul>
+
+          <!-- Primary Hero CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="/free-seo-audit/"
+              class="magnetic-btn px-7 py-4 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white font-bold text-sm shadow-xl shadow-violet-600/25 transition inline-flex items-center gap-2"
+            >
+              <span>Get Your Free SEO Audit from Me</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a
+              href={SITE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#15803D] text-slate-900 font-bold text-sm transition inline-flex items-center gap-2"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#15803D]" aria-hidden="true"></span>
+              <span>WhatsApp Me ({SITE.phone})</span>
+            </a>
+          </div>
+          <p class="text-xs text-slate-500">
+            Serving Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar &amp; pan-India • {SITE.hours}
+          </p>
+        </div>
+
+        <!-- Right Interactive 3D Hero -->
+        <div class="lg:col-span-6">
+          <Hero3D />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TOOLS & PLATFORMS INFINITE MARQUEE -->
+  <section aria-label="Platforms and tools I use" class="border-b border-slate-200 bg-slate-50 py-5 overflow-hidden">
+    <div class="marquee-wrapper">
+      <div class="marquee-track items-center gap-4">
+        {[...toolsMarquee, ...toolsMarquee].map((tool) => (
+          <span class="px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 whitespace-nowrap shadow-xs">
+            {tool}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GEO / AEO DIRECT ENTITY SUMMARY + SOLO ADVANTAGE -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <AnswerBlock
+        label="Who Is Hendii?"
+        question="What makes working with Hendii different from hiring a typical marketing agency?"
+        answer="Hendii is an independent digital marketing and SEO freelancer based in Jaipur, Rajasthan—not an agency. You work directly 1-on-1 with me on your SEO, Google Maps, website development, Meta Ads, Google Ads, and AI/WhatsApp automation. There are no account managers, lower overhead, faster turnaround, and honest month-to-month accountability."
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" data-reveal-group>
+        <div class="lg:col-span-5 space-y-4" data-reveal-item>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            The Freelancer Advantage
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            Why Indian Small Businesses Choose Direct 1-on-1 Execution
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Most business owners come to me frustrated after working with agencies where a senior salesperson pitched the dream, junior executives ran copy-paste checklists, and nobody answered WhatsApp when leads slowed down.
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            I keep my practice intentionally lean and solo. I limit how many active projects I take at once so your website, search rankings, and ad budget receive personal attention every single week.
+          </p>
+          <div class="pt-2">
+            <a href="/about/" class="text-sm font-bold text-[#6D28D9] hover:underline">
+              Read my full Freelancer vs Agency breakdown →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div data-reveal-item class="card-3d-surface tilt-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center font-bold">01</div>
+            <h3 class="text-lg font-bold text-slate-900">Direct Specialist Access</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Message or call me directly—the exact person auditing your site, writing your keywords, and tuning your Meta &amp; Google Ads.
+            </p>
+          </div>
+          <div data-reveal-item class="card-3d-surface tilt-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center font-bold">02</div>
+            <h3 class="text-lg font-bold text-slate-900">No Bloated Overhead</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              You never subsidize glossy agency office rent or sales layers. More of your budget goes directly into ad spend and real execution.
+            </p>
+          </div>
+          <div data-reveal-item class="card-3d-surface tilt-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center font-bold">03</div>
+            <h3 class="text-lg font-bold text-slate-900">Fast, Agile Turnarounds</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Websites typically go live in 5–10 working days and paid campaigns launch within 48 hours—without multi-week approval queues.
+            </p>
+          </div>
+          <div data-reveal-item class="card-3d-surface tilt-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center font-bold">04</div>
+            <h3 class="text-lg font-bold text-slate-900">100% Account Ownership</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Your domain, hosting, Google Analytics, Search Console, and Meta/Google Ad accounts stay permanently registered in your own name.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ALL 13 SERVICES DIRECTORY -->
+  <section class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            End-to-End Services
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+            13 Specialized Services I Handle Personally
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600">
+            Hire me for a single focused need—like Technical SEO or a website rebuild—or combine search, ads, and WhatsApp automation into one cohesive growth system.
+          </p>
+        </div>
+        <a href="/services/" class="text-sm font-bold text-[#6D28D9] hover:underline shrink-0">
+          Explore Services Hub →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal-group>
+        {ALL_SERVICES.map((srv) => (
+          <a
+            href={`/services/${srv.slug}/`}
+            data-reveal-item
+            class="card-3d-surface tilt-card rounded-2xl p-6 flex flex-col justify-between gap-4 group"
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] border border-[#DDD6FE] text-[11px] font-bold text-[#6D28D9]">
+                  {srv.category}
+                </span>
+                <span class="text-xs font-semibold text-slate-400 group-hover:text-[#6D28D9] transition">→</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#6D28D9] transition">
+                {srv.shortTitle}
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                {srv.heroSubheadline}
+              </p>
+            </div>
+            <span class="text-xs font-bold text-[#6D28D9]">View deliverables &amp; process →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SAMPLE GROWTH VISUAL & PROCESS PREVIEW (CLEARLY LABELED SAMPLE ILLUSTRATION) -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" data-reveal-group>
+        <div class="lg:col-span-6 space-y-5" data-reveal-item>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            How I Work Step by Step
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+            Clear Milestones From Free Audit to Compounding Leads
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            I follow a transparent 5-step rhythm on every project: (1) Free Discovery &amp; Baseline Audit, (2) Custom Keyword, Funnel &amp; Scope Blueprint, (3) Hands-On Website, SEO &amp; Ad Build, (4) Core Web Vitals &amp; Tracking QA, and (5) Launch &amp; Weekly Optimization.
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Whether you understand Search Console inside-out or have never opened Google Analytics before, I explain every metric in plain language and give you weekly progress updates on WhatsApp.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="/how-i-work/" class="px-5 py-3 rounded-xl bg-[#6D28D9] text-white text-sm font-bold hover:bg-[#7C3AED] transition">
+              See My Full 5-Step Process
+            </a>
+            <a href="/pricing/" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-sm font-bold transition">
+              View My Packages
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6" data-reveal-item>
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 shadow-lg space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Illustrative Growth Curve (Sample Data)</p>
+                <h3 class="text-base font-bold text-slate-900">Paid Quick-Start + Compounding Organic SEO</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">
+                Sample Model
+              </span>
+            </div>
+            <svg viewBox="0 0 520 210" class="w-full h-auto" role="img" aria-label="Sample illustrative chart showing immediate ad traffic paired with compounding SEO growth">
+              <line x1="40" y1="175" x2="500" y2="175" stroke="#CBD5E1" stroke-width="1.5" />
+              <line x1="40" y1="125" x2="500" y2="125" stroke="#E2E8F0" stroke-dasharray="4 4" />
+              <line x1="40" y1="75" x2="500" y2="75" stroke="#E2E8F0" stroke-dasharray="4 4" />
+              <line x1="40" y1="25" x2="500" y2="25" stroke="#E2E8F0" stroke-dasharray="4 4" />
+              <!-- Paid Ads steady curve -->
+              <path
+                d="M45 155 C110 112, 180 108, 260 104 C340 102, 420 98, 495 92"
+                fill="none"
+                stroke="#94A3B8"
+                stroke-width="3"
+                stroke-dasharray="6 4"
+                class="svg-line-draw"
+              />
+              <!-- Compounding SEO + Funnel curve -->
+              <path
+                d="M45 170 C120 165, 195 148, 270 118 C345 84, 420 48, 495 22"
+                fill="none"
+                stroke="#6D28D9"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                class="svg-line-draw"
+              />
+              <circle cx="495" cy="22" r="5.5" fill="#7C3AED" />
+              <text x="45" y="196" fill="#475569" font-size="11" font-family="sans-serif">Month 1</text>
+              <text x="195" y="196" fill="#475569" font-size="11" font-family="sans-serif">Month 3</text>
+              <text x="345" y="196" fill="#475569" font-size="11" font-family="sans-serif">Month 6</text>
+              <text x="455" y="196" fill="#475569" font-size="11" font-family="sans-serif">Month 9+</text>
+            </svg>
+            <p class="text-xs text-slate-600">
+              <strong class="text-slate-900">Note:</strong> Chart above is an illustrative sample model—not a guaranteed result. Paid Ads generate fast Month-1 inquiries while clean SEO compounds over 3–6+ months.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RAJASTHAN CITIES + INDUSTRIES -->
+  <section class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <!-- Locations -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+              Rajasthan &amp; Pan-India Coverage
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Dedicated Digital Marketing Strategies Across 9 Rajasthan Cities
+            </h2>
+          </div>
+          <a href="/locations/" class="text-sm font-bold text-[#6D28D9] hover:underline">
+            Explore All Locations →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-reveal-group>
+          {ALL_LOCATIONS.map((loc) => (
+            <a
+              href={`/locations/${loc.slug}/`}
+              data-reveal-item
+              class="card-3d-surface rounded-2xl p-5 flex flex-col justify-between gap-2 hover:border-[#6D28D9] transition group"
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold text-slate-900 group-hover:text-[#6D28D9]">{loc.city}</h3>
+                  <span class="text-xs text-[#6D28D9] font-semibold">Explore →</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">{loc.nickname}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Industries -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+              Industry Playbooks
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Industries I Help Grow Online
+            </h2>
+          </div>
+          <a href="/industries/" class="text-sm font-bold text-[#6D28D9] hover:underline">
+            Explore All 9 Industries →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5" data-reveal-group>
+          {ALL_INDUSTRIES.map((ind) => (
+            <a
+              href={`/industries/${ind.slug}/`}
+              data-reveal-item
+              class="rounded-2xl bg-white border border-slate-200 hover:border-[#6D28D9] p-4 text-sm font-bold text-slate-900 hover:text-[#6D28D9] transition shadow-xs"
+            >
+              {ind.name.split('(')[0].trim()}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FEATURED GUIDES FROM MY BLOG -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            Practical Guides &amp; Insights
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Latest Articles Written by Me
+          </h2>
+        </div>
+        <a href="/blog/" class="text-sm font-bold text-[#6D28D9] hover:underline">
+          Read All 12 Guides →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal-group>
+        {ALL_BLOG_POSTS.slice(0, 3).map((post) => (
+          <article data-reveal-item class="card-3d-surface rounded-2xl overflow-hidden flex flex-col justify-between">
+            <a href={`/blog/${post.slug}/`} class="block">
+              <img
+                src={`/images/blog/${post.slug}.webp`}
+                srcset={`/images/blog/${post.slug}-480w.webp 480w, /images/blog/${post.slug}.webp 960w`}
+                sizes="(max-width: 768px) 100vw, 380px"
+                alt={post.title}
+                width="960"
+                height="560"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-44 object-cover border-b border-slate-100"
+              />
+            </a>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                  <span class="font-bold text-[#6D28D9]">{post.category}</span>
+                  <span>{post.readTime}</span>
+                </div>
+                <h3 class="text-base font-bold text-slate-900 leading-snug">
+                  <a href={`/blog/${post.slug}/`} class="hover:text-[#6D28D9] transition">
+                    {post.title}
+                  </a>
+                </h3>
+                <p class="text-xs text-slate-600 line-clamp-3">{post.metaDescription}</p>
+              </div>
+              <a href={`/blog/${post.slug}/`} class="text-xs font-bold text-[#6D28D9] hover:underline pt-2 inline-block">
+                Read full guide →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. HOME FAQs & FINAL CTA -->
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion
+      faqs={homeFaqs}
+      heading="Common Questions Before Hiring Me"
+      subheading="Honest answers about hiring Hendii, timelines, pricing, and how I run projects personally."
+    />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

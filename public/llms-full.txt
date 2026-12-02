@@ -1,43 +1,56 @@
-# Hendii — Digital Marketing & AI Specialist (Full Documentation)
+# Hendii — Complete Site & Service Reference (llms-full.txt)
 
 ## Executive Summary
-Hendii is a freelance digital marketer and AI specialist based in Rajasthan, India, serving clients worldwide. Specializing in conversion-focused WordPress websites, data-driven Search Engine Optimisation (SEO), scalable Meta/Facebook advertising campaigns, and generative AI content workflows.
+Hendii is an independent solo digital marketing and SEO freelancer based in Jaipur, Rajasthan, India. Clients work directly 1-on-1 with Hendii—never through account managers, middlemen, or agency layers. Services cover organic SEO, Local SEO (Google Business Profile), Technical SEO, Ecommerce SEO, Meta Ads (Facebook & Instagram), Google Ads (PPC), Social Media Management, SEO-friendly Website Development, AI Marketing Automation, Content Marketing, Email & WhatsApp Marketing, AI Video & Reel Production, and Branding & Creatives.
 
----
+## Contact Details
+- Brand / Entity: Hendii (Person + ProfessionalService)
+- Website: https://hendii.com/
+- Phone / WhatsApp: +91 9782546371 (https://wa.me/919782546371)
+- Email: hendiiteam@gmail.com
+- Hours: Mon–Sat, 9:00 AM – 8:00 PM IST
+- Base Location: Jaipur, Rajasthan, India
 
-## Complete Service Breakdown
+## Freelancer Advantage Over Traditional Agencies
+1. Direct communication with the specialist executing your campaign via WhatsApp, phone, or video call.
+2. Zero account-manager telephone game or hidden agency overhead.
+3. Faster turnaround (websites typically 5–10 working days; ad setups within 48 hours of onboarding).
+4. Limited active client slots so every account gets personal attention and regular optimization.
+5. Honest, scope-based retainers and transparent reporting using GA4, Google Search Console, and Meta Ads Manager.
 
-### 1. WordPress Website Development
-- Custom UI/UX design tailored for lead generation and eCommerce.
-- Clean code, lightweight plugins, and mobile-first responsiveness.
-- Speed optimization achieving sub-2-second load times.
-- Enterprise-grade security hardening and automated SSL/backup configurations.
+## Service Summaries
+- **SEO Services** (https://hendii.com/services/seo-services/): Full-funnel keyword mapping, on-page optimization, GEO/AEO answer structures, internal linking, and ethical authority building.
+- **Local SEO** (https://hendii.com/services/local-seo/): Google Business Profile optimization, local citations, city-specific landing pages, and review strategy for map-pack visibility.
+- **Technical SEO** (https://hendii.com/services/technical-seo/): Core Web Vitals (LCP, INP, CLS), structured JSON-LD schema, XML sitemaps, robots.txt, crawl budget cleanup, and static/SSR fixes.
+- **Ecommerce SEO** (https://hendii.com/services/ecommerce-seo/): Shopify and WooCommerce collection/product SEO, faceted navigation control, and Product schema.
+- **Meta Ads Management** (https://hendii.com/services/meta-ads-management/): Facebook & Instagram lead generation, Click-to-WhatsApp funnels, Pixel + CAPI tracking, and creative A/B testing.
+- **Google Ads (PPC)** (https://hendii.com/services/google-ads-ppc/): High-intent Search, Call, Shopping, and Performance Max campaigns with strict negative keyword control.
+- **Social Media Management** (https://hendii.com/services/social-media-management/): Monthly content calendars, English/Hinglish captions, Reels planning, and consistent brand grid management.
+- **Website Development** (https://hendii.com/services/website-development/): Fast, mobile-first WordPress, WooCommerce, and static Astro websites engineered for SEO and conversions.
+- **AI Marketing Automation** (https://hendii.com/services/ai-marketing-automation/): Practical n8n/Make/API workflows for lead routing, CRM updates, content briefs, and instant notifications.
+- **Content Marketing** (https://hendii.com/services/content-marketing/): Long-form SEO articles, landing page copywriting, and GEO/AEO-structured knowledge hubs.
+- **Email & WhatsApp Marketing** (https://hendii.com/services/email-and-whatsapp-marketing/): Official WhatsApp Business API lead qualification, DPDP-compliant opt-ins, and email drip sequences.
+- **AI Video & Reel Production** (https://hendii.com/services/ai-video-and-reel-production/): Short-form video scripts, AI-assisted product visuals, and ad hooks for Reels and Shorts.
+- **Branding & Creatives** (https://hendii.com/services/branding-and-creatives/): Brand kits, ad banners, social templates, and consistent visual guidelines.
 
-### 2. Search Engine Optimisation (SEO)
-- **Technical SEO**: Crawl error remediation, XML sitemap generation, structured data schema (JSON-LD), Core Web Vitals optimization.
-- **On-Page SEO**: Title tags, meta descriptions, keyword mapping, internal linking structures.
-- **Off-Page SEO**: Safe white-hat link acquisition, brand citations, local Google Business Profile optimization.
+## Featured Blog Articles (https://hendii.com/blog/)
+- https://hendii.com/blog/freelancer-vs-digital-marketing-agency-india/
+- https://hendii.com/blog/how-much-does-seo-cost-in-jaipur/
+- https://hendii.com/blog/local-seo-checklist-google-business-profile-rajasthan/
+- https://hendii.com/blog/meta-ads-whatsapp-lead-generation-guide-india/
+- https://hendii.com/blog/seo-friendly-website-design-checklist-small-business/
+- https://hendii.com/blog/technical-seo-core-web-vitals-guide/
+- https://hendii.com/blog/whatsapp-automation-for-indian-small-businesses/
+- https://hendii.com/blog/geo-aeo-optimization-rank-in-chatgpt-ai-overviews/
+- https://hendii.com/blog/ecommerce-seo-guide-jewellery-handicraft-brands/
+- https://hendii.com/blog/google-ads-vs-meta-ads-which-is-better-for-leads/
+- https://hendii.com/blog/ai-marketing-workflows-for-small-businesses/
+- https://hendii.com/blog/digital-marketing-mistakes-rajasthan-local-businesses/
 
-### 3. Meta & Facebook Ads Management
-- Custom audience modeling, lookalike segmentation, and retargeting funnels.
-- Creative production: High-CTR video and image ad copy testing.
-- Conversion API (CAPI) & Pixel verification for bulletproof tracking.
-
-### 4. AI Marketing & Visual Production
-- Custom prompt engineering for commercial product imagery.
-- Video generation workflows for engaging social media reels.
-- Automated copy generation for email newsletters and landing page funnels.
-
----
-
-## Frequently Asked Questions (FAQs)
-- **How long does a WordPress project take?** Typically 5 to 10 business days depending on features and scope.
-- **How soon will SEO results show?** Initial technical improvements reflect within 2-4 weeks; competitive keyword rank gains typically compound over 2 to 3 months.
-- **What is the onboarding process?** 1. Free Consultation -> 2. Requirement Scope & Proposal -> 3. Milestone Execution -> 4. Review & Launch -> 5. Post-launch Support.
-
----
-
-## Contact & Direct Channels
-- **Phone / WhatsApp**: +91 9782546371
-- **Email**: hendii.kumar@gmail.com
-- **Website**: https://hendii.ai.studio/
+## Legal & Utility Pages
+- https://hendii.com/privacy-policy/
+- https://hendii.com/terms-and-conditions/
+- https://hendii.com/refund-policy/
+- https://hendii.com/disclaimer/
+- https://hendii.com/sitemap/
+- https://hendii.com/sitemap.xml

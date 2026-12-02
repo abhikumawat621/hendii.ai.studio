@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Thank You for Contacting Hendii | Confirmation Ready"
+  description="Thank you for reaching out to Hendii in Jaipur, Rajasthan. Send your pre-filled inquiry summary straight on WhatsApp for fastest 1-on-1 response and next steps."
+  ogImage="/images/og/contact.png"
+  noindex={true}
+>
+  <section class="hendii-soft-mesh py-20">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
+      <div class="w-16 h-16 rounded-2xl bg-[#EDE9FE] text-[#6D28D9] font-extrabold text-2xl flex items-center justify-center mx-auto shadow-sm">
+        ✓
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+        Thank You — Your Details Are Ready
+      </h1>
+      <p class="text-base text-slate-600 leading-relaxed">
+        Because this site runs on pure static HTML for maximum speed, tap the green button below to send your pre-filled details straight to my WhatsApp (<a href={`tel:${SITE.phone.replace(/\s+/g, '')}`} class="text-[#6D28D9] font-bold underline">{SITE.phone}</a>) or email me at <a href={`mailto:${SITE.email}`} class="text-[#6D28D9] font-bold underline">{SITE.email}</a> so I reply immediately.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a
+          id="thankyou-whatsapp-btn"
+          href={SITE.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-7 py-4 rounded-2xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm shadow-lg transition"
+        >
+          Send Details on WhatsApp Now →
+        </a>
+        <a
+          href="/"
+          class="px-6 py-4 rounded-2xl bg-white border border-slate-300 text-slate-800 font-bold text-sm hover:border-[#6D28D9] transition"
+        >
+          Back to Home
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const saved = sessionStorage.getItem('hendii_last_inquiry');
+  const waBtn = document.getElementById('thankyou-whatsapp-btn') as HTMLAnchorElement | null;
+  if (saved && waBtn) {
+    waBtn.href = `https://wa.me/919782546371?text=${encodeURIComponent(saved)}`;
+  }
+</script>

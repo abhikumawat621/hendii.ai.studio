@@ -1,0 +1,296 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_SERVICES, getServiceBySlug, type ServiceData } from '@/data/services';
+import { ALL_BLOG_POSTS } from '@/data/blog';
+import { SITE, buildWhatsAppLink } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema, getServiceSchema } from '@/utils/schema';
+
+export function getStaticPaths() {
+  return ALL_SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceData;
+}
+
+const { service } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  { name: service.shortTitle, url: `/services/${service.slug}/` },
+];
+
+const relatedServiceObjs = service.relatedServices
+  .map((slug) => getServiceBySlug(slug))
+  .filter((x): x is ServiceData => Boolean(x));
+
+const relatedBlogObjs = service.relatedBlogs
+  .map((slug) => ALL_BLOG_POSTS.find((b) => b.slug === slug))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const serviceSchema = getServiceSchema({
+  name: service.title,
+  description: service.metaDescription,
+  url: `/services/${service.slug}/`,
+  serviceType: service.shortTitle,
+});
+
+const whatsappServiceUrl = buildWhatsAppLink(
+  `Hi Hendii! I want to discuss "${service.shortTitle}" for my business. Can I share details for scope and next steps?`
+);
+---
+
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  ogImage={`/images/og/service-${service.slug}.png`}
+  schemas={[getBreadcrumbSchema(breadcrumbs), serviceSchema, getFAQSchema(service.faqs)]}
+>
+  <!-- Hero -->
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-xs font-bold text-[#6D28D9]">
+            <span>{service.heroBadge}</span>
+            <span aria-hidden="true">•</span>
+            <span>Handled Personally by Hendii</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            {service.heroHeadline}
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            {service.heroSubheadline}
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/contact/"
+              class="magnetic-btn px-7 py-3.5 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-sm font-bold shadow-lg shadow-violet-600/20 transition"
+            >
+              Work With Me
+            </a>
+            <a
+              href="/free-seo-audit/"
+              class="px-6 py-3.5 rounded-2xl bg-white border border-slate-300 hover:border-[#6D28D9] text-slate-900 text-sm font-bold transition"
+            >
+              Get Your Free SEO Audit from Me
+            </a>
+            <a
+              href={whatsappServiceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3.5 rounded-2xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-bold transition"
+            >
+              WhatsApp Me
+            </a>
+          </div>
+          <p class="text-xs text-slate-500">
+            Last updated: {SITE.lastUpdatedHuman} • Available across Jaipur, Rajasthan &amp; India
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <img
+            src={`/images/services/${service.slug}.webp`}
+            srcset={`/images/services/${service.slug}-480w.webp 480w, /images/services/${service.slug}.webp 960w`}
+            sizes="(max-width: 1024px) 100vw, 480px"
+            alt={`${service.title} illustration by Hendii`}
+            width="960"
+            height="560"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto rounded-3xl border border-slate-200 shadow-xl"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Deep Content -->
+  <section class="py-14 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="Quick Overview"
+        question={service.answerBlockQuestion}
+        answer={service.answerBlockText}
+      />
+
+      <div class="hendii-prose">
+        <h2>Why This Matters for Your Business Today</h2>
+        {service.introParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>What You Get When You Work Directly With Me</h2>
+        {service.whySoloParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h3>Who Should Book This Service</h3>
+        <ul>
+          {service.whoIsThisFor.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <h2>Exact Deliverables I Will Handle for You</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal-group>
+        {service.deliverables.map((del) => (
+          <div data-reveal-item class="card-3d-surface rounded-2xl p-6 space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{del.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{del.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="hendii-prose">
+        <h2>My 5-Step Execution Process for {service.shortTitle}</h2>
+        <p>
+          I keep every project predictable so you never wonder what is happening behind the scenes. Here is exactly how I run {service.shortTitle.toLowerCase()} from kickoff to optimization:
+        </p>
+      </div>
+
+      <div class="space-y-4" data-reveal-group>
+        {service.processSteps.map((step) => (
+          <div data-reveal-item class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-[#6D28D9] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+              {step.step}
+            </span>
+            <div class="space-y-1">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">{step.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{step.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="hendii-prose">
+        <h2>My Freelance Approach vs Agency vs DIY</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Comparison Point</th>
+              <th>Hendii (1-on-1 Freelancer)</th>
+              <th>Typical Agency</th>
+              <th>DIY Approach</th>
+            </tr>
+          </thead>
+          <tbody>
+            {service.comparisonRows.map((row) => (
+              <tr>
+                <td><strong>{row.aspect}</strong></td>
+                <td>{row.hendii}</td>
+                <td>{row.agency}</td>
+                <td>{row.diy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>{service.hinglishHeading}</h2>
+        {service.hinglishParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>{service.rajasthanHeading}</h2>
+        {service.rajasthanParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>Realistic Timelines &amp; Tools I Use</h2>
+        <p>{service.timelineNote}</p>
+
+        <h2>Account Ownership, Communication &amp; Pre-Kickoff Checklist</h2>
+        <p>
+          Before I touch a single setting inside your website or ad account, I lock in three non-negotiable freelance standards so your business stays protected:
+        </p>
+        <ul>
+          <li><strong>100% Ownership in Your Name:</strong> Your domain registrar, web hosting, Google Analytics 4, Google Search Console, Google Business Profile, and Meta/Google Ad billing remain registered under your own business email—never locked inside a vendor account.</li>
+          <li><strong>Direct Weekly Access:</strong> You never chase an account coordinator for status updates. You and I stay connected directly on WhatsApp ({SITE.phone}) during working hours ({SITE.hours}), backed by clean screen-share reviews whenever decisions need visual walkthroughs.</li>
+          <li><strong>Clean Measurement Before Scaling:</strong> Every project confirms baseline tracking—contact forms, phone click events, WhatsApp clicks, or Search Console impressions—so I judge and report performance by real inquiries rather than vanity impressions.</li>
+          <li><strong>Month-to-Month Accountability:</strong> Ongoing retainers carry zero annual lock-in traps; one-time builds split cleanly into transparent milestones with post-launch support included.</li>
+        </ul>
+
+        <h2>What Happens After You Message Me About {service.shortTitle}?</h2>
+        <p>
+          Start by booking a quick call on my <a href="/contact/">Contact page</a>, requesting a <a href="/free-seo-audit/">Free Manual SEO Audit</a>, or messaging me on WhatsApp. I review your current setup personally—checking site speed, crawl health, competitor benchmarks, and ad account structure—so my very first 15-minute conversation with you focuses on concrete opportunities rather than vague sales talk.
+        </p>
+        <p>
+          Once you confirm the written scope and timeline, I reserve dedicated sprint capacity on my calendar (because I limit active monthly clients deliberately) and get straight to execution. Whether you operate out of Jaipur, anywhere across Rajasthan, or remotely across India, you get reliable 1-on-1 execution from start to scale.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[#DDD6FE] bg-[#F5F3FF]/60 p-6 space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Tools &amp; Stack I Use Personally</p>
+        <div class="flex flex-wrap gap-2">
+          {service.toolsUsed.map((tool) => (
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800">
+              {tool}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Internal Hub-and-Spoke Links -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Complementary Services</h3>
+          <ul class="space-y-2 text-sm">
+            {relatedServiceObjs.map((rel) => (
+              <li>
+                <a href={`/services/${rel.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                  {rel.shortTitle} →
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/pricing/" class="text-slate-700 font-semibold hover:text-[#6D28D9] underline-offset-2 hover:underline">
+                View My Packages &amp; Pricing →
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Helpful Reading &amp; City Hubs</h3>
+          <ul class="space-y-2 text-sm">
+            {relatedBlogObjs.map((post) => (
+              <li>
+                <a href={`/blog/${post.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                  {post.title} →
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/locations/jaipur/" class="text-slate-700 font-semibold hover:text-[#6D28D9] underline-offset-2 hover:underline">
+                Jaipur Digital Marketing &amp; SEO →
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service FAQs & CTA -->
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={service.faqs} heading={`${service.shortTitle} — Frequently Asked Questions`} />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner
+        heading={`Ready to Start ${service.shortTitle} Directly With Me?`}
+        description="Send me your website or business details—I will review everything manually and tell you honestly what will move the needle fastest."
+      />
+    </div>
+  </div>
+</BaseLayout>

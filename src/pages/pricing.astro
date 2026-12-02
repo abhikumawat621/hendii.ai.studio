@@ -1,0 +1,309 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE, buildWhatsAppLink } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'My Packages & Pricing', url: '/pricing/' },
+];
+
+// Migrated & refined from the original ServicesSection.tsx 6 packages, strictly 1st-person solo voice
+// TODO: replace custom quote labels with fixed INR prices once finalized by owner
+const packages = [
+  {
+    id: 'starter-web',
+    category: 'One-Time Website',
+    badge: 'Popular for Small Business',
+    title: 'Starter Business Website',
+    pricePlaceholder: 'Custom INR Quote (After Free Audit)',
+    timeline: '5–7 Working Days',
+    support: 'Domain & Hosting Setup Guidance Included',
+    description:
+      'A fast, mobile-first 5-page website built personally by me to establish trust and convert local visitors into WhatsApp & phone inquiries.',
+    features: [
+      'Up to 5 pages (Home, About, Services, Work/Gallery, Contact)',
+      '100% mobile, tablet & desktop responsive white-theme layout',
+      'Direct floating WhatsApp button & 1-tap Call CTAs',
+      'Clean On-Page SEO, XML sitemap & Google Search Console setup',
+      'Google Maps & verified social link integration',
+      'Domain & hosting setup guidance in your own account',
+    ],
+    highlight: false,
+  },
+  {
+    id: 'growth-pro-web',
+    category: 'One-Time Website + SEO',
+    badge: 'Best Value Website Build',
+    title: 'Pro Business Website + SEO Foundation',
+    pricePlaceholder: 'Custom INR Quote (After Scope Call)',
+    timeline: '7–10 Working Days',
+    support: '1 Month Free Post-Launch Technical Support',
+    description:
+      'High-speed custom static Astro or clean WordPress website with conversion copywriting, Core Web Vitals tuning, and rich JSON-LD schema.',
+    features: [
+      'Up to 10–15 dedicated pages (separate SEO pages per core service)',
+      'Sub-2.5s Core Web Vitals optimization & compressed WebP images',
+      'Advanced On-Page SEO + Person, Service & FAQPage JSON-LD schema',
+      'Google Tag Manager (GTM), GA4 & Search Console setup',
+      'Lead capture forms routed cleanly with WhatsApp fallback',
+      'Blog/resources architecture ready for organic publishing',
+    ],
+    highlight: true,
+  },
+  {
+    id: 'local-seo',
+    category: 'Monthly Retainer',
+    badge: 'Local Map Pack Focus',
+    title: 'Local SEO & Google Maps Ranking',
+    pricePlaceholder: 'Custom Monthly INR Retainer',
+    timeline: 'Ongoing Monthly (No Lock-In)',
+    support: 'Weekly Updates & Monthly Call/Rank Report',
+    description:
+      'Built to move your clinic, showroom, cafe, or office into the Google Maps Top 3 Pack for high-intent local buyers.',
+    features: [
+      'Complete Google Business Profile (GBP) category & service overhaul',
+      'Local geo-targeted keyword strategy across neighborhoods/cities',
+      'Clean local citation building & duplicate cleanup',
+      'WhatsApp review-request workflow for genuine customer feedback',
+      'On-page local landing page alignment & Local schema',
+      'Monthly GBP call, direction click & Search Console reporting',
+    ],
+    highlight: false,
+  },
+  {
+    id: 'meta-ads',
+    category: 'Monthly Retainer',
+    badge: 'Fastest Inquiries',
+    title: 'Meta Ads Management (FB & IG)',
+    pricePlaceholder: 'Custom Monthly Fee + Direct Ad Spend',
+    timeline: 'Launch Within 48 Hours',
+    support: 'Weekly A/B Creative & Lead Quality Tuning',
+    description:
+      'Targeted Facebook & Instagram lead or ecommerce campaigns with Pixel + CAPI tracking and Click-to-WhatsApp funnels.',
+    features: [
+      'Meta Business Manager, Pixel & Conversions API (CAPI) setup',
+      'Custom audience, geo-radius & lookalike targeting',
+      'High-CTR English/Hinglish ad copy & creative direction',
+      'Higher-intent Instant Forms or Click-to-WhatsApp flows',
+      'Weekly A/B testing of hooks, headlines & visuals',
+      '100% transparent ad spend paid directly inside your own account',
+    ],
+    highlight: false,
+  },
+  {
+    id: 'ai-social-bundle',
+    category: 'Monthly Retainer',
+    badge: 'Consistent Brand Feed',
+    title: 'AI Content, Reels & Social Media',
+    pricePlaceholder: 'Custom Monthly INR Retainer',
+    timeline: 'Monthly Content Calendar',
+    support: '15 Branded Assets + Reel Scripts Monthly',
+    description:
+      'Cohesive monthly graphics, carousels, captions, and Reels scripts so your brand looks active, trustworthy, and modern.',
+    features: [
+      '15 branded graphics / carousels per month tailored to your brand',
+      'English & Hinglish engagement captions & keyword-aware hashtags',
+      'Short-form Reel / Shorts scripts with quick smartphone prompts',
+      'Weekly Google Business Profile updates synced alongside socials',
+      'Organized monthly calendar with easy 1-click pre-approval',
+    ],
+    highlight: false,
+  },
+  {
+    id: 'full-growth-combo',
+    category: 'Monthly Partnership',
+    badge: 'Complete 1-on-1 Growth',
+    title: 'Complete Growth Partnership',
+    pricePlaceholder: 'Custom Monthly Partnership Fee',
+    timeline: 'Dedicated Priority Freelance Slot',
+    support: 'Direct WhatsApp Line + Bi-Weekly Strategy Calls',
+    description:
+      'My flagship all-in-one solo partnership combining website care, SEO/GEO growth, Meta or Google Ads, and WhatsApp lead automation.',
+    features: [
+      'Full Local + Technical SEO & monthly content/service expansion',
+      'Active Meta Ads or Google Ads campaign management & creative testing',
+      'Website speed monitoring, security & landing page updates',
+      'WhatsApp & AI lead routing automation setup & tuning',
+      'Priority direct WhatsApp access during working hours',
+      'Bi-weekly strategy & lead-quality review calls with me',
+    ],
+    highlight: true,
+  },
+];
+
+const pricingFaqs = [
+  {
+    question: 'Why do you share custom INR quotes instead of rigid upfront rupee amounts?',
+    answer:
+      'Because a 5-page clinic site in Jaipur and a 400-SKU ecommerce SEO store require completely different hours. You see every package deliverable upfront and receive a transparent, fixed written INR quote within 24 hours after a free audit or scope call—with zero surprise add-ons.',
+  },
+  {
+    question: 'Do your monthly retainers include Meta or Google ad spend?',
+    answer:
+      'No—and that protects you. You always pay ad spend directly to Meta or Google via your own card/UPI inside your own Ad Account. My freelance management fee is separate and transparent with zero hidden markup.',
+  },
+  {
+    question: 'Are domain and hosting costs included in website packages?',
+    answer:
+      'You purchase your domain and hosting directly under your own email/account so you own 100% of your assets forever. I guide you to the right economical plan and configure everything cleanly at no extra setup markup.',
+  },
+  {
+    question: 'Can I customize a package or combine just two services (e.g., Technical SEO + Google Ads)?',
+    answer:
+      'Yes! Because you work directly with me, every scope can be tailored—whether you need a one-time audit sprint, a 5-page website, or a custom two-channel retainer.',
+  },
+  {
+    question: 'How do payments and refunds work?',
+    answer:
+      'One-time projects typically split into clear milestones (e.g., 50% kickoff, 50% pre-launch review). Monthly retainers bill month-to-month with zero lock-in contracts. Full details are documented on my Refund Policy and Terms pages.',
+  },
+];
+---
+
+<BaseLayout
+  title="My Packages & Freelance Pricing Guide | Hendii Jaipur"
+  description="Explore my 6 transparent freelance packages for Websites, Local SEO, Meta Ads, Social Media, and AI Growth in Jaipur and India with zero agency overhead fees."
+  ogImage="/images/og/pricing.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(pricingFaqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+            My Packages • Zero Agency Overhead
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            My Packages: Transparent Freelance Scope Built Around Real ROI
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Whether you need a one-time fast website build, a focused Technical SEO fix, or monthly SEO and Meta/Google Ads management, you pay only for hands-on solo execution—never agency office rent or middlemen.
+          </p>
+          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Direct Scope With Zero Markups</p>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src="/images/pages/pricing-transparent-packages.webp"
+            srcset="/images/pages/pricing-transparent-packages-480w.webp 480w, /images/pages/pricing-transparent-packages.webp 960w"
+            sizes="(max-width: 1024px) 100vw, 480px"
+            alt="Hendii freelance packages and transparent scope"
+            width="960"
+            height="560"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="Pricing Philosophy"
+        question="How does Hendii price websites, SEO, and paid ad management?"
+        answer="I structure pricing cleanly into one-time project builds (fast websites, technical SEO audits, and automation setups) plus flexible month-to-month retainers (SEO, Local Google Maps, Meta or Google Ads, and Social Media). Client ad spend and domain/hosting bills always remain 100% separate in your own accounts—never marked up."
+      />
+
+      <!-- 6 Package Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" data-reveal-group>
+        {packages.map((pkg) => {
+          const waLink = buildWhatsAppLink(
+            `Hi Hendii! I want to get the exact quote and scope for your "${pkg.title}" package.`
+          );
+          return (
+            <article
+              data-reveal-item
+              class={`relative rounded-3xl p-7 flex flex-col justify-between transition ${
+                pkg.highlight
+                  ? 'bg-gradient-to-b from-[#F5F3FF] to-white border-2 border-[#6D28D9] shadow-xl shadow-violet-950/10'
+                  : 'bg-white border border-slate-200 shadow-sm hover:border-[#C4B5FD]'
+              }`}
+            >
+              <div class="space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
+                    {pkg.category}
+                  </span>
+                  <span class="text-[11px] font-bold text-[#6D28D9]">{pkg.badge}</span>
+                </div>
+
+                <div class="space-y-2">
+                  <h2 class="text-xl font-extrabold text-slate-900">{pkg.title}</h2>
+                  <p class="text-sm font-bold text-[#6D28D9] bg-[#EDE9FE]/70 inline-block px-3 py-1 rounded-lg">
+                    {pkg.pricePlaceholder}
+                  </p>
+                  <p class="text-sm text-slate-600 leading-relaxed">{pkg.description}</p>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-1 text-xs">
+                  <p><strong class="text-slate-900">Timeline:</strong> <span class="text-slate-700">{pkg.timeline}</span></p>
+                  <p><strong class="text-slate-900">Support:</strong> <span class="text-slate-700">{pkg.support}</span></p>
+                </div>
+
+                <div class="space-y-2.5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-900">What You Get With Me:</p>
+                  <ul class="space-y-2 text-sm text-slate-700">
+                    {pkg.features.map((f) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-[#6D28D9] font-bold mt-0.5" aria-hidden="true">✓</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pt-7 space-y-2.5">
+                <a
+                  href={waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`w-full py-3 rounded-xl text-center text-sm font-bold transition block ${
+                    pkg.highlight
+                      ? 'bg-[#6D28D9] hover:bg-[#7C3AED] text-white shadow-md shadow-violet-600/20'
+                      : 'bg-[#15803D] hover:bg-[#166534] text-white'
+                  }`}
+                >
+                  Ask Exact Quote on WhatsApp
+                </a>
+                <a
+                  href="/contact/"
+                  class="w-full py-2.5 rounded-xl border border-slate-200 hover:border-[#6D28D9] text-center text-xs font-bold text-slate-700 hover:text-[#6D28D9] transition block"
+                >
+                  Or Book a Free Call
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Solo vs Agency Value Comparison -->
+      <div class="hendii-prose pt-4">
+        <h2>Why My Packages Deliver More Value Than Standard Agency Retainers</h2>
+        <p>
+          Whether you compare a ₹8,000–₹15,000/month local SEO retainer in Jaipur or a custom website build, the biggest difference is how much of your money buys real work. At traditional agencies, sales commissions, office rent, and account-manager layers absorb a large share of every invoice. With me, 100% of your fee funds direct senior-level analysis, coding, optimization, and creative testing.
+        </p>
+        <p>
+          Need a one-time <a href="/services/technical-seo/">Technical SEO fix</a>, standalone <a href="/services/google-ads-ppc/">Google Ads setup</a>, or <a href="/services/ai-marketing-automation/">AI WhatsApp automation</a>? Reach out via <a href="/contact/">my Contact page</a> or request a <a href="/free-seo-audit/">Free SEO Audit</a> first.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={pricingFaqs} heading="Pricing & Payment Questions" />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_LOCATIONS } from '@/data/locations';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Locations', url: '/locations/' },
+];
+
+const locationFaqs = [
+  {
+    question: 'Do you have physical branch offices in every Rajasthan city?',
+    answer:
+      'No—I am an independent solo freelancer based in Jaipur, and I serve clients across Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, and pan-India remotely via WhatsApp, phone, and Google Meet. Never pay for fake branch-office overhead!',
+  },
+  {
+    question: 'How do you customize SEO and ads for cities outside Jaipur?',
+    answer:
+      'Every city in Rajasthan has a distinct economic pulse—B2B furniture exports in Jodhpur, wedding & lake hospitality in Udaipur, coaching admissions in Kota & Sikar, industrial units in Bhiwadi/Alwar, textiles in Bhilwara, and D2C foods in Bikaner. I build campaigns around each city’s real local buyers and neighborhoods.',
+  },
+  {
+    question: 'Do you also serve businesses outside Rajasthan (Delhi NCR, Mumbai, Bengaluru)?',
+    answer:
+      'Yes! Over half of modern digital work happens cleanly remotely—I serve startups, D2C brands, and SMEs nationwide across India.',
+  },
+  {
+    question: 'Can you target multiple Rajasthan cities for my growing brand?',
+    answer:
+      'Yes—if you have legitimate service hubs or ship products statewide, I build unique city pages and geo-targeted ad sets without keyword-spamming.',
+  },
+  {
+    question: 'How fast can I book a call to discuss my city’s market?',
+    answer:
+      'Message me on WhatsApp (+91 9782546371) or book a slot on my Contact page—I reply personally Mon–Sat.',
+  },
+];
+---
+
+<BaseLayout
+  title="Rajasthan Digital Marketing & SEO Locations | Hendii"
+  description="Serving Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, and Sikar. City-specific SEO, Websites, and Ads handled directly 1-on-1 by Hendii."
+  ogImage="/images/og/locations-hub.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(locationFaqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+            Jaipur Base • 9 Rajasthan City Hubs • Pan-India
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            Digital Marketing &amp; SEO Tailored to Every Major City in Rajasthan
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Each Rajasthan city has its own industries, buyer habits, and search patterns. Click your city below to explore how I structure local SEO, websites, and paid ads specifically for your market.
+          </p>
+          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Jaipur HQ &amp; 9 Rajasthan City Hubs</p>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src="/images/pages/rajasthan-coverage-map.webp"
+            srcset="/images/pages/rajasthan-coverage-map-480w.webp 480w, /images/pages/rajasthan-coverage-map.webp 960w"
+            sizes="(max-width: 1024px) 100vw, 480px"
+            alt="Hendii Rajasthan digital marketing service coverage"
+            width="960"
+            height="560"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="Regional Coverage"
+        question="Where does Hendii provide freelance digital marketing and SEO services?"
+        answer="Based in Jaipur, I work directly with businesses across nine major Rajasthan markets—Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, and Sikar—as well as remote clients across India. Every city strategy is built around local commercial hubs, regional industries, and English + Hinglish search intent."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-group>
+        {ALL_LOCATIONS.map((loc) => (
+          <a
+            href={`/locations/${loc.slug}/`}
+            data-reveal-item
+            class="card-3d-surface tilt-card rounded-3xl overflow-hidden flex flex-col justify-between group"
+          >
+            <div>
+              <img
+                src={`/images/locations/${loc.slug}.webp`}
+                srcset={`/images/locations/${loc.slug}-480w.webp 480w, /images/locations/${loc.slug}.webp 960w`}
+                sizes="(max-width: 768px) 100vw, 380px"
+                alt={`Digital Marketing & SEO Freelancer in ${loc.city}, Rajasthan`}
+                width="960"
+                height="560"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-44 object-cover border-b border-slate-100"
+              />
+              <div class="p-6 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-bold">
+                  {loc.city}, Rajasthan
+                </span>
+                <h2 class="text-lg font-bold text-slate-900 group-hover:text-[#6D28D9] transition">
+                  {loc.city} Digital Marketing &amp; SEO
+                </h2>
+                <p class="text-xs font-semibold text-slate-500">{loc.nickname}</p>
+                <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">{loc.heroSubheadline}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-bold text-[#6D28D9]">
+              <span>Explore {loc.city} strategy</span>
+              <span>→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={locationFaqs} heading="Rajasthan Service Area FAQs" />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

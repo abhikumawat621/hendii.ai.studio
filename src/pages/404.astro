@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | Hendii Digital Marketing Services"
+  description="Sorry, this page could not be found on hendii.com. Explore SEO, Website Development, Meta Ads, Rajasthan locations, blog guides, or contact Hendii directly."
+  canonical="https://hendii.com/404.html"
+  ogImage="/images/og/home.png"
+  noindex={true}
+>
+  <section class="hendii-soft-mesh py-24">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        Error 404
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900">
+        This Page Could Not Be Found
+      </h1>
+      <p class="text-base text-slate-600 leading-relaxed">
+        The link may have moved during my website upgrade from a single-page site to clean multi-page URLs. Use the shortcuts below to find what you need.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a href="/" class="px-6 py-3 rounded-2xl bg-[#6D28D9] text-white font-bold text-sm hover:bg-[#7C3AED] transition">
+          Go to Home
+        </a>
+        <a href="/services/" class="px-6 py-3 rounded-2xl bg-white border border-slate-300 text-slate-800 font-bold text-sm hover:border-[#6D28D9] transition">
+          Browse Services
+        </a>
+        <a href="/sitemap/" class="px-6 py-3 rounded-2xl bg-white border border-slate-300 text-slate-800 font-bold text-sm hover:border-[#6D28D9] transition">
+          HTML Sitemap
+        </a>
+        <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl bg-[#15803D] text-white font-bold text-sm hover:bg-[#166534] transition">
+          WhatsApp Me
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

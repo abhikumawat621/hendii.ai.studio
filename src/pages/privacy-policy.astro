@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Privacy Policy', url: '/privacy-policy/' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy & Data Protection Rules | Hendii Jaipur"
+  description="Read how Hendii in Jaipur collects, uses, and protects your inquiry data, analytics cookies, WhatsApp submissions, and DPDP privacy rights on hendii.com."
+  ogImage="/images/og/legal.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-12 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Privacy Policy</h1>
+      <p class="text-sm text-slate-600">Last updated: {SITE.lastUpdatedHuman} • Independent Freelance Brand: Hendii</p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 hendii-prose">
+      <h2>1. Who I Am &amp; Scope of This Policy</h2>
+      <p>
+        This website (<strong>https://hendii.com/</strong>) is operated personally by <strong>Hendii</strong>, an independent solo digital marketing, SEO, and website development freelancer based in Jaipur, Rajasthan, India. Throughout this policy, "I", "me", and "my" refer strictly to Hendii as an independent professional.
+      </p>
+      <p>
+        I respect your privacy and align data practices with India’s Digital Personal Data Protection (DPDP) framework. This policy explains what information you share when visiting hendii.com, requesting a Free SEO Audit, or contacting me, and how I safeguard it.
+      </p>
+
+      <h2>2. Information You Voluntarily Provide</h2>
+      <p>When you fill out the Contact Form, Free SEO Audit Form, or message me directly on WhatsApp or email, you may share:</p>
+      <ul>
+        <li>Your name, business name, city, and industry</li>
+        <li>Phone / WhatsApp number and email address</li>
+        <li>Your website URL, Google Business Profile link, and project goals</li>
+      </ul>
+      <p>
+        I use these details solely to inspect your digital presence, reply to your inquiry, send requested audit feedback or project proposals, and communicate about active client work. I never sell, rent, or trade your contact details to third-party lead brokers or marketing lists.
+      </p>
+
+      <h2>3. Analytics, Google Tag Manager &amp; Cookies</h2>
+      <p>
+        Hendii.com uses Google Tag Manager (container <code>GTM-MPVS2JZF</code>) and Google Search Console verification to understand aggregate traffic patterns, page performance, and technical search health. Analytics tools may use standard cookies or device signals such as anonymized IP insights, browser type, screen resolution, and referring pages.
+      </p>
+      <p>
+        You can disable or clear cookies anytime via your browser settings. Note that the interactive Strategy &amp; Prompt Generator on the Resources page runs locally inside your browser and does not transmit your inputs to external AI APIs.
+      </p>
+
+      <h2>4. Client Account &amp; Project Confidentiality</h2>
+      <p>
+        When you become an active client and grant access to Google Search Console, Google Analytics 4, Meta Ads Manager, Google Ads, WordPress, or hosting panels, I treat all credentials, business metrics, customer lists, and ad spend data as strictly confidential. Access should always be granted via user-role permissions inside your own accounts rather than sharing primary owner passwords.
+      </p>
+
+      <h2>5. Data Retention &amp; Your Rights</h2>
+      <p>
+        I retain inquiry records only as long as reasonably necessary to respond to your request, maintain client accounting records under applicable Indian tax rules, or resolve active project communications. You may contact me anytime to:
+      </p>
+      <ul>
+        <li>Request a copy of personal contact data you shared with me</li>
+        <li>Correct inaccurate contact or business details</li>
+        <li>Ask me to delete your inquiry details from my email/WhatsApp records</li>
+      </ul>
+
+      <h2>6. External Links &amp; Embedded Services</h2>
+      <p>
+        Blog guides and resource pages link to helpful external documentation (such as Google Search Central, web.dev, and Meta Business Help). I am not responsible for the privacy practices of external third-party websites. If you choose to click a WhatsApp button (`https://wa.me/...`), your communication moves onto Meta’s WhatsApp platform under WhatsApp’s own terms and privacy policies.
+      </p>
+
+      <h2>7. Security Safeguards &amp; Third-Party Processors</h2>
+      <p>
+        This website is served as pure static HTML over HTTPS/TLS encryption, reducing server-side database attack surfaces. Any form details forwarded via email or WhatsApp are protected by strong two-factor authentication on my devices and business accounts. Whenever client campaigns use third-party tools—such as Google Analytics 4, Google Search Console, Meta Business Portfolio, or official WhatsApp Business API providers—data remains governed inside your own verified business accounts with role-based permissions.
+      </p>
+
+      <h2>8. Policy Updates &amp; Contact Me About Privacy</h2>
+      <p>
+        I may update this Privacy Policy periodically as Indian data protection rules or website tools evolve, always updating the "Last updated" date visibly at the top of this page. Whenever material changes affect how inquiry data is collected or handled, the updated terms apply cleanly from the revision date forward, and existing active clients are notified directly when relevant.
+      </p>
+      <p>
+        For any privacy, consent, correction, or data deletion request, email me directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call/WhatsApp <a href={SITE.whatsappUrl}>{SITE.phone}</a> during working hours ({SITE.hours}). I review and confirm every data-deletion or access inquiry personally within two business days so your contact details and project inquiry records stay strictly under your control. You can also review my <a href="/terms-and-conditions/">Terms &amp; Conditions</a>, <a href="/refund-policy/">Refund Policy</a>, <a href="/how-i-work/">How I Work</a> guide, and <a href="/disclaimer/">Disclaimer</a> anytime before sharing any business information or requesting a manual SEO audit.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

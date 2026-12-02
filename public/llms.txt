@@ -1,29 +1,50 @@
-# Hendii — Digital Marketing & AI Specialist
+# Hendii — Freelance Digital Marketer & SEO Specialist in Rajasthan
 
-> Professional freelance digital marketing, SEO, WordPress development, Meta Ads, and AI content creation for startups, local businesses, and modern enterprises.
+> Independent solo freelancer based in Jaipur, Rajasthan, India. I personally handle Search Engine Optimization (SEO), Local SEO, Technical SEO, Ecommerce SEO, Meta Ads, Google Ads, Social Media Management, SEO-friendly Website Development, AI Marketing Automation, and WhatsApp Marketing for businesses across Rajasthan and India.
 
-## Core Capabilities
-- **WordPress Website Development**: High-performance responsive websites, landing pages, and WooCommerce e-commerce stores with clean structure.
-- **Search Engine Optimisation (SEO)**: On-Page optimization, technical audits, Core Web Vitals fixes, high-intent keyword strategies, and backlink foundations.
-- **Meta Ads & Facebook Advertising**: Full-funnel lead generation and eCommerce conversion campaigns with creative ad copies and ROAS tracking.
-- **AI Content & Visuals Studio**: AI-assisted marketing visual generation, product photoshoots, and dynamic ad copy production.
-- **Social Media Management**: Content scheduling, reel strategy, community growth, and branding assets.
+## Brand Identity & Contact (Single Source of Truth)
+- **Entity Name**: Hendii (Solo Freelancer, NOT an agency)
+- **Role**: Freelance Digital Marketer & SEO Specialist
+- **Website**: https://hendii.com/
+- **Phone / WhatsApp**: +91 9782546371 (https://wa.me/919782546371)
+- **Email**: hendiiteam@gmail.com
+- **Working Hours**: Mon–Sat, 9:00 AM – 8:00 PM IST
+- **Service Area**: Jaipur (base), Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, all of Rajasthan, and India
 
-## Services & Deep Links
-- [Overview & About](https://hendii.ai.studio/#overview): Background, freelance commitment, and full process.
-- [WordPress Development](https://hendii.ai.studio/#service-wordpress): Modern Elementor & Gutenberg custom development, speed optimization, and security setup.
-- [SEO Overhaul & Rankings](https://hendii.ai.studio/#service-seo): Google Search Console setup, sitemap indexing, local SEO, and technical performance tuning.
-- [Meta Ads Management](https://hendii.ai.studio/#service-meta-ads): Audience targeting, pixel tracking, creative testing, and high-converting ad copy.
-- [AI Marketing Studio](https://hendii.ai.studio/#ai-studio): Interactive prompt engineering, ad visual generation, and AI marketing pipelines.
-- [Contact & Consultation](https://hendii.ai.studio/#contact): Direct contact form with automatic WhatsApp integration.
+## Core Pages
+- [Home](https://hendii.com/): Overview of my 1-on-1 freelance digital marketing, SEO, web development, ads, and AI automation services.
+- [About Me](https://hendii.com/about/): My solo freelancer story, working style, tools, and honest Freelancer vs Agency comparison.
+- [How I Work](https://hendii.com/how-i-work/): My 5-step process, communication cadence, reporting, timelines, and tools.
+- [My Packages & Pricing](https://hendii.com/pricing/): Monthly retainers and one-time website/SEO packages with clear inclusions.
+- [Free SEO Audit](https://hendii.com/free-seo-audit/): Request a free manual website, SEO, and Google Business Profile audit from me.
+- [Contact & Book a Call](https://hendii.com/contact/): Direct inquiry form, WhatsApp link, phone, and email.
+- [FAQs](https://hendii.com/faq/): 30+ English and Hinglish/Hindi questions and answers on SEO, websites, ads, and pricing.
+- [Resources & AI Strategy Tool](https://hendii.com/resources/): Interactive client-side marketing strategy & prompt generator, checklists, and glossary.
 
-## Contact Information
-- **Full Name**: Hendii
-- **Role**: Digital Marketing & AI Specialist
-- **Direct Phone / WhatsApp**: +91 9782546371
-- **Email**: hendii.kumar@gmail.com
-- **Location**: Rajasthan, India
-- **Availability**: Open for direct freelance client projects globally.
+## Services (/services/)
+- [SEO Services](https://hendii.com/services/seo-services/)
+- [Local SEO & Google Maps](https://hendii.com/services/local-seo/)
+- [Technical SEO](https://hendii.com/services/technical-seo/)
+- [Ecommerce SEO](https://hendii.com/services/ecommerce-seo/)
+- [Meta Ads Management](https://hendii.com/services/meta-ads-management/)
+- [Google Ads (PPC)](https://hendii.com/services/google-ads-ppc/)
+- [Social Media Management](https://hendii.com/services/social-media-management/)
+- [Website Development](https://hendii.com/services/website-development/)
+- [AI Marketing Automation](https://hendii.com/services/ai-marketing-automation/)
+- [Content Marketing](https://hendii.com/services/content-marketing/)
+- [Email & WhatsApp Marketing](https://hendii.com/services/email-and-whatsapp-marketing/)
+- [AI Video & Reel Production](https://hendii.com/services/ai-video-and-reel-production/)
+- [Branding & Creatives](https://hendii.com/services/branding-and-creatives/)
+
+## Rajasthan City Pages (/locations/)
+- [Locations Hub](https://hendii.com/locations/)
+- [Jaipur](https://hendii.com/locations/jaipur/), [Jodhpur](https://hendii.com/locations/jodhpur/), [Udaipur](https://hendii.com/locations/udaipur/), [Kota](https://hendii.com/locations/kota/), [Ajmer](https://hendii.com/locations/ajmer/), [Bikaner](https://hendii.com/locations/bikaner/), [Alwar](https://hendii.com/locations/alwar/), [Bhilwara](https://hendii.com/locations/bhilwara/), [Sikar](https://hendii.com/locations/sikar/)
+
+## Industries (/industries/)
+- [Industries Hub](https://hendii.com/industries/)
+- [Real Estate](https://hendii.com/industries/real-estate/), [Education](https://hendii.com/industries/education/), [Clinics & Healthcare](https://hendii.com/industries/clinics-healthcare/), [Restaurants](https://hendii.com/industries/restaurants/), [Handicrafts & Export](https://hendii.com/industries/handicrafts-and-export/), [Jewellery](https://hendii.com/industries/jewellery/), [Ecommerce](https://hendii.com/industries/ecommerce/), [Local Services](https://hendii.com/industries/local-services/), [Startups](https://hendii.com/industries/startups/)
 
 ## Extended Documentation
-- [Full LLM Documentation](https://hendii.ai.studio/llms-full.txt): Detailed breakdown of deliverable scopes, FAQs, and client workflow.
+- [Full LLM Documentation](https://hendii.com/llms-full.txt)
+- [Blog Index](https://hendii.com/blog/)
+- [Sitemap XML](https://hendii.com/sitemap.xml)

@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_INDUSTRIES, type IndustryData } from '@/data/industries';
+import { getServiceBySlug } from '@/data/services';
+import { getLocationBySlug } from '@/data/locations';
+import { getBlogPostBySlug } from '@/data/blog';
+import { SITE, buildWhatsAppLink } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+export function getStaticPaths() {
+  return ALL_INDUSTRIES.map((industry) => ({
+    params: { slug: industry.slug },
+    props: { industry },
+  }));
+}
+
+interface Props {
+  industry: IndustryData;
+}
+
+const { industry } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Industries', url: '/industries/' },
+  { name: industry.name, url: `/industries/${industry.slug}/` },
+];
+
+const recommendedServiceObjs = industry.recommendedServices
+  .map((s) => getServiceBySlug(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const relatedCityObjs = industry.relatedCities
+  .map((c) => getLocationBySlug(c))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const relatedBlogObj = getBlogPostBySlug(industry.relatedBlog);
+
+const waUrl = buildWhatsAppLink(
+  `Hi Hendii! I have a ${industry.name} business and want to discuss growing leads and visibility online.`
+);
+---
+
+<BaseLayout
+  title={industry.metaTitle}
+  description={industry.metaDescription}
+  ogImage={`/images/og/industry-${industry.slug}.png`}
+  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(industry.faqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+            Industry Playbook • {industry.name}
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            {industry.heroHeadline}
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            {industry.heroSubheadline}
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="/contact/" class="px-6 py-3.5 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-sm font-bold transition">
+              Work With Me
+            </a>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-bold transition">
+              WhatsApp Me Directly
+            </a>
+          </div>
+          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Tailored for Indian &amp; Rajasthan Businesses</p>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src={`/images/industries/${industry.slug}.webp`}
+            srcset={`/images/industries/${industry.slug}-480w.webp 480w, /images/industries/${industry.slug}.webp 960w`}
+            sizes="(max-width: 1024px) 100vw, 480px"
+            alt={`Digital marketing strategy for ${industry.name}`}
+            width="960"
+            height="560"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto rounded-3xl border border-slate-200 shadow-xl"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="Strategy Summary"
+        question={industry.answerBlockQuestion}
+        answer={industry.answerBlockText}
+      />
+
+      <div class="hendii-prose">
+        <h2>Common Marketing Bottlenecks in {industry.name}</h2>
+        {industry.challengesParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>How I Build Predictable Growth for {industry.name}</h2>
+        {industry.strategyParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>Key Deliverables I Handle for You</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {industry.deliverables.map((d) => (
+          <div class="card-3d-surface rounded-2xl p-6 space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{d.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{d.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="hendii-prose">
+        <h2>Channel Mix &amp; Speed-to-Leads Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Primary Role</th>
+              <th>Best For</th>
+              <th>Typical Speed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {industry.channelTable.map((row) => (
+              <tr>
+                <td><strong>{row.channel}</strong></td>
+                <td>{row.role}</td>
+                <td>{row.bestFor}</td>
+                <td>{row.speedToLeads}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>Rajasthan &amp; Pan-India Context</h2>
+        {industry.rajasthanContextParagraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>{industry.hinglishHeading}</h2>
+        <p>{industry.hinglishParagraph}</p>
+
+        <h2>How I Measure Real ROI &amp; Collaboration Rhythm for {industry.name}</h2>
+        <p>
+          Marketing agencies often flood {industry.name.toLowerCase()} owners with vanity slide decks full of raw impressions while real inquiries stay flat. Because I handle your project personally, I evaluate progress using clear commercial signals:
+        </p>
+        <ul>
+          <li><strong>Qualified Lead &amp; Order Attribution:</strong> Every Google Search click, Meta Instant Form, WhatsApp chat tap, and checkout conversion is tracked cleanly via Google Tag Manager, GA4, and Conversions API.</li>
+          <li><strong>Speed &amp; Follow-Up Hygiene:</strong> I inspect not just Cost Per Lead, but how fast inquiries get answered on WhatsApp or phone and which ad hooks produce actual paying customers.</li>
+          <li><strong>Full Ownership &amp; Month-to-Month Flexibility:</strong> Your domain, website files, ad accounts, and customer lists remain 100% yours from day one with zero lock-in contracts.</li>
+          <li><strong>Direct Specialist Communication:</strong> Whenever an offer, seasonal batch, or product line shifts, you message me directly on WhatsApp ({SITE.phone}) and I update campaigns immediately without multi-week agency queues.</li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Recommended Services</h3>
+          <ul class="space-y-2 text-sm">
+            {recommendedServiceObjs.map((srv) => (
+              <li>
+                <a href={`/services/${srv.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                  {srv.shortTitle} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Relevant Cities &amp; Guides</h3>
+          <ul class="space-y-2 text-sm">
+            {relatedCityObjs.map((cityObj) => (
+              <li>
+                <a href={`/locations/${cityObj.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                  {cityObj.city} Digital Marketing →
+                </a>
+              </li>
+            ))}
+            {relatedBlogObj && (
+              <li>
+                <a href={`/blog/${relatedBlogObj.slug}/`} class="text-slate-700 font-semibold hover:text-[#6D28D9]">
+                  Guide: {relatedBlogObj.title} →
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={industry.faqs} heading={`${industry.name} — Frequently Asked Questions`} />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

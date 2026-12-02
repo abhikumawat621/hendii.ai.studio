@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Refund Policy', url: '/refund-policy/' },
+];
+---
+
+<BaseLayout
+  title="Refund & Cancellation Policy | Hendii Digital Marketing"
+  description="Transparent refund, milestone cancellation, and retainer notice rules for Hendii website builds, manual SEO audits, and monthly paid ad or SEO retainers."
+  ogImage="/images/og/legal.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-12 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Refund &amp; Cancellation Policy</h1>
+      <p class="text-sm text-slate-600">Last updated: {SITE.lastUpdatedHuman} • Independent Freelancer: Hendii</p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 hendii-prose">
+      <h2>1. Fair &amp; Transparent Freelance Approach</h2>
+      <p>
+        When you hire me directly as a solo freelancer, you pay for dedicated specialist time reserved exclusively for your project. My refund and cancellation policy is designed to be clear, honest, and fair to both sides before any work begins.
+      </p>
+
+      <h2>2. One-Time Projects (Websites, Technical Audits, Automations)</h2>
+      <ul>
+        <li><strong>Before Work Begins:</strong> If you cancel a project in writing within 24 hours of paying the kickoff advance and before discovery, design, or coding work has started, I refund 100% of the advance minus any applicable payment gateway/transaction charges.</li>
+        <li><strong>Once Work Is In Progress:</strong> Because specialist time, copywriting, and technical setup cannot be reversed once delivered, completed milestones and active work hours are non-refundable. If you pause or cancel mid-project, I bill only for the portion of work completed up to that notice date and deliver all work-in-progress files created for that paid portion.</li>
+        <li><strong>Post-Launch Bug Support:</strong> Any layout, link, or functional defect discovered within the agreed post-launch support window is fixed promptly by me at zero additional charge.</li>
+      </ul>
+
+      <h2>3. Monthly Retainers (SEO, Local SEO, Meta Ads, Google Ads, Social Media)</h2>
+      <ul>
+        <li><strong>Month-to-Month Freedom:</strong> I never trap clients in 6- or 12-month auto-renewing lock-in contracts. You may cancel future monthly renewals anytime by messaging or emailing me at least 5 days before your next billing date.</li>
+        <li><strong>Current Active Month:</strong> Fees for a monthly cycle already started are non-refundable once monthly strategy, optimization, creative production, or reporting work has commenced.</li>
+      </ul>
+
+      <h2>4. Third-Party Costs Paid by Client</h2>
+      <p>
+        Domains, hosting plans, WordPress/Shopify plugins, WhatsApp API provider subscriptions, and Google/Meta ad spend are paid directly by you to those respective providers and are governed exclusively by their own refund policies. Hendii cannot refund third-party ad spend or software fees. Always confirm exact recurring third-party tool subscriptions before approving setup so there are zero billing surprises later.
+      </p>
+
+      <h2>5. Delays, Pausing &amp; Client Feedback Windows</h2>
+      <p>
+        If a one-time website or automation project pauses because required content, photos, or account permissions are delayed on the client side for more than 30 days without prior notice, I reserve the right to close the sprint cleanly against work completed or schedule a restart window based on calendar availability. For monthly retainers, pausing before a new billing cycle starts is always welcome with simple written notice on email or WhatsApp.
+      </p>
+
+      <h2>6. Audit &amp; Consultation Services</h2>
+      <p>
+        My introductory 15-minute discovery call and standard Free SEO Audit are offered completely free of charge with zero obligation to hire me afterward. Where a client books a paid deep-dive Technical SEO audit, ad-account forensic review, or one-time automation build, fees become non-refundable once the audit document, code fix, or workflow has been delivered and walked through with you on screen-share or WhatsApp. This keeps milestone billing fair, predictable, and transparent for every client engagement.
+      </p>
+
+      <h2>7. Dispute Resolution &amp; Honest Communication</h2>
+      <p>
+        Because you work directly with me 1-on-1 rather than through an impersonal corporate support desk, most misunderstandings are resolved inside a single 10-minute phone call. I document deliverables, billing milestones, revision rounds, and ownership terms clearly in writing before starting every project so expectations stay aligned on both sides. If I ever realize a requested task falls outside my genuine technical capability before starting, I will tell you honestly upfront rather than taking an advance or learning on your budget.
+      </p>
+
+      <h2>8. Requesting a Cancellation or Clarification</h2>
+      <p>
+        If anything ever feels off during a project, please talk to me directly first—I resolve concerns fast and fairly. For written cancellation or refund requests, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, call <a href={`tel:${SITE.phone.replace(/\s+/g, '')}`}>{SITE.phone}</a>, or message me on <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a> during working hours ({SITE.hours}) with your project name, payment date, and invoice reference so I can verify and respond quickly. Approved refunds are processed within 5–7 business days via the original payment method (UPI, bank transfer, or card) without needless delays or hidden deductions. Whenever a project finishes early or moves in-house, I hand over all completed files, client-owned credentials, and setup notes cleanly so your campaigns continue smoothly. Please also review my <a href="/terms-and-conditions/">Terms &amp; Conditions</a>, <a href="/privacy-policy/">Privacy Policy</a>, <a href="/how-i-work/">How I Work</a> guide, and <a href="/disclaimer/">Disclaimer</a> before starting any new project with me.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

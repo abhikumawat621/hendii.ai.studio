@@ -1,0 +1,432 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Resources & Strategy Tool', url: '/resources/' },
+];
+
+const glossaryTerms = [
+  { term: 'SEO (Search Engine Optimization)', def: 'Improving website structure, speed, content, and authority so pages rank organically in Google Search.' },
+  { term: 'Local SEO / Map Pack', def: 'Optimizing Google Business Profile, reviews, and local city pages to appear in the Top 3 Google Maps results.' },
+  { term: 'Core Web Vitals (LCP, INP, CLS)', def: 'Google’s user-experience metrics measuring loading speed (< 2.5s), responsiveness (< 200ms), and layout stability (< 0.1).' },
+  { term: 'AEO (Answer Engine Optimization)', def: 'Structuring concise 40–60 word answers, question headings, lists, and FAQ/HowTo schema for Featured Snippets and voice search.' },
+  { term: 'GEO (Generative Engine Optimization)', def: 'Strengthening entity clarity, citations, tables, and llms.txt so AI tools like ChatGPT, Gemini, and Perplexity cite your brand.' },
+  { term: 'Meta CAPI (Conversions API)', def: 'Server-side event tracking complementing Meta Pixel so lead and purchase signals stay accurate despite browser ad blockers.' },
+  { term: 'Click-to-WhatsApp Ads', def: 'Meta ad campaigns opening a direct WhatsApp chat with a pre-filled inquiry prompt instead of slow forms.' },
+  { term: 'Negative Keywords', def: 'Excluded search terms in Google Ads (e.g., "free", "jobs", "PDF") preventing wasted ad clicks.' },
+  { term: 'Canonical URL', def: 'An HTML link tag telling search engines which URL is the master indexable version when duplicate variations exist.' },
+  { term: 'n8n / Make Automation', def: 'Workflow tools connecting forms, Meta Lead Ads, WhatsApp Business API, and Google Sheets automatically.' },
+];
+
+const checklists = [
+  {
+    title: 'Website Launch SEO Checklist',
+    items: [
+      'Full static/SSR HTML visible without JavaScript',
+      'Unique <title> (50–60 chars) & meta description (150–160 chars)',
+      'Exactly one H1 per page + logical H2/H3 hierarchy',
+      'WebP images with explicit width/height and descriptive alt text',
+      'GTM, GA4, Search Console, XML sitemap & robots.txt active',
+    ],
+    link: '/blog/seo-friendly-website-design-checklist-small-business/',
+  },
+  {
+    title: 'Google Business Profile Checklist',
+    items: [
+      'Accurate legal business name (zero keyword stuffing)',
+      'Narrowest primary category + truthful secondary categories',
+      'Complete services list + UTM-tagged website link',
+      '10+ real storefront/work photos + weekly Google Updates',
+      'Ethical WhatsApp review link sent after service completion',
+    ],
+    link: '/blog/local-seo-checklist-google-business-profile-rajasthan/',
+  },
+  {
+    title: 'Meta & Google Ads Pre-Launch Checklist',
+    items: [
+      'Meta Pixel + CAPI or Google Ads GTM conversion events verified',
+      '100+ negative keywords loaded before launching Google Search',
+      '"Presence in targeted location" selected (not broad interest)',
+      '3–4 distinct ad hooks (Hinglish/English) + fast mobile landing page',
+      'Instant WhatsApp greeting or Sheet alert connected for < 5-min follow-up',
+    ],
+    link: '/blog/meta-ads-whatsapp-lead-generation-guide-india/',
+  },
+];
+---
+
+<BaseLayout
+  title="Free Marketing Strategy Tool, Checklists & Glossary | Hendii"
+  description="Use my free browser Marketing Strategy and Prompt Generator (no login or API needed), plus SEO launch checklists and a clear AEO/GEO glossary by Hendii."
+  ogImage="/images/og/resources.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        Interactive Strategy Builder • Checklists • Glossary
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Free Marketing Resources, Checklists &amp; Strategy Generator
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        Generate an instant, customized 30-day growth plan, Meta Ad copy angles, Local SEO keyword map, or 30-second Reel script right inside your browser—plus use my launch checklists and SEO/GEO glossary.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 100% Free Client-Side Tools</p>
+    </div>
+  </section>
+
+  <!-- 1. INTERACTIVE CLIENT-SIDE MARKETING STRATEGY & PROMPT GENERATOR (Zero Backend / Zero API Dependency) -->
+  <section id="strategy-generator" class="py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <AnswerBlock
+        label="Free Tool"
+        question="How does Hendii’s Marketing Strategy & Prompt Generator work without an API key?"
+        answer="This rebuilt tool runs 100% locally in your browser using structured marketing frameworks I use for Indian and Rajasthan businesses—producing an instant 30-Day Growth Plan, Meta Ad hooks, Local SEO keyword cluster, or 30-second Reel script (in Hinglish, English, or Hindi) plus a ready-to-paste AI prompt."
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Input Panel -->
+        <div class="lg:col-span-5 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">1. Choose Blueprint Tool</h2>
+            <p class="text-xs text-slate-600 mt-1">All 4 tools migrated cleanly for instant client-side generation.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5" role="group" aria-label="Select marketing tool">
+            <button type="button" data-tool-btn="strategy" class="p-3 rounded-2xl border-2 border-[#6D28D9] bg-white text-left cursor-pointer">
+              <span class="block text-xs font-bold text-[#6D28D9]">30-Day Growth Plan</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">SEO, GBP &amp; Ads roadmap</span>
+            </button>
+            <button type="button" data-tool-btn="ad_copy" class="p-3 rounded-2xl border border-slate-200 bg-white text-left cursor-pointer hover:border-[#6D28D9]">
+              <span class="block text-xs font-bold text-slate-900">Meta Ad Copy</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">3 hooks + WhatsApp CTAs</span>
+            </button>
+            <button type="button" data-tool-btn="seo_keywords" class="p-3 rounded-2xl border border-slate-200 bg-white text-left cursor-pointer hover:border-[#6D28D9]">
+              <span class="block text-xs font-bold text-slate-900">Local SEO Keywords</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">Near-me &amp; city queries</span>
+            </button>
+            <button type="button" data-tool-btn="reel_script" class="p-3 rounded-2xl border border-slate-200 bg-white text-left cursor-pointer hover:border-[#6D28D9]">
+              <span class="block text-xs font-bold text-slate-900">Viral Reel Script</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">30-sec visual + voiceover</span>
+            </button>
+          </div>
+
+          <form id="strategy-gen-form" class="space-y-4">
+            <div>
+              <label for="gen-business" class="block text-xs font-bold text-slate-700 mb-1">2. Business Niche / Product *</label>
+              <input
+                id="gen-business"
+                type="text"
+                required
+                value="Dental Clinic"
+                placeholder="e.g. Dental Clinic, Jewellery Store, NEET Coaching"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="gen-city" class="block text-xs font-bold text-slate-700 mb-1">3. Target City</label>
+                <input
+                  id="gen-city"
+                  type="text"
+                  value="Jaipur"
+                  placeholder="e.g. Jaipur, Kota, Udaipur"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="gen-lang" class="block text-xs font-bold text-slate-700 mb-1">4. Language Style</label>
+                <select id="gen-lang" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none">
+                  <option value="Hinglish">Hinglish</option>
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white font-bold text-sm shadow-lg shadow-violet-600/20 transition cursor-pointer"
+            >
+              Generate Blueprint &amp; AI Prompt
+            </button>
+          </form>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-lg space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Generated Blueprint</p>
+              <h3 class="text-base font-bold text-slate-900" id="gen-output-title">30-Day Growth Plan — Dental Clinic (Jaipur)</h3>
+            </div>
+            <button
+              type="button"
+              id="gen-copy-btn"
+              class="px-3.5 py-1.5 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] text-[#5B21B6] text-xs font-bold hover:bg-[#EDE9FE] transition cursor-pointer"
+            >
+              Copy Output
+            </button>
+          </div>
+
+          <pre
+            id="gen-output-box"
+            class="whitespace-pre-wrap font-sans text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-5 max-h-[460px] overflow-y-auto"
+          >Loading default blueprint...</pre>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+            <span>Want me to execute this personally for your business?</span>
+            <a href="/contact/" class="font-bold text-[#6D28D9] hover:underline">
+              Hire Me to Execute This →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PRACTICAL CHECKLISTS -->
+  <section class="py-14 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Action Checklists</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Quick Reference Checklists</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {checklists.map((list) => (
+          <div class="card-3d-surface rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-slate-900">{list.title}</h3>
+              <ul class="space-y-2 text-sm text-slate-700">
+                {list.items.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#6D28D9] font-bold" aria-hidden="true">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a href={list.link} class="text-xs font-bold text-[#6D28D9] hover:underline">
+              Read full guide →
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SEO, ADS & GEO GLOSSARY -->
+  <section class="py-14 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Plain-English Definitions</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Digital Marketing, SEO &amp; GEO Glossary</h2>
+        <p class="text-sm text-slate-600">
+          Every marketing acronym explained without fluff so you always understand what you are buying.
+        </p>
+      </div>
+
+      <dl class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {glossaryTerms.map((item) => (
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-1.5">
+            <dt class="text-sm font-bold text-slate-900">{item.term}</dt>
+            <dd class="text-sm text-slate-600 leading-relaxed">{item.def}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="pt-2 text-sm text-slate-600 space-y-3">
+        <p>
+          <strong>How to Get the Most Out of These Free Tools:</strong> Start by running your business type and Rajasthan/Indian city through the Strategy Generator above to establish a clean 30-day execution checklist. Next, cross-check your live website against the Website Launch SEO Checklist and Google Business Profile Checklist to spot obvious leaks holding back calls or map visibility.
+        </p>
+        <p>
+          Have a question not covered here? Check all 32 answers in my <a href="/faq/" class="text-[#6D28D9] font-bold underline">FAQ Hub</a>, read my <a href="/blog/" class="text-[#6D28D9] font-bold underline">12 long-form guides</a>, or message me on <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#15803D] font-bold underline">WhatsApp</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  let selectedTool = 'strategy';
+  const toolBtns = document.querySelectorAll<HTMLButtonElement>('[data-tool-btn]');
+  const form = document.getElementById('strategy-gen-form') as HTMLFormElement | null;
+  const bizInput = document.getElementById('gen-business') as HTMLInputElement | null;
+  const cityInput = document.getElementById('gen-city') as HTMLInputElement | null;
+  const langSelect = document.getElementById('gen-lang') as HTMLSelectElement | null;
+  const outTitle = document.getElementById('gen-output-title');
+  const outBox = document.getElementById('gen-output-box');
+  const copyBtn = document.getElementById('gen-copy-btn');
+
+  const buildOutput = () => {
+    const biz = (bizInput?.value || 'Local Business').trim();
+    const city = (cityInput?.value || 'Jaipur').trim();
+    const lang = langSelect?.value || 'Hinglish';
+
+    if (selectedTool === 'strategy') {
+      if (outTitle) outTitle.textContent = `30-Day Growth Plan — ${biz} (${city})`;
+      return `30-DAY FREELANCE GROWTH PLAN FOR ${biz.toUpperCase()} (${city.toUpperCase()})
+Language Focus: ${lang}
+
+1. WEEK 1 — FOUNDATION & TRACKING
+- Audit mobile website speed (target < 2.5s LCP) and ensure clear WhatsApp & Call CTAs sit above the fold.
+- Verify Google Search Console, GA4, Meta Pixel + CAPI inside your own business accounts.
+- Overhaul Google Business Profile: exact primary category for ${biz}, complete services list, UTM website link, and 10+ real photos.
+
+2. WEEK 2 — LOCAL SEO & CONVERSION PAGE
+- Launch a dedicated ${biz} landing page mentioning key ${city} neighborhoods and local FAQs.
+- Clean up NAP consistency across key Indian directories and start sending a 1-tap WhatsApp review link to happy customers.
+
+3. WEEK 3 — META ADS & GOOGLE SEARCH TEST
+- Launch 3 Meta Ad creative angles (1 short 30s smartphone Reel + 2 clear benefit/FAQ graphics) targeting ${city} with Click-to-WhatsApp or qualifying Instant Forms.
+- Pair with Exact/Phrase Google Search keywords + 100+ negative keywords if search demand is urgent.
+
+4. WEEK 4 — WHATSAPP SPEED-TO-LEAD & REVIEW
+- Ensure every inquiry receives a warm ${lang} reply within < 5 minutes (manual template or official WhatsApp API).
+- Cut low-intent ads/keywords and shift budget strictly toward the lowest Cost Per Qualified Lead.
+
+READY-TO-USE AI PROMPT (Paste into any LLM if expanding):
+"Act as Hendii, a solo digital marketing freelancer in Rajasthan. Build a weekly task checklist for a ${biz} in ${city} focusing on Local SEO, Click-to-WhatsApp Meta Ads, and ${lang} customer hooks."`;
+    }
+
+    if (selectedTool === 'ad_copy') {
+      if (outTitle) outTitle.textContent = `Meta Ad Copy Angles — ${biz} (${city})`;
+      const hook1 =
+        lang === 'Hinglish'
+          ? `${city} me reliable ${biz} dhoondh rahe hain? Bina hidden charges ke clear consultation aur fast booking payein.`
+          : lang === 'Hindi'
+          ? `${city} में भरोसेमंद ${biz} खोज रहे हैं? पारदर्शी जानकारी और सीधी व्हाट्सएप बुकिंग के लिए अभी संपर्क करें।`
+          : `Looking for a trusted ${biz} in ${city}? Get transparent pricing, fast guidance, and direct WhatsApp booking today.`;
+      return `3 META AD COPY ANGLES FOR ${biz.toUpperCase()} IN ${city.toUpperCase()} (${lang})
+
+VARIATION 1 — PROBLEM + DIRECT WHATSAPP HOOK
+Primary Text: ${hook1}
+Headline: Book Your ${biz} Slot in ${city}
+CTA: Send WhatsApp Message
+Creative Idea: 25-second smartphone walkthrough showing your real workspace/product + bold readable captions.
+
+VARIATION 2 — COMPARISON / TRUST ANGLE
+Primary Text: Confused comparing options for ${biz} in ${city}? Check our real process, timeline, and honest pricing upfront before you visit.
+Headline: Honest ${biz} Guidance in ${city}
+CTA: Learn More / Get Details
+Creative Idea: Clean white-background comparison card with 3 clear bullet points.
+
+VARIATION 3 — LOCAL OFFER / CONSULTATION
+Primary Text: Serving families & businesses across ${city}. Tap WhatsApp below to check availability and get all details on your phone in 2 minutes.
+Headline: Message Us on WhatsApp (${city})
+CTA: WhatsApp
+
+READY-TO-USE AI PROMPT:
+"Write 5 more ${lang} Meta Ad primary text variations for a ${biz} in ${city} targeting local buyers with clear qualifying price expectations."`;
+    }
+
+    if (selectedTool === 'seo_keywords') {
+      if (outTitle) outTitle.textContent = `Local SEO Keyword Cluster — ${biz} (${city})`;
+      const slugBiz = biz.toLowerCase();
+      const slugCity = city.toLowerCase();
+      return `LOCAL SEO KEYWORD MAP FOR ${biz.toUpperCase()} (${city.toUpperCase()})
+
+1. HIGH-INTENT LOCAL & "NEAR ME" KEYWORDS
+- ${slugBiz} in ${slugCity}
+- best ${slugBiz} near me ${slugCity}
+- affordable ${slugBiz} ${slugCity}
+- top rated ${slugBiz} in ${slugCity} rajasthan
+- ${slugCity} me best ${slugBiz} (Hinglish intent)
+
+2. CONVERSATIONAL / AEO QUESTION KEYWORDS
+- How much does ${slugBiz} cost in ${slugCity}?
+- Which is the best ${slugBiz} in ${slugCity}?
+- What should I check before choosing a ${slugBiz} in ${slugCity}?
+- ${slugBiz} timings and appointment process in ${slugCity}
+
+3. GOOGLE BUSINESS PROFILE CHECKS
+- Primary Category: Match exact ${biz} core category (avoid generic "Service")
+- Attributes & Services: List every core sub-service with 2-line local descriptions
+- Website Link: Link directly to your ${city} service page with UTM tracking
+
+READY-TO-USE AI PROMPT:
+"Expand this keyword list for a ${biz} in ${city} into 15 neighborhood-specific long-tail search queries (English + Hinglish) and group them into Homepage, Service Page, and FAQ sections."`;
+    }
+
+    // reel_script
+    if (outTitle) outTitle.textContent = `30-Second Reel Script — ${biz} (${city})`;
+    const spokenHook =
+      lang === 'Hinglish'
+        ? `"Agar aap ${city} me ${biz} choose karne wale hain, toh yeh 3 galtiyan bilkul mat karna..."`
+        : lang === 'Hindi'
+        ? `"अगर आप ${city} में ${biz} चुनने जा रहे हैं, तो ये 3 ज़रूरी बातें पहले जान लें..."`
+        : `"If you are choosing a ${biz} in ${city}, check these 3 things before you spend a rupee..."`;
+    return `30–40 SECOND REEL / SHORTS SCRIPT — ${biz.toUpperCase()} (${city.toUpperCase()})
+
+[0:00–0:03 | VISUAL HOOK]
+Close-up shot in bright natural light at your desk/shop/clinic. Bold on-screen text: "3 Mistakes Choosing ${biz} in ${city}"
+Spoken (${lang}): ${spokenHook}
+
+[0:03–0:18 | VALUE POINTS]
+Cut to 3 quick clips (product close-up, real process, checklist screen).
+- Point 1: Always verify real transparent scope/pricing upfront.
+- Point 2: Check genuine local Google Maps reviews from ${city} buyers.
+- Point 3: Ask how fast after-service support responds on WhatsApp.
+
+[0:18–0:30 | CTA]
+Show your WhatsApp number or storefront sign cleanly.
+On-Screen Text: "Message us on WhatsApp for ${city} details"
+Spoken: "Save this Reel, and message us directly on WhatsApp or click the link in bio for clear ${biz} guidance in ${city}."
+
+READY-TO-USE AI PROMPT:
+"Write 3 alternative 3-second opening hooks in ${lang} for this ${biz} Reel targeting ${city} viewers."`;
+  };
+
+  const render = () => {
+    if (outBox) outBox.textContent = buildOutput();
+  };
+
+  toolBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedTool = btn.dataset.toolBtn || 'strategy';
+      toolBtns.forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'p-3 rounded-2xl border-2 border-[#6D28D9] bg-white text-left cursor-pointer'
+          : 'p-3 rounded-2xl border border-slate-200 bg-white text-left cursor-pointer hover:border-[#6D28D9]';
+        const titleEl = b.querySelector('span:first-child');
+        if (titleEl) {
+          titleEl.className = active ? 'block text-xs font-bold text-[#6D28D9]' : 'block text-xs font-bold text-slate-900';
+        }
+      });
+      render();
+    });
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    render();
+  });
+
+  copyBtn?.addEventListener('click', () => {
+    if (!outBox?.textContent) return;
+    navigator.clipboard.writeText(outBox.textContent);
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy Output';
+    }, 1800);
+  });
+
+  render();
+</script>

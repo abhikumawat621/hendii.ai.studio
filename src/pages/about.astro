@@ -1,0 +1,188 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'About Me', url: '/about/' },
+];
+
+const aboutFaqs = [
+  {
+    question: 'Are you a solo freelancer or do you outsource work to a team?',
+    answer:
+      'I operate strictly as a solo independent freelancer under my personal brand, Hendii. I do not outsource your SEO, website builds, or ad management to anonymous subcontractors—I handle the strategy and execution myself.',
+  },
+  {
+    question: 'Why do you keep your client roster limited?',
+    answer:
+      'Because one person can only give genuine attention to a limited number of active websites and ad accounts simultaneously. Capping my roster ensures I respond promptly on WhatsApp and never let your campaigns go stale.',
+  },
+  {
+    question: 'Where are you based and how do you collaborate with clients?',
+    answer:
+      'I am based in Jaipur, Rajasthan, and work remotely with clients across Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, and throughout India via WhatsApp, phone, and Google Meet.',
+  },
+  {
+    question: 'What tools do you use daily for client projects?',
+    answer:
+      'For SEO and websites: Google Search Console, GA4, Google Tag Manager, Screaming Frog, PageSpeed Insights, Astro, WordPress/WooCommerce, and Shopify. For ads & automation: Meta Ads Manager, Conversions API, Google Ads, Canva/Figma, n8n, Make, and WhatsApp Business API.',
+  },
+  {
+    question: 'Do you require long-term contracts?',
+    answer:
+      'No. Website projects run on clear milestones, and ongoing SEO/Ads retainers run month-to-month with transparent reporting.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Hendii | Solo Digital Marketer & SEO Freelancer Jaipur"
+  description="Meet Hendii, an independent digital marketing and SEO freelancer in Jaipur. Read my story, skills, tools, working style, and Freelancer vs Agency comparison."
+  ogImage="/images/og/about.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(aboutFaqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+            Personal Brand • Strictly Solo Freelancer
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            Hi, I’m Hendii — I Personally Build, Rank &amp; Scale Your Digital Presence
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            I am an independent digital marketing, SEO, website development, Meta &amp; Google Ads, and AI automation freelancer based in Jaipur, Rajasthan. Every audit, line of SEO structure, ad campaign, and WhatsApp workflow comes directly from my desk—never from an agency assembly line.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="/contact/" class="px-6 py-3.5 rounded-2xl bg-[#6D28D9] text-white text-sm font-bold hover:bg-[#7C3AED] transition">
+              Work With Me
+            </a>
+            <a href="/how-i-work/" class="px-6 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-800 text-sm font-bold hover:border-[#6D28D9] transition">
+              See How I Work →
+            </a>
+          </div>
+          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Independent Solo Freelancer</p>
+        </div>
+
+        <div class="lg:col-span-5">
+          {/* TODO: replace monogram identity card with real portrait photo once uploaded */}
+          <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-xl space-y-4">
+            <div class="rounded-2xl border border-[#DDD6FE] bg-gradient-to-br from-[#F5F3FF] via-white to-[#EDE9FE]/60 p-6 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-[#6D28D9] text-white font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-md shadow-violet-600/20" aria-hidden="true">
+                H
+              </div>
+              <div class="space-y-1">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Hendii • Solo Specialist</p>
+                <p class="text-sm font-bold text-slate-900">Direct 1-on-1 Execution From Jaipur</p>
+                <p class="text-xs text-slate-600">SEO, Websites, Meta &amp; Google Ads, and AI Workflows—personally handled.</p>
+              </div>
+            </div>
+            <img
+              src="/images/pages/about-solo-workspace.webp"
+              srcset="/images/pages/about-solo-workspace-480w.webp 480w, /images/pages/about-solo-workspace.webp 960w"
+              sizes="(max-width: 1024px) 100vw, 480px"
+              alt="Hendii 1-on-1 freelance workspace overview"
+              width="960"
+              height="560"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto rounded-2xl border border-slate-100"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="My Positioning"
+        question="What does Hendii stand for as an independent digital marketing freelancer?"
+        answer="Hendii represents direct, practical, accountable digital execution in Jaipur, Rajasthan, and across India. Instead of inflated agency pitches, opaque monthly PDFs, or bloated websites, I focus on fast mobile websites, clean Google & AI search architecture, disciplined paid ads, and honest communication."
+      />
+
+      <div class="hendii-prose">
+        <h2>My Journey &amp; Why I Work Independently</h2>
+        <p>
+          Across Jaipur and Rajasthan, I kept watching hardworking business owners—clinic doctors, jewellery brands, coaching founders, B2B exporters, and local shop owners—get burned by two extremes. Either they paid large marketing agencies hefty retainers only to get handed off to inexperienced juniors, or they hired ultra-cheap template sellers who built slow single-page websites that Google refused to rank.
+        </p>
+        <p>
+          Even my own earlier website taught me a critical technical lesson: a dark, JavaScript-rendered single-page app looks flashy to humans yet hides almost everything from Googlebot and AI crawlers. Rebuilding from scratch into a clean, multi-page static architecture reflects how I work for clients—constantly questioning what actually drives measurable visibility and stripping away what does not.
+        </p>
+        {/* TODO: add additional verified background milestones, start year, and certifications here if desired */}
+
+        <h2>My Core Skills &amp; Daily Stack</h2>
+        <ul>
+          <li><strong>Search &amp; AI Visibility (SEO / AEO / GEO):</strong> Keyword intent mapping, Local SEO &amp; Google Business Profile, Technical Core Web Vitals, Ecommerce SEO, JSON-LD schema, and llms.txt clarity.</li>
+          <li><strong>Web Engineering for Conversions:</strong> Fast static websites (Astro), WordPress &amp; WooCommerce, Shopify optimization, mobile-first layouts, and Google Tag Manager + GA4 tracking.</li>
+          <li><strong>Performance Advertising:</strong> Meta Ads Manager (Click-to-WhatsApp, Instant Forms, Pixel + CAPI), Google Search &amp; Shopping Ads, negative keyword pruning, and creative hook testing.</li>
+          <li><strong>AI &amp; WhatsApp Automation:</strong> n8n &amp; Make workflows, official WhatsApp Business API lead qualification, DPDP-compliant follow-ups, and practical AI prompt systems.</li>
+        </ul>
+
+        <h2>My Working Style &amp; Values</h2>
+        <ul>
+          <li><strong>Radical Honesty Over Fake Guarantees:</strong> I never promise "#1 ranking in 7 days" or invent fake metrics. If an ad channel or site redesign is a bad fit for your current stage, I tell you upfront.</li>
+          <li><strong>You Own Everything:</strong> Domains, hosting, Search Console, GA4, and Ad Accounts remain 100% in your name—forever.</li>
+          <li><strong>Direct Communication:</strong> You message or call me directly during working hours ({SITE.hours}), never an intermediary coordinator.</li>
+          <li><strong>Practical Language:</strong> No confusing acronyms designed to sound clever—I explain strategy in plain English or Hinglish so you always know what you are paying for.</li>
+        </ul>
+
+        <h2>Freelancer vs Agency: Why Work Directly With Me?</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Decision Factor</th>
+              <th>Working With Me (Hendii)</th>
+              <th>Typical Digital Agency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Who Handles Your Work</td>
+              <td>I handle strategy, setup, and optimization personally</td>
+              <td>Senior pitches you; junior executives manage the account</td>
+            </tr>
+            <tr>
+              <td>Response &amp; Change Speed</td>
+              <td>Direct WhatsApp &amp; phone—fast pivots within hours/days</td>
+              <td>Ticket queues, account managers, multi-day delays</td>
+            </tr>
+            <tr>
+              <td>Fee Efficiency</td>
+              <td>Lean freelance structure—no office rent or sales layers</td>
+              <td>Higher retainers subsidizing agency overhead</td>
+            </tr>
+            <tr>
+              <td>Client Attention</td>
+              <td>Capped active client roster so your account stays priority</td>
+              <td>One manager juggling 20–30+ accounts</td>
+            </tr>
+            <tr>
+              <td>When the Other Fits Better</td>
+              <td>Best for SMEs, startups, local brands &amp; D2C wanting agility</td>
+              <td>Agencies fit ₹15L+/mo enterprises needing large on-site crews</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={aboutFaqs} heading="Questions About Working With Me" />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

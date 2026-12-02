@@ -1,0 +1,258 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Contact', url: '/contact/' },
+];
+
+const contactFaqs = [
+  {
+    question: 'How fast do you reply to WhatsApp messages or inquiry forms?',
+    answer:
+      'During working hours (Mon–Sat, 9:00 AM – 8:00 PM IST), I typically reply on WhatsApp within 1–2 hours and respond to email/form submissions the same business day.',
+  },
+  {
+    question: 'Is the initial discovery call genuinely free?',
+    answer:
+      'Yes—a focused 15–20 minute call or WhatsApp review to understand your business goals and see whether my services fit your needs is 100% free.',
+  },
+  {
+    question: 'What details help you give a faster quote?',
+    answer:
+      'Sharing your business type, target city (e.g., Jaipur, Udaipur, or pan-India), current website URL (if any), and whether you need a website, SEO, or paid ads helps me give you an accurate scope right away.',
+  },
+  {
+    question: 'Can I book a Google Meet video call with you before starting?',
+    answer:
+      'Yes! Message me on WhatsApp (+91 9782546371) or submit the form below with your preferred time slot and I will send a Google Meet link.',
+  },
+  {
+    question: 'Do you sign NDAs for confidential startup or B2B projects?',
+    answer:
+      'Yes—every business discussion stays confidential and I am happy to sign a standard NDA when needed.',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact Hendii | Book a Free Strategy Call or WhatsApp Me"
+  description="Talk directly with Hendii in Jaipur, Rajasthan. Call or WhatsApp +91 9782546371, email hendiiteam@gmail.com, or book a free 15-minute strategy call today."
+  ogImage="/images/og/contact.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(contactFaqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        Direct 1-on-1 Contact • Zero Gatekeepers
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Work With Me — Let’s Talk About Your Business Growth
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        Whether you need a fast SEO-friendly website, higher Google Maps &amp; organic rankings, Meta/Google Ads, or WhatsApp automation—you talk straight to me.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Mon–Sat, 9:00 AM – 8:00 PM IST</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="Direct Channels"
+        question="How do I contact Hendii directly?"
+        answer="You can WhatsApp or call me directly at +91 9782546371, email hendiiteam@gmail.com, or submit the project inquiry form below. I reply personally Monday through Saturday between 9:00 AM and 8:00 PM IST from Jaipur, with zero gatekeepers or sales coordinators."
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Column: Direct Details & Book a Call -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-5">
+            <h2 class="text-xl font-bold text-slate-900">Direct Contact Details</h2>
+            <div class="space-y-3.5">
+              <a
+                href={SITE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#15803D] transition"
+              >
+                <span class="w-11 h-11 rounded-xl bg-green-50 text-[#15803D] flex items-center justify-center font-bold">WA</span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">WhatsApp Me (Fastest)</p>
+                  <p class="text-sm font-bold text-slate-900">{SITE.phone}</p>
+                </div>
+              </a>
+
+              <a
+                href={`tel:${SITE.phone.replace(/\s+/g, '')}`}
+                class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#6D28D9] transition"
+              >
+                <span class="w-11 h-11 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center font-bold">TEL</span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">Direct Phone Call</p>
+                  <p class="text-sm font-bold text-slate-900">{SITE.phone}</p>
+                </div>
+              </a>
+
+              <a
+                href={`mailto:${SITE.email}`}
+                class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#6D28D9] transition"
+              >
+                <span class="w-11 h-11 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center font-bold">@</span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">Email Me Directly</p>
+                  <p class="text-sm font-bold text-slate-900">{SITE.email}</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 text-sm text-slate-700 space-y-1.5">
+              <p><strong>Base City:</strong> Jaipur, Rajasthan, India</p>
+              <p><strong>Service Area:</strong> All of Rajasthan &amp; pan-India remote</p>
+              <p><strong>Working Hours:</strong> {SITE.hours}</p>
+            </div>
+          </div>
+
+          <!-- Book a Call Card -->
+          {/* TODO: embed real Calendly booking widget here if desired later */}
+          <div class="rounded-3xl border border-[#DDD6FE] bg-[#F5F3FF]/70 p-6 space-y-3">
+            <h2 class="text-lg font-bold text-slate-900">Book a Free 15-Minute Discovery Call</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Prefer talking live via phone or Google Meet before hiring? Message me your preferred morning or evening slot on WhatsApp, or share your availability in the inquiry form.
+            </p>
+            <a
+              href={SITE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block px-5 py-2.5 rounded-xl bg-[#6D28D9] text-white text-xs font-bold hover:bg-[#7C3AED] transition"
+            >
+              Request Call Slot on WhatsApp →
+            </a>
+          </div>
+
+          <!-- Regional Service Coverage Card -->
+          {/* TODO: add verified Google Business Profile map embed iframe once live */}
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Service Coverage Area</p>
+            <p class="text-sm font-bold text-slate-900">Based in Jaipur, Rajasthan — Remote Across India</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Serving Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, and pan-India businesses via phone, WhatsApp, and Google Meet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Project Inquiry Form -->
+        <div class="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 shadow-xl shadow-violet-950/5">
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Send Me Your Project Details</h2>
+          <p class="text-sm text-slate-600 mb-6">
+            Tell me a bit about your business and goals—I will reply personally with clear next steps.
+          </p>
+
+          <form id="contact-inquiry-form" action="/thank-you/" method="get" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-name" class="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+                <input id="c-name" name="name" type="text" required placeholder="e.g. Rahul Sharma" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none" />
+              </div>
+              <div>
+                <label for="c-phone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
+                <input id="c-phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-email" class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                <input id="c-email" name="email" type="email" placeholder="you@business.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none" />
+              </div>
+              <div>
+                <label for="c-city" class="block text-xs font-bold text-slate-700 mb-1">City / Location</label>
+                <input id="c-city" name="city" type="text" placeholder="e.g. Jaipur, Jodhpur, Delhi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-business" class="block text-xs font-bold text-slate-700 mb-1">Business Name &amp; Industry</label>
+                <input id="c-business" name="business" type="text" placeholder="e.g. Dental Clinic / Jewellery D2C" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none" />
+              </div>
+              <div>
+                <label for="c-service" class="block text-xs font-bold text-slate-700 mb-1">Service Needed</label>
+                <select id="c-service" name="service" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none">
+                  <option value="SEO Services">SEO Services</option>
+                  <option value="Local SEO & Google Maps">Local SEO &amp; Google Maps</option>
+                  <option value="Technical SEO">Technical SEO</option>
+                  <option value="Ecommerce SEO">Ecommerce SEO</option>
+                  <option value="Website Development">Website Development</option>
+                  <option value="Meta Ads Management">Meta Ads Management</option>
+                  <option value="Google Ads (PPC)">Google Ads (PPC)</option>
+                  <option value="Social Media Management">Social Media Management</option>
+                  <option value="AI Marketing & WhatsApp Automation">AI Marketing &amp; WhatsApp Automation</option>
+                  <option value="Complete Growth Partnership">Complete Growth Partnership</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="c-message" class="block text-xs font-bold text-slate-700 mb-1">Project Goals &amp; Website URL</label>
+              <textarea id="c-message" name="message" rows="4" placeholder="Share your current website (if any), main challenge, and what you want to achieve in the next 3 months..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex items-start gap-2 text-xs text-slate-700">
+              <input id="c-consent" type="checkbox" required class="mt-0.5 accent-[#6D28D9]" />
+              <label for="c-consent" class="text-slate-700">
+                I agree to share this inquiry directly with Hendii per the{' '}
+                <a href="/privacy-policy/" class="!text-[#6D28D9] font-semibold underline hover:!text-[#4C1D95]">Privacy Policy</a>.
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-4 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white font-bold text-sm shadow-lg shadow-violet-600/20 transition cursor-pointer"
+            >
+              Send Inquiry Directly to Hendii
+            </button>
+            <p class="text-[11px] text-slate-500 text-center">
+              Note for deployment: connect this static form to Formspree/Netlify Forms or use the instant WhatsApp button on the confirmation screen.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Helpful Next-Step Context -->
+      <div class="hendii-prose pt-4">
+        <h2>What Happens After You Reach Out to Me?</h2>
+        <p>
+          Unlike larger agencies where your contact form gets routed into an automated CRM drip before a salesperson calls three days later, every inquiry sent through this page comes straight to me. I review your business category, city, and current website or Google Business Profile before replying—so our very first WhatsApp chat or phone call focuses directly on practical ideas rather than generic discovery scripts.
+        </p>
+        <p>
+          Before messaging, feel free to explore <a href="/services/">all 13 services I handle</a>, review <a href="/pricing/">my transparent freelance packages</a>, check <a href="/how-i-work/">my 5-step process</a>, or read <a href="/faq/">answers to 32 common questions</a>. Whether you run a clinic in Jaipur, a factory in Alwar or Bhilwara, a coaching center in Kota or Sikar, or an ecommerce brand shipping across India, I look forward to speaking with you directly.
+        </p>
+        <p>
+          Even if you are still in the early planning stage and unsure whether to prioritize a website rebuild, Local Google Maps SEO, or Meta/Google Ads first, drop a quick WhatsApp message—an honest 15-minute conversation upfront often saves weeks of trial and error. You stay 100% free to decide next steps with zero sales pressure or follow-up spam. Working hours are Monday through Saturday, 9:00 AM to 8:00 PM IST.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={contactFaqs} heading="Contact & Discovery Call FAQs" />
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-inquiry-form') as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener('submit', () => {
+      const fd = new FormData(form);
+      const summary = `New Project Inquiry for Hendii\nName: ${fd.get('name')}\nPhone: ${fd.get('phone')}\nEmail: ${fd.get('email')}\nCity: ${fd.get('city')}\nBusiness: ${fd.get('business')}\nService: ${fd.get('service')}\nDetails: ${fd.get('message')}`;
+      sessionStorage.setItem('hendii_last_inquiry', summary);
+    });
+  }
+</script>

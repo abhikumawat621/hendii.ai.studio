@@ -1,0 +1,242 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { ALL_BLOG_POSTS, getBlogPostBySlug, type BlogPostData } from '@/data/blog';
+import { getServiceBySlug } from '@/data/services';
+import { SITE } from '@/data/site';
+import { getBlogPostingSchema, getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+export function getStaticPaths() {
+  return ALL_BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPostData;
+}
+
+const { post } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: post.category, url: `/blog/${post.slug}/` },
+];
+
+const relatedServiceObjs = post.relatedServices
+  .map((s) => getServiceBySlug(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const relatedPostObjs = post.relatedPosts
+  .map((slug) => getBlogPostBySlug(slug))
+  .filter((x): x is BlogPostData => Boolean(x));
+
+const blogSchema = getBlogPostingSchema({
+  headline: post.title,
+  description: post.metaDescription,
+  url: `/blog/${post.slug}/`,
+  image: `/images/og/blog-${post.slug}.png`,
+  datePublished: post.publishedDate,
+  dateModified: post.updatedDate,
+  keywords: [post.primaryKeyword, ...post.secondaryKeywords],
+});
+---
+
+<BaseLayout
+  title={post.metaTitle}
+  description={post.metaDescription}
+  ogImage={`/images/og/blog-${post.slug}.png`}
+  ogType="article"
+  schemas={[getBreadcrumbSchema(breadcrumbs), blogSchema, getFAQSchema(post.faqs)]}
+>
+  <article>
+    <header class="hendii-soft-mesh pt-10 pb-12 border-b border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+          <span class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6]">{post.category}</span>
+          <span class="text-slate-600">{post.readTime}</span>
+          <span aria-hidden="true" class="text-slate-400">•</span>
+          <span class="text-slate-600">Last updated: <time datetime={post.updatedDate}>{post.updatedDate}</time></span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+          {post.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          {post.metaDescription}
+        </p>
+
+        <img
+          src={`/images/blog/${post.slug}.webp`}
+          srcset={`/images/blog/${post.slug}-480w.webp 480w, /images/blog/${post.slug}.webp 960w`}
+          sizes="(max-width: 768px) 100vw, 800px"
+          alt={post.title}
+          width="960"
+          height="560"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg mt-4"
+        />
+      </div>
+    </header>
+
+    <div class="py-12 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <AnswerBlock
+          label="Key Answer"
+          question={post.answerBlockQuestion}
+          answer={post.answerBlockText}
+        />
+
+        <div class="hendii-prose">
+          {post.introParagraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+
+          {post.sections.map((sec) => (
+            <section>
+              {sec.level === 'h3' ? <h3>{sec.heading}</h3> : <h2>{sec.heading}</h2>}
+              {sec.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+              {sec.bullets && (
+                <ul>
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {sec.table && (
+                <table>
+                  <thead>
+                    <tr>
+                      {sec.table.headers.map((h) => (
+                        <th>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sec.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, idx) => (
+                          <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+          ))}
+
+          <h2>{post.hinglishTakeawayHeading}</h2>
+          <p>{post.hinglishTakeaway}</p>
+
+          <h2>Practical Action Steps You Can Take Today</h2>
+          <ol>
+            <li><strong>Audit your current baseline:</strong> Inspect your website in Google Search Console, run mobile PageSpeed Insights, or request a <a href="/free-seo-audit/">Free SEO Audit from me</a> before making random changes.</li>
+            <li><strong>Confirm asset ownership:</strong> Verify that your domain, hosting, GA4, Google Business Profile, and Meta/Google Ad accounts live under your own business email.</li>
+            <li><strong>Fix high-leverage gaps first:</strong> Prioritize crawlable dedicated service pages, <a href="/services/technical-seo/">Core Web Vitals speed</a>, and <a href="/services/email-and-whatsapp-marketing/">fast WhatsApp follow-up</a> before scaling ad spend.</li>
+            <li><strong>Track real inquiries, not vanity clicks:</strong> Connect form submissions, phone taps, and WhatsApp clicks inside Google Tag Manager and GA4 so every rupee of effort ties back to real leads.</li>
+            <li><strong>Work directly with one accountable specialist:</strong> Whether you execute these steps internally or hire an independent freelancer like me 1-on-1, avoid bloated agency layers that slow down weekly iteration.</li>
+          </ol>
+
+          <h2>How I Apply This Playbook on Real Client Projects</h2>
+          <p>
+            When a business owner in Jaipur, Jodhpur, Udaipur, Kota, or anywhere across India reaches out to me about this exact challenge, I never start with generic templates. First, I inspect their live search presence, mobile speed, and tracking setup manually to spot where money or traffic is leaking right now.
+          </p>
+          <p>
+            Next, I prioritize the highest-impact 20% of fixes—whether that means turning a slow single-page website into clean crawlable static pages, cleaning up Google Ads negative keywords and Meta Conversions API tracking, or wiring instant WhatsApp lead qualification so prospects never wait hours for a reply. Because I handle implementation personally without account-manager handoffs, small businesses see practical clarity and faster execution right from week one.
+          </p>
+          <h3>Pre-Execution Quality Checklist I Follow Every Time</h3>
+          <ul>
+            <li><strong>Verify Baseline Data First:</strong> Never tweak campaigns or rebuild pages blindly without checking Google Search Console impressions, GA4 conversion events, and mobile Core Web Vitals first.</li>
+            <li><strong>Keep Client Assets 100% Owned by the Client:</strong> Domains, web hosting, Search Console, Google Business Profile, and Meta/Google Ad billing always stay under your own email—zero vendor lock-in.</li>
+            <li><strong>Align English Clarity With Local Hinglish Intent:</strong> Write clear, human explanations that match how buyers across Rajasthan and India actually search and text on WhatsApp.</li>
+            <li><strong>Eliminate Hidden Friction:</strong> Test every landing page, form, and WhatsApp button on a real mid-range Android phone over 4G mobile data before driving paid clicks.</li>
+            <li><strong>Review Weekly, Not Once a Quarter:</strong> Small weekly optimizations to search terms, creative hooks, and internal links compound faster than occasional massive overhauls.</li>
+          </ul>
+          <p>
+            If you want an honest second pair of eyes on how this topic applies to your specific industry and city, explore my <a href="/services/">dedicated services</a>, check <a href="/pricing/">my transparent packages</a>, review <a href="/how-i-work/">how I work step by step</a>, or message me directly on WhatsApp (+91 9782546371).
+          </p>
+
+          <h2>Credible Sources &amp; Official Documentation Referenced</h2>
+          <ul>
+            {post.sources.map((src) => (
+              <li>
+                <a href={src.url} target="_blank" rel="noopener noreferrer">
+                  {src.title}
+                </a>{' '}
+                — {src.publisher}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Author Bio Box (E-E-A-T) -->
+        <aside aria-label="About the Author" class="rounded-3xl border border-[#DDD6FE] bg-[#F5F3FF]/60 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-[#6D28D9] text-white font-extrabold text-2xl flex items-center justify-center shrink-0">
+            H
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Written Personally By</p>
+            <h2 class="text-lg font-bold text-slate-900">Hendii — Freelance Digital Marketer &amp; SEO Specialist</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              I am an independent digital marketing, SEO, website development, Meta &amp; Google Ads, and AI automation freelancer based in Jaipur, Rajasthan. Every guide on hendii.com is written from hands-on client work across Rajasthan and India—no outsourced filler.
+            </p>
+            <div class="flex flex-wrap gap-4 text-xs font-bold pt-1">
+              <a href="/about/" class="text-[#6D28D9] hover:underline">About Me →</a>
+              <a href="/contact/" class="text-[#6D28D9] hover:underline">Book a Free Call →</a>
+              <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#15803D] hover:underline">
+                WhatsApp {SITE.phone} →
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Internal Links -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Related Services I Offer</h3>
+            <ul class="space-y-2 text-sm">
+              {relatedServiceObjs.map((srv) => (
+                <li>
+                  <a href={`/services/${srv.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                    {srv.shortTitle} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-slate-200 p-6 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Keep Reading</h3>
+            <ul class="space-y-2 text-sm">
+              {relatedPostObjs.map((p) => (
+                <li>
+                  <a href={`/blog/${p.slug}/`} class="text-[#6D28D9] font-semibold hover:underline">
+                    {p.title} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={post.faqs} heading="Quick Questions on This Topic" />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

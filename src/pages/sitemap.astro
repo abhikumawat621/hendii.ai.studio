@@ -1,0 +1,149 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { ALL_SERVICES } from '@/data/services';
+import { ALL_LOCATIONS } from '@/data/locations';
+import { ALL_INDUSTRIES } from '@/data/industries';
+import { ALL_BLOG_POSTS } from '@/data/blog';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'HTML Sitemap', url: '/sitemap/' },
+];
+
+const corePages = [
+  { title: 'Home', href: '/' },
+  { title: 'About Me (Freelancer Story)', href: '/about/' },
+  { title: 'How I Work (5-Step Process)', href: '/how-i-work/' },
+  { title: 'My Packages & Pricing', href: '/pricing/' },
+  { title: 'Portfolio', href: '/portfolio/' },
+  { title: 'Case Studies', href: '/case-studies/' },
+  { title: 'Testimonials', href: '/testimonials/' },
+  { title: 'Free SEO Audit', href: '/free-seo-audit/' },
+  { title: 'Contact & Book a Call', href: '/contact/' },
+  { title: 'FAQs (32 Answers)', href: '/faq/' },
+  { title: 'Resources & Strategy Generator', href: '/resources/' },
+];
+
+const legalPages = [
+  { title: 'Privacy Policy', href: '/privacy-policy/' },
+  { title: 'Terms & Conditions', href: '/terms-and-conditions/' },
+  { title: 'Refund Policy', href: '/refund-policy/' },
+  { title: 'Disclaimer', href: '/disclaimer/' },
+  { title: 'XML Sitemap', href: '/sitemap.xml' },
+  { title: 'Robots.txt', href: '/robots.txt' },
+  { title: 'llms.txt', href: '/llms.txt' },
+  { title: 'llms-full.txt', href: '/llms-full.txt' },
+];
+---
+
+<BaseLayout
+  title="HTML Sitemap & Page Directory Guide | Hendii Jaipur"
+  description="Browse every indexable page on hendii.com—core pages, 13 digital marketing and SEO services, 9 Rajasthan cities, 9 industries, 12 blog posts, and policies."
+  ogImage="/images/og/sitemap.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-12 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900">Complete HTML Sitemap &amp; Website Directory</h1>
+      <p class="text-base text-slate-600 max-w-3xl leading-relaxed">
+        Every crawlable, static HTML page on <strong>hendii.com</strong> is organized clearly below so human visitors, search engines, and AI assistants can navigate my complete solo freelance digital marketing architecture without dead ends or orphan pages.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 63 Indexable URLs + Technical Endpoints</p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-2">
+        <h2 class="text-base font-bold text-slate-900">Start Here for Organic Growth</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          If your priority is ranking higher on Google Search, appearing in ChatGPT or Perplexity citations, and climbing into the Google Maps Top 3 pack across Jaipur and Rajasthan, begin with my <a href="/free-seo-audit/" class="text-[#6D28D9] font-semibold hover:underline">Free Manual SEO Audit</a> followed by my dedicated <a href="/services/seo-services/" class="text-[#6D28D9] font-semibold hover:underline">SEO Services</a>, <a href="/services/local-seo/" class="text-[#6D28D9] font-semibold hover:underline">Local SEO</a>, and <a href="/services/technical-seo/" class="text-[#6D28D9] font-semibold hover:underline">Technical SEO</a> pages.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-2">
+        <h2 class="text-base font-bold text-slate-900">Start Here for Fast Websites &amp; Paid Leads</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Need calls and WhatsApp inquiries immediately while organic rankings build up? Explore <a href="/services/website-development/" class="text-[#6D28D9] font-semibold hover:underline">Website Development</a>, <a href="/services/meta-ads-management/" class="text-[#6D28D9] font-semibold hover:underline">Meta Ads Management</a>, <a href="/services/google-ads-ppc/" class="text-[#6D28D9] font-semibold hover:underline">Google Ads (PPC)</a>, and <a href="/services/ai-marketing-automation/" class="text-[#6D28D9] font-semibold hover:underline">AI &amp; WhatsApp Automation</a>, then check transparent scopes on <a href="/pricing/" class="text-[#6D28D9] font-semibold hover:underline">My Packages</a>.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-2">
+        <h2 class="text-base font-bold text-slate-900">How This Directory Helps Crawlers &amp; Clients</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Every link below resolves cleanly via trailing-slash directory URLs matching the canonical links inside <a href="/sitemap.xml" class="text-[#6D28D9] font-semibold hover:underline">sitemap.xml</a> and <a href="/llms.txt" class="text-[#6D28D9] font-semibold hover:underline">llms.txt</a>. Whether you run a clinic in Jaipur, a coaching institute in Kota, a hotel in Udaipur, or a jewellery store selling pan-India, use the city, industry, and blog sections to review exact strategies first.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <div class="space-y-4">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">Core Pages</h2>
+        <ul class="space-y-2 text-sm">
+          {corePages.map((p) => (
+            <li><a href={p.href} class="text-[#6D28D9] font-medium hover:underline">{p.title}</a></li>
+          ))}
+        </ul>
+
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-4">Legal &amp; Technical Files</h2>
+        <ul class="space-y-2 text-sm">
+          {legalPages.map((p) => (
+            <li><a href={p.href} class="text-[#6D28D9] font-medium hover:underline">{p.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">Services ({ALL_SERVICES.length + 1})</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/services/" class="text-slate-900 font-bold hover:text-[#6D28D9]">Services Hub</a></li>
+          {ALL_SERVICES.map((s) => (
+            <li><a href={`/services/${s.slug}/`} class="text-[#6D28D9] font-medium hover:underline">{s.title}</a></li>
+          ))}
+        </ul>
+
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-4">Rajasthan Locations ({ALL_LOCATIONS.length + 1})</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/locations/" class="text-slate-900 font-bold hover:text-[#6D28D9]">Locations Hub</a></li>
+          {ALL_LOCATIONS.map((l) => (
+            <li><a href={`/locations/${l.slug}/`} class="text-[#6D28D9] font-medium hover:underline">{l.city}, Rajasthan</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">Industries ({ALL_INDUSTRIES.length + 1})</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/industries/" class="text-slate-900 font-bold hover:text-[#6D28D9]">Industries Hub</a></li>
+          {ALL_INDUSTRIES.map((i) => (
+            <li><a href={`/industries/${i.slug}/`} class="text-[#6D28D9] font-medium hover:underline">{i.name}</a></li>
+          ))}
+        </ul>
+
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-4">Blog Guides ({ALL_BLOG_POSTS.length + 1})</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/blog/" class="text-slate-900 font-bold hover:text-[#6D28D9]">Blog Index</a></li>
+          {ALL_BLOG_POSTS.map((b) => (
+            <li><a href={`/blog/${b.slug}/`} class="text-[#6D28D9] font-medium hover:underline">{b.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hendii-prose">
+      <h2>How to Choose Your Starting Path on Hendii.com</h2>
+      <p>
+        Every page listed in this sitemap serves a distinct stage of building reliable digital growth as an independent client working directly with me. If you already have an existing website that fails to generate phone calls or WhatsApp leads, begin on the <a href="/free-seo-audit/">Free SEO Audit</a> page so I can inspect your live HTML source code, mobile Core Web Vitals, schema markup, canonical tags, internal linking structure, and Google Business Profile visibility manually before recommending any budget or work plan.
+      </p>
+      <p>
+        If you are comparing working with a solo specialist versus a larger multi-tier firm, read <a href="/about/">About Me</a>, review my <a href="/how-i-work/">5-Step Process</a>, and read my detailed breakdown on <a href="/blog/freelancer-vs-digital-marketing-agency-india/">Freelancer vs Digital Marketing Agency in India</a>. You can also explore <a href="/resources/">Resources &amp; Strategy Tools</a> for instant client-side campaign blueprints, launch checklists, and SEO/GEO terminology before scheduling a free 15-minute call on my <a href="/contact/">Contact page</a> or messaging/calling <a href={`tel:${SITE.phone.replace(/\s+/g, '')}`}>{SITE.phone}</a> (Mon–Sat 9:00 AM – 8:00 PM IST).
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Portfolio', url: '/portfolio/' },
+];
+
+// TODO: replace concept showcase notes with verified client URLs & metrics once approved
+const conceptShowcases = [
+  {
+    label: 'Live Flagship Build',
+    title: 'Hendii.com Multi-Page Static SEO & GEO Rebuild',
+    category: 'Astro Static Architecture • Technical SEO • 3D Motion',
+    summary:
+      'Live flagship architecture demonstrating how I migrate single-page client-rendered JavaScript websites into 65+ static crawlable URLs with Three.js + GSAP motion, white-theme readability, and full JSON-LD schema.',
+    highlights: [
+      '66 static crawlable pages readable with JavaScript disabled',
+      'Person + ProfessionalService + Service + FAQPage + BlogPosting schemas',
+      'Clean Core Web Vitals optimization & per-page OG images',
+    ],
+    todoNote: 'Live right now on hendii.com • Inspect source HTML, schema & speed directly',
+  },
+  {
+    label: 'Concept Blueprint',
+    title: 'Local Clinic Google Maps + Appointment Funnel Blueprint',
+    category: 'Local SEO • Google Business Profile • Conversion Web Design',
+    summary:
+      'Sample capability architecture showing how I structure a clinic website with dedicated treatment pages, neighborhood relevance, and 1-tap WhatsApp appointment booking.',
+    highlights: [
+      'Treatment-specific landing pages mapped to local search queries',
+      'UTM-tracked Google Business Profile + compliant review QR flow',
+      'Mobile-first speed tailored for 4G patient searches',
+    ],
+    todoNote: 'Architecture blueprint • Client metrics published only upon owner approval',
+  },
+  {
+    label: 'Concept Blueprint',
+    title: 'D2C Jewellery & Handicraft Collection SEO + Meta Catalog Setup',
+    category: 'Ecommerce SEO • Meta Pixel/CAPI • WhatsApp Recovery',
+    summary:
+      'Sample capability showcase demonstrating collection URL structuring, WebP product lookbooks, Product JSON-LD, and Click-to-WhatsApp styling concierge flows.',
+    highlights: [
+      'Buyer-intent collection structure + canonical filter control',
+      'Meta Pixel + Conversions API event deduplication architecture',
+      'Automated WhatsApp abandoned-cart & COD confirmation messages',
+    ],
+    todoNote: 'Architecture blueprint • Client metrics published only upon owner approval',
+  },
+  {
+    label: 'Concept Blueprint',
+    title: 'Education / Coaching Admission Funnel & WhatsApp Brochure Automation',
+    category: 'Meta Reels Ads • Google Search • n8n Automation',
+    summary:
+      'Sample concept workflow showing how student/parent leads from Meta Instant Forms log straight into Google Sheets and receive an automated WhatsApp prospectus.',
+    highlights: [
+      'Intent-qualified Meta Lead Form + Hinglish Reel hook structure',
+      'Instant webhook -> Google Sheet + official WhatsApp API greeting',
+      'Counselor instant alert preventing cold lead drop-off',
+    ],
+    todoNote: 'Architecture blueprint • Client metrics published only upon owner approval',
+  },
+];
+---
+
+<BaseLayout
+  title="Portfolio & Sample Growth Showcases | Hendii Jaipur"
+  description="Explore Hendii web architecture, technical SEO structures, and clearly labeled concept showcases built with honest deliverables and zero fake client claims."
+  ogImage="/images/og/portfolio.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        Transparent Portfolio • Zero Fabricated Metrics
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Portfolio &amp; Sample Capability Showcases
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        I never invent fake client names, stock screenshots, or made-up ROI numbers. Below you can inspect my real flagship build (this site itself) plus clearly labeled sample/concept architectures while verified client case permissions are added.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Verified Work &amp; Transparent Concept Builds</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <AnswerBlock
+        label="Honesty Policy"
+        question="Why does Hendii label concept projects clearly instead of inventing client logos?"
+        answer="Too many freelancers and marketing agencies display invented logos or stolen design screenshots. I showcase only verified live builds—starting with hendii.com itself—plus clearly labeled sample concept architectures so you see exactly how I structure code, technical SEO, and lead funnels before hiring me."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        {conceptShowcases.map((item) => (
+          <article class="card-3d-surface rounded-3xl p-7 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold">
+                  {item.label}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">{item.category}</span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">{item.title}</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">{item.summary}</p>
+              <ul class="space-y-1.5 text-sm text-slate-700 pt-1">
+                {item.highlights.map((h) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#6D28D9] font-bold" aria-hidden="true">✓</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+              {item.todoNote}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* TODO: add verified client portfolio URLs, screenshots & approved metrics once client consent is granted */}
+      <div class="rounded-3xl border border-[#DDD6FE] bg-[#F5F3FF]/60 p-8 text-center space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">See My Approach Live</p>
+        <h2 class="text-xl font-bold text-slate-900">Want a Custom Website &amp; Growth Walkthrough for Your Business?</h2>
+        <p class="text-sm text-slate-600 max-w-2xl mx-auto">
+          Request a <a href="/free-seo-audit/" class="text-[#6D28D9] font-bold underline">Free Manual SEO Audit</a> and I will inspect your live website and share concrete examples relevant to your exact industry.
+        </p>
+      </div>
+
+      <div class="hendii-prose">
+        <h2>What Every Website &amp; Growth Build From Me Guarantees Technically</h2>
+        <p>
+          Right now you can test my engineering and SEO standards live on <strong>hendii.com</strong> itself: disable JavaScript in your browser to confirm every heading and paragraph remains readable, inspect the structured JSON-LD in the page source, check mobile responsiveness down to 360px, and click through 65+ crawlable pages with zero broken links.
+        </p>
+        <p>
+          Every client build I deliver follows those same quality principles—fast WebP imagery, clean heading hierarchy, mobile-first conversion paths, Google Tag Manager &amp; GA4 tracking, and complete account ownership in your own name. If you would like a live walkthrough of how I would structure pages, keywords, or Meta/Google Ads for your exact business before committing, <a href="/contact/">book a free 15-minute call</a> with me today or request a <a href="/free-seo-audit/">Free SEO Audit</a> from my desk in Jaipur, Rajasthan. You can also message me directly on <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a> or call <a href={`tel:${SITE.phone.replace(/\s+/g, '')}`}>{SITE.phone}</a> for a quick review of your existing website or landing page.
+        </p>
+        <h2>Explore Related Capability Pages</h2>
+        <ul>
+          <li><a href="/case-studies/">Case Studies &amp; Growth Frameworks</a></li>
+          <li><a href="/services/website-development/">Website Development Deliverables &amp; Tech Stack</a></li>
+          <li><a href="/services/seo-services/">SEO &amp; GEO Optimization Process</a></li>
+          <li><a href="/how-i-work/">My 5-Step Execution Workflow</a></li>
+          <li><a href="/pricing/">My Packages &amp; Transparent Scope</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

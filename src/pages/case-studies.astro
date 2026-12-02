@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Case Studies', url: '/case-studies/' },
+];
+
+// TODO: replace concept frameworks with 2–3 verified client case studies once approved
+const sampleFrameworks = [
+  {
+    tag: 'Live Architecture Breakdown',
+    title: 'Migrating an Unindexed Single-Page JS Site to a 65-Page Static SEO Architecture',
+    problem:
+      'Client-side React single-page apps render an empty `<div id="root"></div>`, leaving Googlebot and AI search tools unable to crawl separate services, locations, or FAQs.',
+    execution: [
+      'Split monolithic SPA tabs into dedicated static HTML URLs (`/services/*`, `/locations/*`, `/industries/*`, `/blog/*`).',
+      'Preserved existing GTM container and Search Console verification while implementing clean 301 redirect mappings.',
+      'Replaced dark unindexed markup with clean white UI, WebP assets, XML sitemap, llms.txt, and validated JSON-LD schemas.',
+    ],
+    todoMetrics: 'Live architecture deployed on hendii.com • Client outcome case studies added upon approval',
+  },
+  {
+    tag: 'Sample / Concept Breakdown',
+    title: 'Structuring Local Map Pack + Click-to-WhatsApp Ads for a Jaipur Clinic',
+    problem:
+      'Clinics relying solely on word-of-mouth or unoptimized Google listings miss high-intent nearby treatment searches and lose paid clicks to slow generic homepages.',
+    execution: [
+      'GBP primary/secondary category alignment, treatment catalog, UTM tracking, and ethical patient review QR workflow.',
+      'Dedicated mobile treatment pages paired with policy-compliant Google Search & Click-to-WhatsApp Meta campaigns.',
+      'Automated WhatsApp slot inquiry greeting + Google Sheet sync for clinic reception.',
+    ],
+    todoMetrics: 'Concept workflow blueprint • Verified client clinic figures shared strictly upon client consent',
+  },
+  {
+    tag: 'Sample / Concept Breakdown',
+    title: 'Reducing Wasted Ad Spend With Search Term Scrubs & CAPI Deduplication',
+    problem:
+      'Unmonitored Google Broad Match campaigns and browser-only Meta Pixels regularly leak 30–50% of SME ad spend on irrelevant clicks and missing conversion signals.',
+    execution: [
+      'Switched to strict Exact/Phrase intent clusters, pre-loaded 100+ negative keywords, and fixed "Presence" geo-fencing.',
+      'Added Meta Conversions API (CAPI) alongside Pixel + higher-intent Instant Form qualifying questions.',
+    ],
+    todoMetrics: 'Concept workflow blueprint • Client CPL and ROAS exports shared privately on discovery calls',
+  },
+];
+---
+
+<BaseLayout
+  title="Case Studies & Growth Frameworks Guide | Hendii Jaipur"
+  description="Inspect Hendii step-by-step problem-to-execution marketing frameworks and concept case studies covering Technical SEO, Websites, Google Maps, and Meta Ads."
+  ogImage="/images/og/case-studies.png"
+  schemas={[getBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        Execution Breakdowns • Sample Frameworks + Real Slots
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Case Studies &amp; Problem-to-Execution Growth Frameworks
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        How I diagnose broken websites, stagnant Google Map listings, and leaky ad accounts. Sample/concept breakdowns below illustrate my exact workflow while verified client results await publication permission.
+      </p>
+      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Transparent Diagnostic Frameworks</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <AnswerBlock
+        label="Verification Standard"
+        question="Are these case studies real client results or sample frameworks?"
+        answer="To maintain strict honesty and avoid fabricated ROI claims, every breakdown below is clearly marked as a live architecture study or sample concept framework showing my real diagnostic and execution steps. Client-specific figures publish only once written client permission is granted."
+      />
+
+      <div class="space-y-6">
+        {sampleFrameworks.map((cs) => (
+          <article class="card-3d-surface rounded-3xl p-7 sm:p-9 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold">
+              {cs.tag}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">{cs.title}</h2>
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">The Problem</p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">{cs.problem}</p>
+            </div>
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">My Execution Playbook</p>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                {cs.execution.map((step) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#6D28D9] font-bold" aria-hidden="true">✓</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+              Verified Client Metrics: {cs.todoMetrics}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="hendii-prose">
+        <h2>How I Structure Real Case Studies When Client Consent Is Granted</h2>
+        <p>
+          Whenever a client approves publishing a real case study, I document four transparent sections so other business owners can evaluate the work realistically: (1) Starting Baseline (live HTML/speed issues, Search Console impressions, or wasted ad spend), (2) Constraints &amp; Budget (never hiding how much ad spend or time was required), (3) Exact Actions Executed by Me Personally, and (4) Verified Outcomes pulled straight from Google Search Console, GA4, or Ads Manager.
+        </p>
+        <p>
+          Unlike exaggerated agency slides that showcase cherry-picked "10x traffic" screenshots without mentioning whether those visitors actually bought anything or how much paid budget funded the spike, every breakdown I publish separates organic Search Console growth, Google Maps call/direction actions, and paid Cost Per Qualified Lead clearly. Real clarity helps you judge whether a specific channel fits your margins before committing budget.
+        </p>
+        <h2>How Sample Frameworks Map Directly to My Core Services</h2>
+        <p>
+          Every framework above corresponds directly to deliverables inside <a href="/services/technical-seo/">Technical SEO</a>, <a href="/services/local-seo/">Local SEO &amp; Google Maps</a>, <a href="/services/meta-ads-management/">Meta Ads Management</a>, and <a href="/services/website-development/">Website Development</a>. Message me directly on <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a> or call <a href={`tel:${SITE.phone.replace(/\s+/g, '')}`}>{SITE.phone}</a> if you want me to walk you through how a similar framework applies to your business today.
+        </p>
+        <h2>Want Me to Audit Your Live Setup?</h2>
+        <p>
+          Instead of reading theoretical numbers, let me inspect your actual website, Search Console, or Google Business Profile. Request a <a href="/free-seo-audit/">Free SEO Audit</a>, explore <a href="/portfolio/">my Portfolio</a>, check <a href="/how-i-work/">how I work step by step</a>, or review <a href="/pricing/">My Packages</a>.
+        </p>
+        {/* TODO: replace sample frameworks with 2–3 verified client case studies once approved */}
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>
