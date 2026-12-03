@@ -4,6 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import AnswerBlock from '@/components/AnswerBlock.astro';
 import FAQAccordion from '@/components/FAQAccordion.astro';
 import CTABanner from '@/components/CTABanner.astro';
+import SocialIcons from '@/components/SocialIcons.astro';
 import { SITE } from '@/data/site';
 import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
 
@@ -70,11 +71,14 @@ const aboutFaqs = [
               See How I Work →
             </a>
           </div>
-          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Independent Solo Freelancer</p>
+          <p class="text-xs text-slate-500">
+            Last updated: <time datetime={SITE.updatedContentDate}>{SITE.updatedContentDateHuman}</time> • Independent Solo Freelancer
+          </p>
         </div>
 
         <div class="lg:col-span-5">
-          {/* TODO: replace monogram identity card with real portrait photo once uploaded */}
+          <!-- TODO: [[FILL: full real name]] -->
+          <!-- TODO: [[FILL: photo path]] -->
           <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-xl space-y-4">
             <div class="rounded-2xl border border-[#DDD6FE] bg-gradient-to-br from-[#F5F3FF] via-white to-[#EDE9FE]/60 p-6 flex items-center gap-4">
               <div class="w-14 h-14 rounded-2xl bg-[#6D28D9] text-white font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-md shadow-violet-600/20" aria-hidden="true">
@@ -137,6 +141,17 @@ const aboutFaqs = [
           <li><strong>Direct Communication:</strong> You message or call me directly during working hours ({SITE.hours}), never an intermediary coordinator.</li>
           <li><strong>Practical Language:</strong> No confusing acronyms designed to sound clever—I explain strategy in plain English or Hinglish so you always know what you are paying for.</li>
         </ul>
+
+        <h2>Find Me Online</h2>
+        <p>
+          Connect directly on my official social profiles:
+        </p>
+        <div class="not-prose py-2">
+          <SocialIcons showLabels />
+        </div>
+        <p class="text-sm text-slate-600">
+          Direct email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
 
         <h2>Freelancer vs Agency: Why Work Directly With Me?</h2>
         <table>

@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import AnswerBlock from '@/components/AnswerBlock.astro';
 import FAQAccordion from '@/components/FAQAccordion.astro';
+import SocialIcons from '@/components/SocialIcons.astro';
 import { SITE } from '@/data/site';
 import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
 
@@ -58,7 +59,9 @@ const contactFaqs = [
       <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
         Whether you need a fast SEO-friendly website, higher Google Maps &amp; organic rankings, Meta/Google Ads, or WhatsApp automation—you talk straight to me.
       </p>
-      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Mon–Sat, 9:00 AM – 8:00 PM IST</p>
+      <p class="text-xs text-slate-500">
+        Last updated: <time datetime={SITE.updatedContentDate}>{SITE.updatedContentDateHuman}</time> • Mon–Sat, 9:00 AM – 8:00 PM IST
+      </p>
     </div>
   </section>
 
@@ -116,6 +119,10 @@ const contactFaqs = [
               <p><strong>Base City:</strong> Jaipur, Rajasthan, India</p>
               <p><strong>Service Area:</strong> All of Rajasthan &amp; pan-India remote</p>
               <p><strong>Working Hours:</strong> {SITE.hours}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Official Profiles</p>
+              <SocialIcons showLabels />
             </div>
           </div>
 

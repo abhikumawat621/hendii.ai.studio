@@ -1,5 +1,6 @@
 ---
 import HendiiLogo from './HendiiLogo.astro';
+import SocialIcons from './SocialIcons.astro';
 import { SITE } from '@/data/site';
 ---
 
@@ -82,7 +83,10 @@ import { SITE } from '@/data/site';
           <li><a href="/testimonials/" class="hover:text-[#6D28D9] transition">Testimonials</a></li>
           <li><a href="/faq/" class="hover:text-[#6D28D9] transition">FAQs (30+ Answers)</a></li>
         </ul>
-        {/* TODO: render verified Hendii social profile links from SITE.socialProfiles once real URLs are added */}
+        <div class="pt-2 space-y-2">
+          <p class="text-xs font-semibold text-slate-800">Official Profiles:</p>
+          <SocialIcons />
+        </div>
         <div class="pt-2 text-xs text-slate-600">
           <p class="font-semibold text-slate-800">Working Hours:</p>
           <p>{SITE.hours}</p>

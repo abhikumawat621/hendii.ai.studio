@@ -4,8 +4,22 @@ import { ALL_SERVICES } from '@/data/services';
 import { ALL_LOCATIONS } from '@/data/locations';
 import { ALL_INDUSTRIES } from '@/data/industries';
 import { ALL_BLOG_POSTS } from '@/data/blog';
+import { CASE_STUDY_ENTRIES } from '@/data/portfolio';
 
 export const GET: APIRoute = () => {
+  const changedPaths = new Set([
+    '/',
+    '/about/',
+    '/contact/',
+    '/portfolio/',
+    '/case-studies/',
+    '/industries/handicrafts-and-export/',
+    '/services/ai-marketing-automation/',
+    '/disclaimer/',
+    '/sitemap/',
+    ...CASE_STUDY_ENTRIES.map((c) => `/case-studies/${c.slug}/`),
+  ]);
+
   const staticPaths = [
     '/',
     '/about/',
@@ -30,6 +44,7 @@ export const GET: APIRoute = () => {
   ];
 
   const dynamicPaths = [
+    ...CASE_STUDY_ENTRIES.map((c) => `/case-studies/${c.slug}/`),
     ...ALL_SERVICES.map((s) => `/services/${s.slug}/`),
     ...ALL_LOCATIONS.map((l) => `/locations/${l.slug}/`),
     ...ALL_INDUSTRIES.map((i) => `/industries/${i.slug}/`),
@@ -37,17 +52,17 @@ export const GET: APIRoute = () => {
   ];
 
   const allUrls = [...staticPaths, ...dynamicPaths];
-  const lastmod = SITE.lastUpdated;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls
-  .map(
-    (p) => `  <url>
+  .map((p) => {
+    const lastmod = changedPaths.has(p) ? SITE.updatedContentDate : SITE.lastUpdated;
+    return `  <url>
     <loc>${SITE.url}${p}</loc>
     <lastmod>${lastmod}</lastmod>
-  </url>`
-  )
+  </url>`;
+  })
   .join('\n')}
 </urlset>
 `;

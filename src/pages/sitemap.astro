@@ -5,6 +5,7 @@ import { ALL_SERVICES } from '@/data/services';
 import { ALL_LOCATIONS } from '@/data/locations';
 import { ALL_INDUSTRIES } from '@/data/industries';
 import { ALL_BLOG_POSTS } from '@/data/blog';
+import { CASE_STUDY_ENTRIES } from '@/data/portfolio';
 import { SITE } from '@/data/site';
 import { getBreadcrumbSchema } from '@/utils/schema';
 
@@ -52,7 +53,9 @@ const legalPages = [
       <p class="text-base text-slate-600 max-w-3xl leading-relaxed">
         Every crawlable, static HTML page on <strong>hendii.com</strong> is organized clearly below so human visitors, search engines, and AI assistants can navigate my complete solo freelance digital marketing architecture without dead ends or orphan pages.
       </p>
-      <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • 63 Indexable URLs + Technical Endpoints</p>
+      <p class="text-xs text-slate-500">
+        Last updated: {SITE.updatedContentDateHuman} • {63 + CASE_STUDY_ENTRIES.length} Indexable URLs + Technical Endpoints
+      </p>
     </div>
   </section>
 
@@ -86,6 +89,14 @@ const legalPages = [
         <ul class="space-y-2 text-sm">
           {corePages.map((p) => (
             <li><a href={p.href} class="text-[#6D28D9] font-medium hover:underline">{p.title}</a></li>
+          ))}
+        </ul>
+
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 pt-4">Case Studies ({CASE_STUDY_ENTRIES.length + 1})</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/case-studies/" class="text-slate-900 font-bold hover:text-[#6D28D9]">Case Studies Hub</a></li>
+          {CASE_STUDY_ENTRIES.map((c) => (
+            <li><a href={`/case-studies/${c.slug}/`} class="text-[#6D28D9] font-medium hover:underline">{c.clientName} Case Study</a></li>
           ))}
         </ul>
 

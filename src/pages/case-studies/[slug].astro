@@ -1,0 +1,242 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { CASE_STUDY_ENTRIES, type CaseStudyEntry } from '@/data/portfolio';
+import { SITE } from '@/data/site';
+import { getArticleSchema, getBreadcrumbSchema } from '@/utils/schema';
+
+export function getStaticPaths() {
+  return CASE_STUDY_ENTRIES.map((caseStudy) => ({
+    params: { slug: caseStudy.slug },
+    props: { caseStudy },
+  }));
+}
+
+interface Props {
+  caseStudy: CaseStudyEntry;
+}
+
+const { caseStudy } = Astro.props;
+
+const imageRelPath = `/images/case-studies/${caseStudy.slug}.webp`;
+const imageExists = fs.existsSync(path.join(process.cwd(), 'public', 'images', 'case-studies', `${caseStudy.slug}.webp`));
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Case Studies', url: '/case-studies/' },
+  { name: caseStudy.clientName, url: `/case-studies/${caseStudy.slug}/` },
+];
+
+const articleSchema = getArticleSchema({
+  headline: caseStudy.title,
+  description: caseStudy.metaDescription,
+  url: `/case-studies/${caseStudy.slug}/`,
+  image: caseStudy.ogImage,
+  datePublished: caseStudy.publishedDate,
+  dateModified: caseStudy.updatedDate,
+  keywords: caseStudy.keywords,
+});
+---
+
+<BaseLayout
+  title={caseStudy.metaTitle}
+  description={caseStudy.metaDescription}
+  ogImage={caseStudy.ogImage}
+  ogType="article"
+  schemas={[getBreadcrumbSchema(breadcrumbs), articleSchema]}
+>
+  <article>
+    <header class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+          <span class="px-3 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9]">
+            {caseStudy.label}
+          </span>
+          <span class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6]">
+            {caseStudy.clientLocation}
+          </span>
+          {caseStudy.clientSince && (
+            <span class="text-slate-600">Established {caseStudy.clientSince}</span>
+          )}
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+          {caseStudy.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+          {caseStudy.clientDescription}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={caseStudy.outboundUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-sm font-bold transition"
+          >
+            {caseStudy.outboundLabel} ↗
+          </a>
+          <a
+            href="/contact/"
+            class="px-5 py-3 rounded-2xl bg-white border border-slate-300 hover:border-[#6D28D9] text-slate-900 text-sm font-bold transition"
+          >
+            Discuss Your Project
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          {caseStudy.stack.map((tech) => (
+            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <p class="text-xs text-slate-500">
+          Last updated: <time datetime={caseStudy.updatedDate}>{SITE.updatedContentDateHuman}</time> • Handled personally by Hendii
+        </p>
+
+        {imageExists ? (
+          <img
+            src={imageRelPath}
+            alt={caseStudy.heroImageAlt || `${caseStudy.clientName} case study overview`}
+            width="960"
+            height="560"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg mt-4"
+          />
+        ) : (
+          <Fragment set:html={`<!-- TODO: Place /public/images/case-studies/${caseStudy.slug}.webp (960x560 WebP) if visual preview is added later -->`} />
+        )}
+      </div>
+    </header>
+
+    <section class="py-14 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- 1) Starting baseline -->
+        <section class="card-3d-surface rounded-3xl p-7 sm:p-9 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            Section 01
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">1. Starting Baseline</h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            {caseStudy.startingBaseline.summary}
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700">
+            {caseStudy.startingBaseline.points.map((pt) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#6D28D9] font-bold" aria-hidden="true">•</span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          {caseStudy.startingBaseline.pendingFillTodos.map((todo) => (
+            <Fragment set:html={`<!-- TODO: ${todo} -->`} />
+          ))}
+        </section>
+
+        <!-- 2) Constraints & scope -->
+        <section class="card-3d-surface rounded-3xl p-7 sm:p-9 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            Section 02
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">2. Constraints &amp; Scope</h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            {caseStudy.constraintsAndScope.summary}
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700">
+            {caseStudy.constraintsAndScope.points.map((pt) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#6D28D9] font-bold" aria-hidden="true">✓</span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          {caseStudy.constraintsAndScope.pendingFillTodos.map((todo) => (
+            <Fragment set:html={`<!-- TODO: ${todo} -->`} />
+          ))}
+        </section>
+
+        <!-- 3) Exact actions I executed -->
+        <section class="space-y-5">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+              Section 03
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900">3. Exact Actions I Executed</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {caseStudy.actionsExecuted.items.map((item) => (
+              <div class="card-3d-surface rounded-2xl p-6 space-y-2.5">
+                <h3 class="text-base font-bold text-slate-900">{item.title}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                {item.pendingFillTodo && (
+                  <Fragment set:html={`<!-- TODO: ${item.pendingFillTodo} -->`} />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 4) Verified outcomes -->
+        <section class="card-3d-surface rounded-3xl p-7 sm:p-9 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            Section 04
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">4. Verified Outcomes &amp; Public Proof</h2>
+          {caseStudy.publicProof && (
+            <div class="space-y-2">
+              <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                {caseStudy.publicProof.summary}
+              </p>
+              {caseStudy.publicProof.pendingFillTodos.map((todo) => (
+                <Fragment set:html={`<!-- TODO: ${todo} -->`} />
+              ))}
+            </div>
+          )}
+          {caseStudy.verifiedOutcomes.points.length > 0 && (
+            <ul class="space-y-2 text-sm text-slate-700">
+              {caseStudy.verifiedOutcomes.points.map((pt) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#6D28D9] font-bold" aria-hidden="true">✓</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {caseStudy.verifiedOutcomes.pendingFillTodos.map((todo) => (
+            <Fragment set:html={`<!-- TODO: ${todo} -->`} />
+          ))}
+        </section>
+
+        <!-- Related Services, Location & Industry Links -->
+        <section class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">Related Services &amp; Pages</h2>
+          <div class="flex flex-wrap gap-3">
+            {caseStudy.internalLinks.map((link) => (
+              <a
+                href={link.href}
+                class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#6D28D9] text-sm font-semibold text-[#6D28D9] transition"
+              >
+                {link.label} →
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </section>
+  </article>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>

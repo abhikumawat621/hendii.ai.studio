@@ -94,7 +94,7 @@ const whatsappServiceUrl = buildWhatsAppLink(
             </a>
           </div>
           <p class="text-xs text-slate-500">
-            Last updated: {SITE.lastUpdatedHuman} • Available across Jaipur, Rajasthan &amp; India
+            Last updated: {service.slug === 'ai-marketing-automation' ? SITE.updatedContentDateHuman : SITE.lastUpdatedHuman} • Available across Jaipur, Rajasthan &amp; India
           </p>
         </div>
 
@@ -242,6 +242,24 @@ const whatsappServiceUrl = buildWhatsAppLink(
           ))}
         </div>
       </div>
+
+      {service.slug === 'ai-marketing-automation' && (
+        <div class="rounded-3xl border border-[#DDD6FE] bg-[#F5F3FF]/60 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Built &amp; Running in Production</p>
+            <h3 class="text-lg font-bold text-slate-900">Inspect Live n8n &amp; AI Automations Built by Me</h3>
+            <p class="text-sm text-slate-600">
+              Review step-by-step workflows covering my WhatsApp AI Agent (Gemini + Claude), Daily Instagram Video Upload Automation, Automated Email Sender, and Daily Client Tool Recommendations.
+            </p>
+          </div>
+          <a
+            href="/portfolio/#live-automations"
+            class="px-5 py-3 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-xs font-bold transition shrink-0"
+          >
+            See live automations →
+          </a>
+        </div>
+      )}
 
       <!-- Internal Hub-and-Spoke Links -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">

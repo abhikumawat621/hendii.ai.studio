@@ -73,7 +73,9 @@ const waUrl = buildWhatsAppLink(
               WhatsApp Me Directly
             </a>
           </div>
-          <p class="text-xs text-slate-500">Last updated: {SITE.lastUpdatedHuman} • Tailored for Indian &amp; Rajasthan Businesses</p>
+          <p class="text-xs text-slate-500">
+            Last updated: {industry.slug === 'handicrafts-and-export' ? SITE.updatedContentDateHuman : SITE.lastUpdatedHuman} • Tailored for Indian &amp; Rajasthan Businesses
+          </p>
         </div>
         <div class="lg:col-span-5">
           <img
@@ -166,6 +168,24 @@ const waUrl = buildWhatsAppLink(
           <li><strong>Direct Specialist Communication:</strong> Whenever an offer, seasonal batch, or product line shifts, you message me directly on WhatsApp ({SITE.phone}) and I update campaigns immediately without multi-week agency queues.</li>
         </ul>
       </div>
+
+      {industry.slug === 'handicrafts-and-export' && (
+        <div class="rounded-3xl border border-[#DDD6FE] bg-[#F5F3FF]/60 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Featured Industry Case Study</p>
+            <h3 class="text-lg font-bold text-slate-900">Mohit Handicrafts (Jaipur, Est. 1989)</h3>
+            <p class="text-sm text-slate-600">
+              See how I handled WordPress, WooCommerce &amp; Elementor website customisation, SEO, and Instagram management for a Jaipur gemstone and stone handicrafts exporter.
+            </p>
+          </div>
+          <a
+            href="/case-studies/mohit-handicrafts/"
+            class="px-5 py-3 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-xs font-bold transition shrink-0"
+          >
+            Read Mohit Handicrafts Case Study →
+          </a>
+        </div>
+      )}
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="rounded-2xl border border-slate-200 p-6 space-y-3">

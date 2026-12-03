@@ -84,7 +84,11 @@ const heroTitleWords = ['Digital', 'Marketing', '&', 'SEO', 'Specialist', 'in', 
           </div>
 
           <div class="space-y-3">
-            <h1 data-split-reveal class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.08] tracking-tight">
+            <h1
+              data-split-reveal
+              aria-label="Hi, I'm Hendii — Your 1-on-1 Digital Marketing & SEO Specialist in Jaipur, Rajasthan"
+              class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.08] tracking-tight"
+            >
               <span class="block text-[#6D28D9] text-xl sm:text-2xl font-bold mb-1.5">Hi, I’m Hendii — Your 1-on-1</span>{' '}
               {heroTitleWords.map((word, idx) => (
                 <>
@@ -278,6 +282,71 @@ const heroTitleWords = ['Digital', 'Marketing', '&', 'SEO', 'Specialist', 'in', 
     </div>
   </section>
 
+  <!-- 4B. SELECTED WORK STRIP -->
+  <section class="py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            Selected Work
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Client Case Study &amp; Live Systems
+          </h2>
+        </div>
+        <a href="/portfolio/" class="text-sm font-bold text-[#6D28D9] hover:underline shrink-0">
+          Explore Full Portfolio →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-group>
+        <a
+          href="/case-studies/mohit-handicrafts/"
+          data-reveal-item
+          class="card-3d-surface tilt-card rounded-2xl p-6 flex flex-col justify-between gap-4 group"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] border border-[#DDD6FE] text-[11px] font-bold text-[#6D28D9]">
+                Client Case Study • Jaipur
+              </span>
+              <span class="text-xs font-semibold text-slate-400 group-hover:text-[#6D28D9] transition">→</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#6D28D9] transition">
+              Mohit Handicrafts — Website, SEO &amp; Instagram
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              WordPress, WooCommerce &amp; Elementor website build, complete SEO execution, and Instagram management (@mohit_handicrafts89) for a Jaipur manufacturer and exporter since 1989.
+            </p>
+          </div>
+          <span class="text-xs font-bold text-[#6D28D9]">Read case study →</span>
+        </a>
+
+        <a
+          href="/portfolio/#live-automations"
+          data-reveal-item
+          class="card-3d-surface tilt-card rounded-2xl p-6 flex flex-col justify-between gap-4 group"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] border border-[#DDD6FE] text-[11px] font-bold text-[#6D28D9]">
+                Live Automations • n8n &amp; AI
+              </span>
+              <span class="text-xs font-semibold text-slate-400 group-hover:text-[#6D28D9] transition">→</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#6D28D9] transition">
+              4 Live Marketing &amp; Client Automations Built by Me
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Inspect my WhatsApp AI Agent (Gemini + Claude fallback), Daily Instagram Video Upload Automation, Automated Gmail Sender, and Daily Client Tool Recommendations.
+            </p>
+          </div>
+          <span class="text-xs font-bold text-[#6D28D9]">See live automations →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. SAMPLE GROWTH VISUAL & PROCESS PREVIEW (CLEARLY LABELED SAMPLE ILLUSTRATION) -->
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -290,7 +359,7 @@ const heroTitleWords = ['Digital', 'Marketing', '&', 'SEO', 'Specialist', 'in', 
             Clear Milestones From Free Audit to Compounding Leads
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            I follow a transparent 5-step rhythm on every project: (1) Free Discovery &amp; Baseline Audit, (2) Custom Keyword, Funnel &amp; Scope Blueprint, (3) Hands-On Website, SEO &amp; Ad Build, (4) Core Web Vitals &amp; Tracking QA, and (5) Launch &amp; Weekly Optimization.
+            I follow a transparent 5-step rhythm on every project: (1) Free Discovery &amp; Baseline Audit, (2) Custom Keyword, Funnel &amp; Scope Plan, (3) Hands-On Website, SEO &amp; Ad Build, (4) Core Web Vitals &amp; Tracking QA, and (5) Launch &amp; Weekly Optimization.
           </p>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             Whether you understand Search Console inside-out or have never opened Google Analytics before, I explain every metric in plain language and give you weekly progress updates on WhatsApp.
@@ -309,14 +378,14 @@ const heroTitleWords = ['Digital', 'Marketing', '&', 'SEO', 'Specialist', 'in', 
           <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 shadow-lg space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Illustrative Growth Curve (Sample Data)</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Illustrative Growth Curve</p>
                 <h3 class="text-base font-bold text-slate-900">Paid Quick-Start + Compounding Organic SEO</h3>
               </div>
               <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">
-                Sample Model
+                Illustrative Model
               </span>
             </div>
-            <svg viewBox="0 0 520 210" class="w-full h-auto" role="img" aria-label="Sample illustrative chart showing immediate ad traffic paired with compounding SEO growth">
+            <svg viewBox="0 0 520 210" class="w-full h-auto" role="img" aria-label="Illustrative chart showing immediate ad traffic paired with compounding SEO growth">
               <line x1="40" y1="175" x2="500" y2="175" stroke="#CBD5E1" stroke-width="1.5" />
               <line x1="40" y1="125" x2="500" y2="125" stroke="#E2E8F0" stroke-dasharray="4 4" />
               <line x1="40" y1="75" x2="500" y2="75" stroke="#E2E8F0" stroke-dasharray="4 4" />
@@ -346,7 +415,7 @@ const heroTitleWords = ['Digital', 'Marketing', '&', 'SEO', 'Specialist', 'in', 
               <text x="455" y="196" fill="#475569" font-size="11" font-family="sans-serif">Month 9+</text>
             </svg>
             <p class="text-xs text-slate-600">
-              <strong class="text-slate-900">Note:</strong> Chart above is an illustrative sample model—not a guaranteed result. Paid Ads generate fast Month-1 inquiries while clean SEO compounds over 3–6+ months.
+              <strong class="text-slate-900">Note:</strong> Chart above is an illustrative model—not a guaranteed result. Paid Ads generate fast Month-1 inquiries while clean SEO compounds over 3–6+ months.
             </p>
           </div>
         </div>

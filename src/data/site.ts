@@ -17,8 +17,33 @@ export const SITE = {
   gscVerification: 'TFaNQ0Rd-2HhTiuvDKDCe1dewiFvs640rcMJ8N-qa5A',
   lastUpdated: '2026-11-30',
   lastUpdatedHuman: 'November 30, 2026',
-  // TODO: add real Hendii social URLs (Instagram, LinkedIn, X, YouTube, GBP) to sameAs once verified
-  sameAs: [] as string[],
+  updatedContentDate: '2026-12-03',
+  updatedContentDateHuman: 'December 3, 2026',
+  officialProfiles: [
+    {
+      platform: 'Instagram',
+      handle: '@hendii_com',
+      url: 'https://www.instagram.com/hendii_com',
+      ariaLabel: 'Hendii on Instagram',
+    },
+    {
+      platform: 'LinkedIn',
+      handle: 'hendii-team',
+      url: 'https://www.linkedin.com/in/hendii-team-a1a93443a/',
+      ariaLabel: 'Hendii on LinkedIn',
+    },
+    {
+      platform: 'X',
+      handle: '@hendii_com',
+      url: 'https://x.com/hendii_com',
+      ariaLabel: 'Hendii on X',
+    },
+  ] as const,
+  sameAs: [
+    'https://www.instagram.com/hendii_com',
+    'https://www.linkedin.com/in/hendii-team-a1a93443a/',
+    'https://x.com/hendii_com',
+  ] as string[],
   areaServedCities: [
     'Jaipur',
     'Jodhpur',

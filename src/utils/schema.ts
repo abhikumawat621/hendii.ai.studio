@@ -21,6 +21,7 @@ export function getPersonSchema() {
     description:
       'Hendii is an independent digital marketing, SEO, website development, Meta Ads, and AI marketing automation freelancer based in Jaipur, Rajasthan, India.',
     url: `${SITE.url}/`,
+    image: `${SITE.url}/images/brand/hendii-logo.png`,
     email: SITE.email,
     telephone: SITE.phone,
     homeLocation: {
@@ -88,9 +89,11 @@ export function getWebSiteSchema() {
     '@id': `${SITE.url}/#website`,
     url: `${SITE.url}/`,
     name: SITE.brand,
+    image: `${SITE.url}/images/brand/hendii-logo.png`,
     description: SITE.description,
     inLanguage: 'en-IN',
     publisher: { '@id': `${SITE.url}/#person` },
+    sameAs: [...SITE.sameAs],
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -178,6 +181,33 @@ export function getBlogPostingSchema(params: {
 }) {
   return {
     '@type': 'BlogPosting',
+    headline: params.headline,
+    description: params.description,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': params.url.startsWith('http') ? params.url : `${SITE.url}${params.url}`,
+    },
+    image: params.image.startsWith('http') ? params.image : `${SITE.url}${params.image}`,
+    datePublished: params.datePublished,
+    dateModified: params.dateModified,
+    author: { '@id': `${SITE.url}/#person` },
+    publisher: { '@id': `${SITE.url}/#person` },
+    inLanguage: 'en-IN',
+    ...(params.keywords ? { keywords: params.keywords.join(', ') } : {}),
+  };
+}
+
+export function getArticleSchema(params: {
+  headline: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified: string;
+  keywords?: string[];
+}) {
+  return {
+    '@type': 'Article',
     headline: params.headline,
     description: params.description,
     mainEntityOfPage: {

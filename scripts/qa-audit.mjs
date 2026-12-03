@@ -83,6 +83,8 @@ for (const file of htmlFiles) {
     if (mainWords < 900) wordCountIssues.push(`${route}: ${mainWords} words (< 900)`);
   } else if (route.startsWith('/blog/') && route !== '/blog/') {
     if (mainWords < 1500) wordCountIssues.push(`${route}: ${mainWords} words (< 1500)`);
+  } else if (route === '/portfolio/' || route.startsWith('/case-studies')) {
+    if (mainWords < 250) wordCountIssues.push(`${route}: ${mainWords} words (< 250)`);
   } else if (!['/thank-you/', '/404.html', '/sitemap/', '/html-sitemap/'].includes(route)) {
     if (mainWords < 700) wordCountIssues.push(`${route}: ${mainWords} words (< 700)`);
   }

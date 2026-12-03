@@ -11,15 +11,30 @@
 - **Working Hours**: Mon–Sat, 9:00 AM – 8:00 PM IST
 - **Service Area**: Jaipur (base), Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, all of Rajasthan, and India
 
+## Official Profiles
+- **Instagram**: https://www.instagram.com/hendii_com
+- **LinkedIn**: https://www.linkedin.com/in/hendii-team-a1a93443a/
+- **X**: https://x.com/hendii_com
+- **Email**: hendiiteam@gmail.com
+
 ## Core Pages
 - [Home](https://hendii.com/): Overview of my 1-on-1 freelance digital marketing, SEO, web development, ads, and AI automation services.
-- [About Me](https://hendii.com/about/): My solo freelancer story, working style, tools, and honest Freelancer vs Agency comparison.
+- [About Me](https://hendii.com/about/): My solo freelancer story, working style, tools, official profiles, and Freelancer vs Agency comparison.
+- [Portfolio](https://hendii.com/portfolio/): Client work, my own static site rebuild, and 4 live n8n/AI automations.
+- [Case Studies](https://hendii.com/case-studies/): Documented client case studies and live automation index.
+- [Case Study: Mohit Handicrafts](https://hendii.com/case-studies/mohit-handicrafts/): WordPress, WooCommerce, Elementor website build, SEO, and Instagram management for a Jaipur exporter since 1989.
 - [How I Work](https://hendii.com/how-i-work/): My 5-step process, communication cadence, reporting, timelines, and tools.
 - [My Packages & Pricing](https://hendii.com/pricing/): Monthly retainers and one-time website/SEO packages with clear inclusions.
 - [Free SEO Audit](https://hendii.com/free-seo-audit/): Request a free manual website, SEO, and Google Business Profile audit from me.
-- [Contact & Book a Call](https://hendii.com/contact/): Direct inquiry form, WhatsApp link, phone, and email.
-- [FAQs](https://hendii.com/faq/): 30+ English and Hinglish/Hindi questions and answers on SEO, websites, ads, and pricing.
-- [Resources & AI Strategy Tool](https://hendii.com/resources/): Interactive client-side marketing strategy & prompt generator, checklists, and glossary.
+- [Contact & Book a Call](https://hendii.com/contact/): Direct inquiry form, WhatsApp link, phone, email, and official social profiles.
+- [FAQs](https://hendii.com/faq/): 32 English and Hinglish/Hindi questions and answers on SEO, websites, ads, and pricing.
+- [Resources & AI Strategy Tool](https://hendii.com/resources/): Interactive client-side marketing workflow tool, checklists, and glossary.
+
+## Live Automations Built by Me (https://hendii.com/portfolio/#live-automations)
+- [WhatsApp AI Agent](https://hendii.com/portfolio/#whatsapp-ai-agent): Built in n8n; engages on WhatsApp and sends daily free AI and automation tool tips (Gemini first with Claude fallback).
+- [Daily Instagram Video Upload Automation](https://hendii.com/portfolio/#daily-instagram-video-upload): n8n + AI generates short-video scripts/assets and uploads one video to Instagram daily.
+- [Automated Email Sender](https://hendii.com/portfolio/#automated-email-sender): Daily scheduled email report/newsletter dispatched via Gmail.
+- [Daily Client Tool-Recommendation Message](https://hendii.com/portfolio/#daily-client-tool-recommendation): Sends active clients daily free tools matched to their field or interest.
 
 ## Services (/services/)
 - [SEO Services](https://hendii.com/services/seo-services/)
