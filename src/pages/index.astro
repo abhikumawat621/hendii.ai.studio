@@ -85,9 +85,12 @@ const heroTitleWords = ['Digital', 'Marketing', '&', 'SEO', 'Specialist', 'in', 
 
           <div class="space-y-3">
             <h1 data-split-reveal class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.08] tracking-tight">
-              <span class="block text-[#6D28D9] text-xl sm:text-2xl font-bold mb-1.5">Hi, I’m Hendii — Your 1-on-1</span>
-              {heroTitleWords.map((word) => (
-                <span class="split-word mr-[0.22em]">{word}</span>
+              <span class="block text-[#6D28D9] text-xl sm:text-2xl font-bold mb-1.5">Hi, I’m Hendii — Your 1-on-1</span>{' '}
+              {heroTitleWords.map((word, idx) => (
+                <>
+                  <span class="split-word">{word}</span>
+                  {idx < heroTitleWords.length - 1 ? ' ' : ''}
+                </>
               ))}
             </h1>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">

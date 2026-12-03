@@ -242,9 +242,16 @@
     }
   };
 
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(() => { void initHero3D(); });
+  const scheduleHero3D = () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => { void initHero3D(); }, { timeout: 2000 });
+    } else {
+      setTimeout(() => { void initHero3D(); }, 200);
+    }
+  };
+  if (document.readyState === 'complete') {
+    scheduleHero3D();
   } else {
-    setTimeout(() => { void initHero3D(); }, 150);
+    window.addEventListener('load', scheduleHero3D, { once: true });
   }
 </script>

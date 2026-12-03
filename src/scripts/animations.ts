@@ -29,18 +29,18 @@ export function initHendiiMotion() {
     return;
   }
 
-  // 2. Hero word reveal using Web Animations API (zero layout thrash)
+  // 2. Hero word reveal using transform-only Web Animations API (keeps opacity 1 so LCP is instant)
   document.querySelectorAll<HTMLElement>('[data-split-reveal]').forEach((el) => {
     const words = el.querySelectorAll<HTMLElement>('.split-word');
     words.forEach((word, i) => {
       word.animate(
         [
-          { transform: 'translate3d(0, 14px, 0)', opacity: 0 },
-          { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+          { transform: 'translate3d(0, 8px, 0)' },
+          { transform: 'translate3d(0, 0, 0)' },
         ],
         {
-          duration: 420,
-          delay: Math.min(i * 35, 280),
+          duration: 380,
+          delay: Math.min(i * 28, 220),
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           fill: 'backwards',
         }
