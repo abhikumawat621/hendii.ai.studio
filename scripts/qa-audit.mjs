@@ -91,11 +91,11 @@ for (const file of htmlFiles) {
 
   // 2. Title & Description uniqueness + length
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
-  const title = titleMatch ? titleMatch[1].trim() : '';
+  const title = titleMatch ? titleMatch[1].replace(/&amp;/g, '&').replace(/&#38;/g, '&').trim() : '';
   if (!title) seoWarnings.push(`${route}: missing <title>`);
   if (titles.has(title)) seoWarnings.push(`${route}: duplicate title with ${titles.get(title)} (${title})`);
   titles.set(title, route);
-  if (title.length < 35 || title.length > 68) {
+  if (title.length < 35 || title.length > 60) {
     seoWarnings.push(`${route}: title length ${title.length} ("${title}")`);
   }
 

@@ -8,7 +8,7 @@ export const BLOG_PART_1: BlogPostData[] = [
     readTime: '8 min read',
     publishedDate: '2026-11-12',
     updatedDate: '2026-11-30',
-    metaTitle: 'Freelancer vs Digital Marketing Agency India (2026) | Hendii',
+    metaTitle: 'Freelancer vs Marketing Agency India (2026) | Hendii',
     metaDescription:
       'Compare hiring a solo digital marketing freelancer versus an agency in India. Honest breakdown of cost, speed, 1-on-1 accountability, and ROI for Indian SMEs.',
     primaryKeyword: 'freelancer vs digital marketing agency India',

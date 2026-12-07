@@ -226,7 +226,7 @@ export const INDUSTRIES_PART_1: IndustryData[] = [
   {
     slug: 'clinics-healthcare',
     name: 'Clinics, Doctors & Healthcare Centers',
-    metaTitle: 'Digital Marketing & Local SEO for Clinics & Doctors | Hendii',
+    metaTitle: 'Clinic & Doctor Local SEO Specialist India | Hendii',
     metaDescription:
       'Attract more local patient appointments ethically. Hire Hendii for Google Maps Local SEO, fast clinic websites & compliant ads across Rajasthan & India.',
     primaryKeyword: 'digital marketing for clinics and doctors India',
