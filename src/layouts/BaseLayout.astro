@@ -71,7 +71,10 @@ const jsonLdString = JSON.stringify({
     <link rel="canonical" href={canonicalUrl} />
 
     {isHome && (
-      <meta name="google-site-verification" content={SITE.gscVerification} />
+      <>
+        <meta name="google-site-verification" content={SITE.gscVerification} />
+        <meta name="msvalidate.01" content={SITE.bingVerification} />
+      </>
     )}
 
     <!-- Favicons & Web Manifest -->

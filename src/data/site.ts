@@ -15,6 +15,7 @@ export const SITE = {
   country: 'India',
   gtmId: 'GTM-53HDXJH5',
   gscVerification: 'TFaNQ0Rd-2HhTiuvDKDCe1dewiFvs640rcMJ8N-qa5A',
+  bingVerification: '45000E34F3DD9BB92E29E74993928399',
   lastUpdated: '2026-11-30',
   lastUpdatedHuman: 'November 30, 2026',
   updatedContentDate: '2026-12-03',
