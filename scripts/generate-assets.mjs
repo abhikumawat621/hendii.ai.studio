@@ -65,10 +65,35 @@ const hendiiLogoSvg = `<svg width="640" height="220" viewBox="0 0 220 74" fill="
   <text x="16" y="69" fill="#1E0A3C" font-family="sans-serif" font-size="10.2" font-weight="800" letter-spacing="2.2">DIGITAL MARKETING</text>
 </svg>`;
 
-const faviconSvg = `<svg width="512" height="512" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="128" height="128" rx="28" fill="#6D28D9"/>
-  <path d="M34 94V34H48V58H80V34H94V94H80V70H48V94H34Z" fill="#FFFFFF"/>
-  <path d="M98 24L112 18L104 32L100 27L98 24Z" fill="#EDE9FE"/>
+const faviconSvg = `<svg width="512" height="512" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="4" width="212" height="212" rx="46" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="6"/>
+  <circle cx="110" cy="110" r="88" fill="#F5F3FF" opacity="0.75"/>
+  <defs>
+    <linearGradient id="favGrad" x1="8" y1="12" x2="178" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="60%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 76)">
+    <g stroke="url(#favGrad)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M18 44 C20 26 24 10 27 8 C29 7 28 24 23 44 C25 32 33 27 37 29 C40 31 37 41 40 43 C42 44 45 42 48 39"/>
+      <path d="M48 39 C55 37 59 32 58 28 C57 24 50 25 48 32 C46 39 50 44 57 43 C60 42 63 40 66 37"/>
+      <path d="M66 43 L69 27 C71 33 76 26 80 28 C83 30 81 40 84 43 C86 44 89 41 92 38"/>
+      <path d="M107 28 C100 25 93 31 93 38 C93 44 100 45 106 38 C110 31 113 13 115 8 C113 21 109 36 111 43 C113 45 117 42 120 39"/>
+      <path d="M124 28 C123 34 122 40 125 43 C127 44 131 41 134 38"/>
+      <path d="M139 28 C138 34 137 40 140 43 C143 44 147 40 151 35"/>
+    </g>
+    <path d="M126 17.5 C126 15.5 123.5 15 122.5 16.8 C121.5 15 119 15.5 119 17.5 C119 19.7 122.5 22 122.5 22 C122.5 22 126 19.7 126 17.5 Z" fill="#7C3AED"/>
+    <path d="M142.5 17.5 C142.5 15.5 140 15 139 16.8 C138 15 135.5 15.5 135.5 17.5 C135.5 19.7 139 22 139 22 C139 22 142.5 19.7 142.5 17.5 Z" fill="#7C3AED"/>
+    <path d="M14 55 C58 46 115 47 154 51 C160 51.5 164 47 166 41" stroke="#2E1065" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+    <path d="M153 33 C158 31 159 25 155 24 C151 23 151 29 156 30 C161 31 164 27 166 23" stroke="#4C1D95" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round" fill="none"/>
+    <g transform="translate(160, 4) rotate(-8)">
+      <path d="M2 16 L34 2 L20 26 L14 18 L2 16 Z" fill="#A855F7" stroke="#2E1065" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M34 2 L14 18 L17 24" stroke="#2E1065" stroke-width="1.9" stroke-linejoin="round" fill="#7C3AED"/>
+    </g>
+    <path d="M198 22 L200 26 L204 28 L200 30 L198 34 L196 30 L192 28 L196 26 Z" fill="#7C3AED"/>
+  </g>
 </svg>`;
 
 function buildCardIllustrationSvg({ badge, title, subtitle, metrics }) {
@@ -192,11 +217,42 @@ async function svgToWebp(svgString, outPath, width) {
   }
 }
 
-async function svgToPng(svgString, outPath, width) {
-  ensureDir(path.dirname(outPath));
+async function svgToPngBuffer(svgString, width) {
   const resvg = new Resvg(svgString, { fitTo: { mode: 'width', value: width } });
   const pngBuffer = resvg.render().asPng();
-  await sharp(pngBuffer).png({ compressionLevel: 9 }).toFile(outPath);
+  return sharp(pngBuffer).png({ compressionLevel: 9 }).toBuffer();
+}
+
+async function svgToPng(svgString, outPath, width) {
+  ensureDir(path.dirname(outPath));
+  const buf = await svgToPngBuffer(svgString, width);
+  fs.writeFileSync(outPath, buf);
+}
+
+function buildIcoFromPngs(entries) {
+  const headerSize = 6;
+  const dirEntrySize = 16;
+  const header = Buffer.alloc(headerSize);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(entries.length, 4);
+
+  let offset = headerSize + dirEntrySize * entries.length;
+  const dirs = [];
+  for (const { size, buffer } of entries) {
+    const dir = Buffer.alloc(dirEntrySize);
+    dir.writeUInt8(size >= 256 ? 0 : size, 0);
+    dir.writeUInt8(size >= 256 ? 0 : size, 1);
+    dir.writeUInt8(0, 2);
+    dir.writeUInt8(0, 3);
+    dir.writeUInt16LE(1, 4);
+    dir.writeUInt16LE(32, 6);
+    dir.writeUInt32LE(buffer.length, 8);
+    dir.writeUInt32LE(offset, 12);
+    dirs.push(dir);
+    offset += buffer.length;
+  }
+  return Buffer.concat([header, ...dirs, ...entries.map((e) => e.buffer)]);
 }
 
 async function main() {
@@ -211,11 +267,19 @@ async function main() {
 
   await svgToPng(faviconSvg, path.join(PUBLIC, 'favicon-16x16.png'), 16);
   await svgToPng(faviconSvg, path.join(PUBLIC, 'favicon-32x32.png'), 32);
+  await svgToPng(faviconSvg, path.join(PUBLIC, 'favicon-48x48.png'), 48);
+  await svgToPng(faviconSvg, path.join(PUBLIC, 'favicon-96x96.png'), 96);
   await svgToPng(faviconSvg, path.join(PUBLIC, 'apple-touch-icon.png'), 180);
   await svgToPng(faviconSvg, path.join(PUBLIC, 'android-chrome-192x192.png'), 192);
   await svgToPng(faviconSvg, path.join(PUBLIC, 'android-chrome-512x512.png'), 512);
-  // Write 32x32 PNG buffer as favicon.ico fallback (modern browsers accept SVG + PNG, ICO for legacy)
-  await svgToPng(faviconSvg, path.join(PUBLIC, 'favicon.ico'), 32);
+  // Real multi-resolution ICO container (16x16, 32x32, 48x48) for Google Search & legacy browsers
+  const icoEntries = await Promise.all(
+    [16, 32, 48].map(async (size) => ({
+      size,
+      buffer: await svgToPngBuffer(faviconSvg, size),
+    }))
+  );
+  fs.writeFileSync(path.join(PUBLIC, 'favicon.ico'), buildIcoFromPngs(icoEntries));
 
   // 2. Core Page Illustrations
   const pageCards = [

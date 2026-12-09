@@ -47,6 +47,7 @@ export function getProfessionalServiceSchema() {
     name: SITE.brand,
     url: `${SITE.url}/`,
     image: `${SITE.url}/images/brand/hendii-logo.png`,
+    logo: `${SITE.url}/images/brand/hendii-logo.png`,
     description:
       'Independent freelance digital marketing, SEO, website development, Google Ads, Meta Ads, and AI marketing automation services led personally by Hendii in Jaipur, Rajasthan and across India.',
     telephone: SITE.phone,
@@ -90,6 +91,7 @@ export function getWebSiteSchema() {
     url: `${SITE.url}/`,
     name: SITE.brand,
     image: `${SITE.url}/images/brand/hendii-logo.png`,
+    logo: `${SITE.url}/images/brand/hendii-logo.png`,
     description: SITE.description,
     inLanguage: 'en-IN',
     publisher: { '@id': `${SITE.url}/#person` },
