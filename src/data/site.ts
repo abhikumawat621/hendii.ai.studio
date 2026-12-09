@@ -18,8 +18,8 @@ export const SITE = {
   bingVerification: '45000E34F3DD9BB92E29E74993928399',
   lastUpdated: '2026-11-30',
   lastUpdatedHuman: 'November 30, 2026',
-  updatedContentDate: '2026-12-03',
-  updatedContentDateHuman: 'December 3, 2026',
+  updatedContentDate: '2026-12-09',
+  updatedContentDateHuman: 'December 9, 2026',
   officialProfiles: [
     {
       platform: 'Instagram',
@@ -29,8 +29,8 @@ export const SITE = {
     },
     {
       platform: 'LinkedIn',
-      handle: 'hendii-team',
-      url: 'https://www.linkedin.com/in/hendii-team-a1a93443a/',
+      handle: 'hendii-freelancer',
+      url: 'https://www.linkedin.com/in/hendii-freelancer-a1a93443a/',
       ariaLabel: 'Hendii on LinkedIn',
     },
     {
@@ -42,7 +42,7 @@ export const SITE = {
   ] as const,
   sameAs: [
     'https://www.instagram.com/hendii_com',
-    'https://www.linkedin.com/in/hendii-team-a1a93443a/',
+    'https://www.linkedin.com/in/hendii-freelancer-a1a93443a/',
     'https://x.com/hendii_com',
   ] as string[],
   areaServedCities: [
