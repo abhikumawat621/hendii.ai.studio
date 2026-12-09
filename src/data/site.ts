@@ -4,7 +4,7 @@ export const SITE = {
   description:
     'Hendii is an independent digital marketing and SEO freelancer based in Jaipur, Rajasthan, helping businesses across Rajasthan and India grow with SEO, websites, Meta Ads, Google Ads, and AI marketing automation.',
   url: 'https://hendii.com',
-  email: 'hendiiteam@gmail.com',
+  email: 'abhikumawat621@gmail.com',
   phone: '+91 9782546371',
   phoneRaw: '919782546371',
   whatsappUrl:

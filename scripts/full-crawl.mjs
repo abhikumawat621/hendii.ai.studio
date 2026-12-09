@@ -174,7 +174,7 @@ async function main() {
     const checks = [
       ['Abhishek', /\babhishek\b/i],
       ['Kumawat', /\bkumawat\b/i],
-      ['abhikumawat', /abhikumawat/i],
+      ['hendiiteam', /hendiiteam/i],
       ['hendii.kumar', /hendii\.kumar/i],
       ['hendii.ai.studio', /hendii\.ai\.studio/i],
       ['NEXUS DIGITAL', /nexus\s+digital/i],

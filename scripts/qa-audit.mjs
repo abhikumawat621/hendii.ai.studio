@@ -50,7 +50,7 @@ const wordCountIssues = [];
 const forbiddenPatterns = [
   { label: 'Abhishek', regex: /\babhishek\b/i },
   { label: 'Kumawat', regex: /\bkumawat\b/i },
-  { label: 'old email abhikumawat621', regex: /abhikumawat621/i },
+  { label: 'old email hendiiteam', regex: /hendiiteam/i },
   { label: 'old email hendii.kumar', regex: /hendii\.kumar/i },
   { label: 'old domain hendii.ai.studio', regex: /hendii\.ai\.studio/i },
   { label: 'our team', regex: /\bour team\b/i },

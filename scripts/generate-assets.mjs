@@ -417,7 +417,7 @@ async function main() {
     ['faq', 'FAQs', '30+ Digital Marketing, SEO & Website FAQs Answered', 'English & Hindi/Hinglish answers on pricing, timelines & results.'],
     ['resources', 'Resources & Tools', 'Free Marketing Checklists, Glossary & Strategy Tool', 'Interactive strategy & prompt generator + downloadable growth guides.'],
     ['free-seo-audit', 'Free SEO Audit', 'Get Your Free Manual SEO & Website Audit From Me', 'Actionable video/checklist review of your site, speed & Google Maps.'],
-    ['contact', 'Contact Hendii', 'Work With Me — Book a Free 1-on-1 Strategy Call', 'Call/WhatsApp +91 9782546371 or email hendiiteam@gmail.com.'],
+    ['contact', 'Contact Hendii', 'Work With Me — Book a Free 1-on-1 Strategy Call', 'Call/WhatsApp +91 9782546371 or email abhikumawat621@gmail.com.'],
     ['legal', 'Policies & Legal', 'Privacy, Terms, Refund Policy & Disclaimer — Hendii', 'Clear, honest freelance terms and data protection policies.'],
     ['sitemap', 'HTML Sitemap', 'Complete Directory of All Pages on Hendii.com', 'Browse every service, city, industry, blog & resource page.'],
   ];
