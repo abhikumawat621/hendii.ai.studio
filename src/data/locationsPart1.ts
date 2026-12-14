@@ -216,22 +216,22 @@ export const LOCATIONS_PART_1: LocationData[] = [
     slug: 'udaipur',
     city: 'Udaipur',
     nickname: 'City of Lakes — Hospitality, Destination Weddings & Marble/Artisan Trade',
-    metaTitle: 'Digital Marketing & SEO Freelancer in Udaipur | Hendii',
+    metaTitle: 'AI Automation, Web & Social Media in Udaipur | Hendii',
     metaDescription:
-      'Drive direct hotel bookings, wedding inquiries, and local leads in Udaipur. Hire Hendii for Local SEO, Meta Ads, Websites, and Reels strategy in Udaipur city.',
-    primaryKeyword: 'digital marketing and SEO freelancer in Udaipur',
+      'Hire Hendii 1-on-1 in Udaipur for AI workflow automation, fast SEO-ready websites, social media management, and Local SEO for hotels, weddings & SMEs.',
+    primaryKeyword: 'social media marketing service in udaipur',
     secondaryKeywords: [
       'Udaipur hotel & resort SEO',
       'destination wedding Meta ads Udaipur',
-      'local SEO expert Udaipur',
+      'local SEO udaipur',
       'website developer Udaipur',
     ],
-    heroHeadline: 'Digital Marketing & SEO for Udaipur’s Hospitality, Wedding & Local Brands',
+    heroHeadline: 'AI Automation, Websites & Social Media for Udaipur Brands',
     heroSubheadline:
-      'Udaipur attracts high-spending travellers, destination wedding planners, and marble/mineral buyers from across India and the world. I help Udaipur businesses capture direct bookings and high-value inquiries.',
+      'Udaipur attracts high-spending travellers, destination wedding planners, and marble/mineral buyers from across India and the world. I help Udaipur businesses capture direct bookings and high-value inquiries 1-on-1.',
     answerBlockQuestion: 'How do Udaipur businesses win more direct bookings and leads online?',
     answerBlockText:
-      'In Udaipur, success comes from combining visual storytelling (Instagram Reels & Meta Ads) with high-intent Google Maps and Search SEO. I optimize your Google Business Profile near key lake/city corridors, build fast mobile booking or inquiry sites, and run metro-targeted Meta/Google campaigns for destination buyers.',
+      'In Udaipur, direct leads come from pairing consistent social media management (Instagram Reels & Meta Ads) with fast websites, WhatsApp automation, and Local SEO. I handle your Google Business Profile, mobile booking site, and automated enquiry follow-up personally—without agency layers.',
     localEconomyParagraphs: [
       'Known worldwide as the City of Lakes, Udaipur runs on high-value hospitality, luxury resorts, destination wedding venues, boutique rooftop dining, miniature art and artisan goods, plus major marble and mineral trade across Sukher and Madri industrial zones.',
       'Unlike purely local towns, many Udaipur businesses sell to buyers sitting in Mumbai, Delhi, Ahmedabad, Surat, London, or Dubai months before they ever land at Maharana Pratap Airport. At the same time, local residents across Hiran Magri, Fatehpura, Panchwati, and Bapu Bazar search daily for clinics, schools, salons, and restaurants.',
@@ -332,7 +332,7 @@ export const LOCATIONS_PART_1: LocationData[] = [
     ],
     heroHeadline: 'High-Converting Lead Funnels & SEO for Kota Institutes, Hostels & SMEs',
     heroSubheadline:
-      'Kota’s fast-moving education ecosystem demands high-trust landing pages, seasonal admission campaigns, and crisp WhatsApp follow-up. I help coaching institutes, hostels, clinics, and local businesses turn traffic into real enrollments.',
+      'Kota’s fast-moving education ecosystem demands high-trust landing pages, seasonal admission campaigns, and crisp WhatsApp follow-up. I provide hands-on AI automation, website, and lead-generation services for Kota businesses—not coaching courses.',
     answerBlockQuestion: 'What digital marketing matters most for Kota businesses?',
     answerBlockText:
       'Kota’s market centers on education, student housing, healthcare, and local retail around Talwandi, Vigyan Nagar, and Kunhari. Winning requires fast mobile admission landing pages, strict geo-targeted Google & Meta Ads aimed at both students and parents across India, automated WhatsApp counseling flows, and strong Google Maps reviews.',

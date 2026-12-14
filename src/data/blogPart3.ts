@@ -7,19 +7,20 @@ export const BLOG_PART_3: BlogPostData[] = [
     category: 'Ecommerce SEO',
     readTime: '9 min read',
     publishedDate: '2026-11-26',
-    updatedDate: '2026-12-09',
-    metaTitle: 'Ecommerce SEO for Jewellery & Handicrafts India | Hendii',
+    updatedDate: '2026-12-14',
+    metaTitle: 'Jewellers SEO & Ecommerce Guide for Handicrafts | Hendii',
     metaDescription:
-      'Step-by-step Ecommerce SEO guide for Jaipur jewellery & Jodhpur handicraft brands. Optimize collections, Product schema & international buyer keywords.',
-    primaryKeyword: 'ecommerce SEO for jewellery and handicraft brands',
+      'Practical Jewellers SEO & ecommerce guide for Indian jewellery and handicraft brands. Rank collection pages, optimize Product schema & win organic buyers.',
+    primaryKeyword: 'jewellers seo',
     secondaryKeywords: [
+      'ecommerce SEO for jewellery and handicraft brands',
       'Shopify SEO jewellery India',
       'handicraft export SEO Rajasthan',
       'WooCommerce collection SEO',
     ],
-    answerBlockQuestion: 'How should Indian jewellery and handicraft stores structure SEO for maximum sales?',
+    answerBlockQuestion: 'What is Jewellers SEO and how do Indian jewellery stores rank on Google?',
     answerBlockText:
-      'Focus first on commercial collection pages named after real buyer terms (craft, metal or wood type, and occasion), fix duplicate Shopify or WooCommerce filter URLs with canonicals, compress large craft photography to fast WebP, implement Product and Offer schema, and publish gift or care guides linking straight to collections.',
+      'Jewellers SEO optimizes your store collection pages, product schema, craft photography speed (WebP), and local Jaipur or pan-India buyer intent terms (such as 925 silver, Kundan bridal, or custom gold jewellery) so shoppers find your website organically instead of relying only on marketplaces or ads.',
     introParagraphs: [
       'Rajasthan’s artisans, jewellers, and craft makers produce some of India’s most visually captivating products—from 925 silver and Kundan jewellery in Jaipur to mango-wood furniture in Jodhpur and block-print textiles in Sanganer. Yet when someone searches Google for these exact items, giant marketplaces dominate page one while independent brand stores struggle on page four.',
       'You cannot outspend Amazon or Myntra on broad generic keywords like "earrings online". Instead, specialty D2C and export stores win by owning hyper-specific craft, material, and buyer-intent niches where marketplaces look generic.',
