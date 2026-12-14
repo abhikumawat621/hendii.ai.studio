@@ -202,14 +202,6 @@
 
       scene.add(group);
 
-      let mouseX = 0;
-      let mouseY = 0;
-      stage.addEventListener('pointermove', (e) => {
-        const rect = stage.getBoundingClientRect();
-        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      });
-
       let rafId = 0;
       const animate = () => {
         rafId = requestAnimationFrame(animate);
@@ -218,9 +210,6 @@
         torus.rotation.x += 0.005;
         torus.rotation.y -= 0.003;
         oct.rotation.y -= 0.006;
-
-        group.rotation.y += (mouseX * 0.22 - group.rotation.y) * 0.05;
-        group.rotation.x += (-mouseY * 0.16 - group.rotation.x) * 0.05;
 
         renderer.render(scene, camera);
       };

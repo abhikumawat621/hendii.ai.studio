@@ -134,25 +134,6 @@
   will-change: transform, opacity;
 }
 
-/* Custom desktop cursor (hidden on touch/reduced motion) */
-.custom-cursor-dot,
-.custom-cursor-ring {
-  pointer-events: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .custom-cursor-dot,
-  .custom-cursor-ring {
-    display: none !important;
-  }
-}
-
 /* Page transition curtain (never hides content if JS is off) */
 .page-transition-overlay {
   pointer-events: none;
@@ -171,10 +152,6 @@
   }
   .card-3d-surface {
     transition: none !important;
-  }
-  .custom-cursor-dot,
-  .custom-cursor-ring {
-    display: none !important;
   }
 }
 
