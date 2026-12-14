@@ -356,18 +356,18 @@ export const SERVICES_PART_2: ServiceData[] = [
     title: 'Social Media Management Services',
     shortTitle: 'Social Media Management',
     category: 'Paid Ads',
-    metaTitle: 'Social Media Manager Freelancer Jaipur & India | Hendii',
+    metaTitle: 'Social Media Management for Small Business | Hendii Jaipur',
     metaDescription:
-      'Consistent Instagram, Facebook & LinkedIn growth without agency fluff. Work with Hendii, a freelance social media manager in Jaipur for Indian brands.',
-    primaryKeyword: 'social media manager freelancer',
+      'Social media management for Indian small businesses: Instagram, Facebook & LinkedIn calendars, Reels scripts, posting & reporting 1-on-1 with Hendii Jaipur.',
+    primaryKeyword: 'social media management for small business',
     secondaryKeywords: [
-      'social media marketing Jaipur',
-      'Instagram growth freelancer India',
-      'monthly social media handling',
-      'business social media calendar',
+      'instagram management for business india',
+      'freelance social media manager jaipur',
+      'reels for business',
+      'social media monthly package',
     ],
     heroBadge: 'Instagram, Facebook & LinkedIn',
-    heroHeadline: 'Turn Your Social Profiles Into Credible, Active Sales Channels',
+    heroHeadline: 'Social Media Management That Brings Enquiries, Not Just Likes',
     heroSubheadline:
       'When someone hears about your business or clicks your Google listing, they check your Instagram first. If your last post was 4 months ago, trust drops instantly. I plan, write, design, and schedule consistent content personally.',
     answerBlockQuestion: 'What does my freelance Social Media Management include?',
@@ -492,6 +492,26 @@ export const SERVICES_PART_2: ServiceData[] = [
     ],
     timelineNote:
       'Monthly calendars are ready within 5–7 days of onboarding; profile trust improves immediately, while organic reach and Reel momentum build steadily over 60–90 days.',
+    workflowTable: {
+      caption: 'What Is Included vs Excluded in Monthly Social Media Management',
+      headers: ['Scope Area', 'Included Personally by Me', 'Not Included (Unless Added)'],
+      rows: [
+        ['Content Calendar', 'Monthly topic plan, hooks & offer spotlights', 'Ad spend budget or influencer payouts'],
+        ['Design & Copy', 'Branded carousels, static posts, English/Hinglish captions', 'Physical on-site studio camera shoots'],
+        ['Reels & Motion', '20–45s Reel scripts, editing of your raw clips & AI motion posts', 'Paid creator/actor hiring fees'],
+        ['Reporting & Sync', 'Monthly profile reach/enquiry review & WhatsApp approval batch', '24/7 customer support desk / order fulfillment'],
+      ],
+    },
+    packageTable: {
+      heading: 'Monthly Social Media Management Packages',
+      intro: 'Choose a consistent monthly plan or pair organic social handling with Meta Ads. Exact INR fees are finalized based on post count and Reel editing scope.',
+      headers: ['Package Tier', 'Monthly Scope', 'Turnaround', 'Investment'],
+      rows: [
+        ['Starter Presence', '12 posts/month (carousels + graphics) + bio/GBP updates', 'Calendar in 5 days', '[TODO: add final INR price] / mo'],
+        ['Growth + Reels', '16 posts/month incl. Reels edits + LinkedIn repurposing', 'Weekly approval batch', '[TODO: add final INR price] / mo'],
+        ['Full Funnel Social + Ads', 'Organic social calendar + Meta Ads management', 'Launch in 48h–7 days', 'Custom Monthly Retainer'],
+      ],
+    },
     faqs: [
       {
         question: 'How many posts per month do you handle?',
@@ -532,18 +552,18 @@ export const SERVICES_PART_2: ServiceData[] = [
     title: 'SEO-Friendly Website Development Services',
     shortTitle: 'Website Development',
     category: 'Web & Content',
-    metaTitle: 'Freelance Website Developer Jaipur | SEO Sites | Hendii',
+    metaTitle: 'Website Development for Small Business in India | Hendii',
     metaDescription:
-      'Get a fast, mobile-first, SEO-ready WordPress or static website launched in 5 to 10 days. Work directly 1-on-1 with Hendii, freelance developer in Jaipur.',
-    primaryKeyword: 'freelance website developer Jaipur',
+      'Fast, mobile-first, SEO-ready WordPress & static websites for small businesses in India, built in 5 to 10 days 1-on-1 by Hendii in Jaipur.',
+    primaryKeyword: 'website development for small business india',
     secondaryKeywords: [
-      'SEO friendly website design',
-      'WordPress developer freelancer Rajasthan',
-      'static website development India',
-      'business website banane wala freelancer',
+      'freelance web developer jaipur',
+      'business website design india',
+      'wordpress website developer jaipur',
+      'fast website for google core web vitals',
     ],
     heroBadge: 'Fast, Crawlable & Conversion-First',
-    heroHeadline: 'Websites Engineered for Google Speed, Mobile Buyers & Real Leads',
+    heroHeadline: 'Fast, SEO-Ready Websites for Small Businesses in India',
     heroSubheadline:
       'A pretty website that loads slowly or hides content behind client-side JavaScript hurts both SEO and ad conversions. I build clean WordPress, WooCommerce, and ultra-fast static websites ready to rank from day one.',
     answerBlockQuestion: 'What makes my website development different from typical web designers?',
@@ -668,6 +688,25 @@ export const SERVICES_PART_2: ServiceData[] = [
     ],
     timelineNote:
       'Starter 5-page business websites typically launch in 5–7 working days; Pro SEO-structured websites take 7–10 working days; custom multi-page or ecommerce builds take 10–18 working days.',
+    workflowTable: {
+      caption: 'Choosing the Right Website Tech Stack & Launch Timeline',
+      headers: ['Stack Option', 'Best Suited For', 'Typical Launch', 'Key Advantage'],
+      rows: [
+        ['Static HTML (Astro / Next.js)', 'Service brands, founders, lead-gen & SEO-first sites', '5–10 working days', 'Fast Core Web Vitals, high crawlability, zero plugin bloat'],
+        ['WordPress + Clean Blocks / Elementor', 'Businesses needing frequent DIY blog/page edits', '7–12 working days', 'Easy dashboard editing with clean SEO structure'],
+        ['WooCommerce / Shopify Store', 'Jewellery, handicraft, apparel & D2C catalogues', '10–18 working days', 'Filterable collections, checkout & WhatsApp cart tracking'],
+      ],
+    },
+    packageTable: {
+      heading: 'Website Development Packages & Scope',
+      intro: 'Every website ships in your own domain and hosting account with GTM, GA4, Search Console, and mobile-first WhatsApp CTAs configured.',
+      headers: ['Package', 'Pages & Core Inclusions', 'Delivery Timeline', 'Investment'],
+      rows: [
+        ['Starter Business Site', 'Up to 5 core pages + WhatsApp/contact forms + basic SEO', '5–7 working days', '[TODO: add final INR price]'],
+        ['Pro SEO & Speed Build', '10–15 dedicated service/city pages + JSON-LD + WebP + GA4', '7–10 working days', '[TODO: add final INR price]'],
+        ['Custom Store / Migration', 'WooCommerce store or JS-SPA to static multi-page rebuild', '10–18 working days', 'Custom Scope Quote'],
+      ],
+    },
     faqs: [
       {
         question: 'How much does a freelance business website cost in Jaipur?',
@@ -708,18 +747,18 @@ export const SERVICES_PART_2: ServiceData[] = [
     title: 'AI Marketing Automation & Smart Workflows',
     shortTitle: 'AI Marketing Automation',
     category: 'AI & Automation',
-    metaTitle: 'AI Marketing Automation Freelancer in India | Hendii',
+    metaTitle: 'AI Automation for Business: WhatsApp & CRM | Hendii',
     metaDescription:
-      'Automate lead capture, WhatsApp follow-ups, CRM sync, and content workflows with n8n and AI. Work 1-on-1 with Hendii, AI marketing specialist in India.',
-    primaryKeyword: 'AI marketing automation India',
+      'Automate WhatsApp follow-ups, lead capture, CRM sync, and n8n workflows for Indian businesses. Work 1-on-1 with Hendii for reliable AI automation.',
+    primaryKeyword: 'ai automation for business india',
     secondaryKeywords: [
-      'n8n marketing automation freelancer',
-      'AI lead qualification workflow',
-      'small business AI marketing systems',
-      'automated CRM & WhatsApp sync',
+      'whatsapp automation for business',
+      'n8n workflow developer',
+      'ai chatbot for lead generation',
+      'crm automation india',
     ],
     heroBadge: 'n8n, Make, AI & CRM Systems',
-    heroHeadline: 'Save 10+ Hours a Week With Practical AI Marketing Workflows',
+    heroHeadline: 'AI Automation for Indian Businesses: Save 10+ Hours a Week',
     heroSubheadline:
       'You do not need hype or complicated enterprise software. I build clean, reliable AI and workflow automations that reply to new leads in seconds, log inquiries into Google Sheets or your CRM, and speed up content creation.',
     answerBlockQuestion: 'What can AI marketing automation actually do for an Indian small business?',
@@ -844,6 +883,27 @@ export const SERVICES_PART_2: ServiceData[] = [
     ],
     timelineNote:
       'Focused lead-routing and WhatsApp notification workflows take 3–7 days to build and test; multi-step AI qualification + CRM pipelines take 7–14 days.',
+    workflowTable: {
+      caption: 'What Gets Automated Step by Step (Lead to Follow-Up)',
+      headers: ['Workflow Stage', 'Manual Bottleneck Before', 'Automated Flow Built With n8n & AI'],
+      rows: [
+        ['1. Lead Capture', 'Form emails buried in inbox overnight', 'Instant webhook picks up website, Meta & Google Ads leads'],
+        ['2. WhatsApp Reply', 'First reply delayed by hours', 'Polite English/Hinglish greeting & brochure sent in seconds'],
+        ['3. CRM / Sheet Sync', 'Copy-pasting phone numbers manually', 'Validated row logged into Google Sheets, Zoho, or Notion'],
+        ['4. Follow-Up & Alert', 'Hot leads forgotten after Day 1', 'Timed follow-up reminders + instant WhatsApp alert for urgent buyers'],
+        ['5. Reporting', 'Manual weekly Excel counts', 'Automated daily email summary sent cleanly via Gmail'],
+      ],
+    },
+    packageTable: {
+      heading: 'AI Marketing Automation Packages',
+      intro: 'All workflows run inside your own n8n, Make, and API accounts with error fallbacks and clear documentation—zero platform lock-in.',
+      headers: ['Package Tier', 'Automation Scope', 'Delivery Timeline', 'Investment'],
+      rows: [
+        ['Lead Capture + WhatsApp Starter', 'Form/Ad webhook -> Google Sheet/CRM + instant WhatsApp alert', '3–5 working days', '[TODO: add final INR price]'],
+        ['AI Qualification & Follow-Up System', 'Multi-step AI qualification (Gemini/Claude fallback) + scheduled follow-ups', '7–10 working days', '[TODO: add final INR price]'],
+        ['Custom Ops + Content Pipeline', 'Bespoke n8n workflows (daily email, social upload & client alerts)', '7–14 working days', 'Custom Project Quote'],
+      ],
+    },
     faqs: [
       {
         question: 'Will AI talk to my customers completely without supervision?',

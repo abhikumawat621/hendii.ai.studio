@@ -107,7 +107,9 @@ const categories = ['All', ...Array.from(new Set(ALL_BLOG_POSTS.map((p) => p.cat
               </div>
             </div>
             <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 text-xs">
-              <span class="text-slate-500">Updated {post.updatedDate}</span>
+              <span class="text-slate-500">
+                {post.updatedDate !== post.publishedDate ? `Updated ${post.updatedDate}` : `Published ${post.publishedDate}`}
+              </span>
               <a href={`/blog/${post.slug}/`} class="font-bold text-[#6D28D9] hover:underline">
                 Read guide →
               </a>

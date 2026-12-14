@@ -45,11 +45,12 @@ export function getProfessionalServiceSchema() {
     '@type': 'ProfessionalService',
     '@id': `${SITE.url}/#business`,
     name: SITE.brand,
+    alternateName: 'Hendii Digital',
     url: `${SITE.url}/`,
     image: `${SITE.url}/images/brand/hendii-logo.png`,
     logo: `${SITE.url}/images/brand/hendii-logo.png`,
     description:
-      'Independent freelance digital marketing, SEO, website development, Google Ads, Meta Ads, and AI marketing automation services led personally by Hendii in Jaipur, Rajasthan and across India.',
+      'Freelance AI automation, web development, and social media management for Indian businesses, based in Jaipur and supported by SEO and paid ads.',
     telephone: SITE.phone,
     email: SITE.email,
     priceRange: '₹₹',
@@ -59,6 +60,11 @@ export function getProfessionalServiceSchema() {
       addressLocality: 'Jaipur',
       addressRegion: 'Rajasthan',
       addressCountry: 'IN',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 26.9124,
+      longitude: 75.7873,
     },
     areaServed: [
       ...SITE.areaServedCities.map((city) => ({
@@ -76,6 +82,41 @@ export function getProfessionalServiceSchema() {
         closes: '20:00',
       },
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Core Freelance Services',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'AI Marketing Automation',
+            url: `${SITE.url}/services/ai-marketing-automation/`,
+            description:
+              'WhatsApp follow-up, lead capture, CRM sync, and content workflows built with n8n and AI.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Website Development',
+            url: `${SITE.url}/services/website-development/`,
+            description: 'Fast, mobile-first, SEO-ready websites built in 5 to 10 working days.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Social Media Management',
+            url: `${SITE.url}/services/social-media-management/`,
+            description:
+              'Instagram, Facebook, and LinkedIn content planning, reels scripts, posting, and reporting.',
+          },
+        },
+      ],
+    },
     knowsAbout: [...SITE.knowsAbout],
   };
   if (SITE.sameAs.length > 0) {
@@ -147,8 +188,8 @@ export function getServiceSchema(params: {
     description: params.description,
     url: params.url.startsWith('http') ? params.url : `${SITE.url}${params.url}`,
     provider: { '@id': `${SITE.url}/#person` },
-    areaServed: (params.areaServed ?? ['Jaipur', 'Rajasthan', 'India']).map((place) => ({
-      '@type': 'Place',
+    areaServed: (params.areaServed ?? ['Jaipur', 'India']).map((place) => ({
+      '@type': place === 'India' ? 'Country' : 'City',
       name: place,
     })),
   };

@@ -7,7 +7,7 @@ export const BLOG_PART_1: BlogPostData[] = [
     category: 'Business Strategy',
     readTime: '8 min read',
     publishedDate: '2026-11-12',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-12',
     metaTitle: 'Freelancer vs Marketing Agency India (2026) | Hendii',
     metaDescription:
       'Compare hiring a solo digital marketing freelancer versus an agency in India. Honest breakdown of cost, speed, 1-on-1 accountability, and ROI for Indian SMEs.',
@@ -146,7 +146,7 @@ export const BLOG_PART_1: BlogPostData[] = [
     category: 'SEO & Pricing',
     readTime: '7 min read',
     publishedDate: '2026-11-14',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-14',
     metaTitle: 'How Much Does SEO Cost in Jaipur? (2026 Guide) | Hendii',
     metaDescription:
       'Honest SEO pricing guide for Jaipur and Rajasthan businesses. Compare freelance vs agency retainers, audits, and what cheap ₹3,000 SEO actually hides.',
@@ -275,7 +275,7 @@ export const BLOG_PART_1: BlogPostData[] = [
     category: 'Local SEO',
     readTime: '9 min read',
     publishedDate: '2026-11-16',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-16',
     metaTitle: 'Google Business Profile Checklist Rajasthan (2026) | Hendii',
     metaDescription:
       'Step-by-step Google Business Profile and Local SEO checklist for Jaipur, Jodhpur, Udaipur, Kota, and Rajasthan businesses wanting steady Top 3 Map Pack calls.',
@@ -411,7 +411,7 @@ export const BLOG_PART_1: BlogPostData[] = [
     category: 'Paid Ads',
     readTime: '8 min read',
     publishedDate: '2026-11-18',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-18',
     metaTitle: 'Meta Ads & WhatsApp Lead Generation Guide India | Hendii',
     metaDescription:
       'Stop wasting money boosting Instagram posts. Learn how I build Click-to-WhatsApp Meta Ads, qualifying forms, and CAPI conversion tracking for Indian SMEs.',

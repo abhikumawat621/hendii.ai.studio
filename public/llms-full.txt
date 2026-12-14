@@ -1,7 +1,7 @@
 # Hendii — Complete Site & Service Reference (llms-full.txt)
 
 ## Executive Summary
-Hendii is an independent solo digital marketing and SEO freelancer based in Jaipur, Rajasthan, India. Clients work directly 1-on-1 with Hendii—never through account managers, middlemen, or agency layers. Services cover organic SEO, Local SEO (Google Business Profile), Technical SEO, Ecommerce SEO, Meta Ads (Facebook & Instagram), Google Ads (PPC), Social Media Management, SEO-friendly Website Development, AI Marketing Automation, Content Marketing, Email & WhatsApp Marketing, AI Video & Reel Production, and Branding & Creatives.
+Hendii is an independent solo specialist based in Jaipur, Rajasthan, India, focused on **AI Automation** (WhatsApp lead follow-up, CRM sync, n8n workflows), **Website Development** (fast, SEO-ready WordPress, WooCommerce & static sites), and **Social Media Management** (Instagram, Facebook & LinkedIn)—supported by Search Engine Optimization (SEO, Local SEO, Technical SEO, Ecommerce SEO), Meta Ads, Google Ads, Content Marketing, AI Video/Reels, and Branding. Clients work directly 1-on-1 with Hendii—never through account managers, middlemen, or agency layers.
 
 ## Brand Identity & Official Profiles
 - Brand / Entity: Hendii (Person + ProfessionalService)
@@ -34,18 +34,18 @@ Hendii is an independent solo digital marketing and SEO freelancer based in Jaip
 5. Scope-based retainers and clear reporting using GA4, Google Search Console, and Meta Ads Manager.
 
 ## Service Summaries
-- **SEO Services** (https://hendii.com/services/seo-services/): Full-funnel keyword mapping, on-page optimization, GEO/AEO answer structures, internal linking, and ethical authority building.
-- **Local SEO** (https://hendii.com/services/local-seo/): Google Business Profile optimization, local citations, city-specific landing pages, and review strategy for map-pack visibility.
-- **Technical SEO** (https://hendii.com/services/technical-seo/): Core Web Vitals (LCP, INP, CLS), structured JSON-LD schema, XML sitemaps, robots.txt, crawl budget cleanup, and static/SSR fixes.
-- **Ecommerce SEO** (https://hendii.com/services/ecommerce-seo/): Shopify and WooCommerce collection/product SEO, faceted navigation control, and Product schema.
-- **Meta Ads Management** (https://hendii.com/services/meta-ads-management/): Facebook & Instagram lead generation, Click-to-WhatsApp funnels, Pixel + CAPI tracking, and creative A/B testing.
-- **Google Ads (PPC)** (https://hendii.com/services/google-ads-ppc/): High-intent Search, Call, Shopping, and Performance Max campaigns with strict negative keyword control.
-- **Social Media Management** (https://hendii.com/services/social-media-management/): Monthly content calendars, English/Hinglish captions, Reels planning, and consistent brand grid management.
-- **Website Development** (https://hendii.com/services/website-development/): Fast, mobile-first WordPress, WooCommerce, and static Astro websites engineered for SEO and conversions.
-- **AI Marketing Automation** (https://hendii.com/services/ai-marketing-automation/): Practical n8n/Make/API workflows for lead routing, CRM updates, content briefs, and instant notifications. See live automations at https://hendii.com/portfolio/#live-automations.
-- **Content Marketing** (https://hendii.com/services/content-marketing/): Long-form SEO articles, landing page copywriting, and GEO/AEO-structured knowledge hubs.
+- **AI Marketing Automation** (https://hendii.com/services/ai-marketing-automation/): Practical n8n/Make/API workflows for WhatsApp follow-ups, lead routing, CRM updates, content briefs, and instant notifications. See live automations at https://hendii.com/portfolio/#live-automations.
+- **Website Development** (https://hendii.com/services/website-development/): Fast, mobile-first WordPress, WooCommerce, and static Astro websites engineered in 5–10 working days for SEO and conversions.
+- **Social Media Management** (https://hendii.com/services/social-media-management/): Monthly content calendars, English/Hinglish captions, Reels scripts, and consistent brand grid management across Instagram, Facebook, and LinkedIn.
 - **Email & WhatsApp Marketing** (https://hendii.com/services/email-and-whatsapp-marketing/): Official WhatsApp Business API lead qualification, DPDP-compliant opt-ins, and email drip sequences.
 - **AI Video & Reel Production** (https://hendii.com/services/ai-video-and-reel-production/): Short-form video scripts, AI-assisted product visuals, and ad hooks for Reels and Shorts.
+- **SEO Services (Support)** (https://hendii.com/services/seo-services/): Full-funnel keyword mapping, on-page optimization, GEO/AEO answer structures, internal linking, and ethical authority building supporting AI + web systems.
+- **Local SEO (Support)** (https://hendii.com/services/local-seo/): Google Business Profile optimization, local citations, city-specific landing pages, and review strategy for map-pack visibility.
+- **Technical SEO (Support)** (https://hendii.com/services/technical-seo/): Core Web Vitals (LCP, INP, CLS), structured JSON-LD schema, XML sitemaps, robots.txt, crawl budget cleanup, and static/SSR fixes.
+- **Ecommerce SEO (Support)** (https://hendii.com/services/ecommerce-seo/): Shopify and WooCommerce collection/product SEO, faceted navigation control, and Product schema.
+- **Meta Ads Management** (https://hendii.com/services/meta-ads-management/): Facebook & Instagram lead generation, Click-to-WhatsApp funnels, Pixel + CAPI tracking, and creative A/B testing.
+- **Google Ads (PPC)** (https://hendii.com/services/google-ads-ppc/): High-intent Search, Call, Shopping, and Performance Max campaigns with strict negative keyword control.
+- **Content Marketing** (https://hendii.com/services/content-marketing/): Long-form SEO articles, landing page copywriting, and GEO/AEO-structured knowledge hubs.
 - **Branding & Creatives** (https://hendii.com/services/branding-and-creatives/): Brand kits, ad banners, social templates, and consistent visual guidelines.
 
 ## Featured Blog Articles (https://hendii.com/blog/)

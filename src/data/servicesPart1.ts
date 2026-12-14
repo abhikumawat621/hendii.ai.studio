@@ -22,7 +22,7 @@ export const SERVICES_PART_1: ServiceData[] = [
       'I personally audit your site, map high-intent English and Hinglish keywords, fix technical roadblocks, and structure every page so both Google and AI search engines understand why your business deserves page-one visibility.',
     answerBlockQuestion: 'What do my freelance SEO services include?',
     answerBlockText:
-      'My freelance SEO service covers technical crawl cleanup, buyer-intent keyword mapping, on-page title and heading optimization, internal linking, local Rajasthan and national content planning, and GEO/AEO answer blocks. You work directly with me every week—zero agency account managers and zero automated spam backlinks.',
+      'My freelance SEO service covers technical crawl cleanup, buyer-intent keyword mapping, on-page title and heading optimization, internal linking, local Rajasthan and national content planning, and GEO/AEO answer blocks. SEO supports my core focus on AI automation, fast websites, and content so your whole funnel compounds together.',
     introParagraphs: [
       'Most small businesses across Jaipur, Rajasthan, and India invest in a website only to discover six months later that nobody finds it on Google. Worse, many business owners pay monthly retainers to large agencies and receive automated PDF exports showing irrelevant keyword movements while actual phone calls and WhatsApp inquiries stay flat.',
       'I approach Search Engine Optimization differently because I execute every piece of the work myself. Whether you run a clinic in Vaishali Nagar, a handicraft export brand in Jodhpur, a coaching institute in Kota, or a pan-India D2C store, I start by looking at how your real buyers search before they pick up the phone or submit an inquiry form.',
@@ -212,7 +212,7 @@ export const SERVICES_PART_1: ServiceData[] = [
       'When customers in your city search "[your service] near me", appearing in the Google Map Pack decides who gets the call. I optimize your Google Business Profile, local citations, and city landing pages personally.',
     answerBlockQuestion: 'How does Local SEO help small businesses get more customers?',
     answerBlockText:
-      'Local SEO puts your business in front of buyers searching within your city or neighborhood on Google Maps and organic search. By optimizing your Google Business Profile categories, services, geotagged signals, local citations, and city-specific website pages, you capture high-intent phone calls, WhatsApp inquiries, and direction requests without paying per click.',
+      'Local SEO puts your business in front of buyers searching within your city or neighborhood on Google Maps and organic search. Rather than standing alone, it supports my core website development, AI follow-up, and social systems so local phone calls, WhatsApp inquiries, and direction clicks convert quickly.',
     introParagraphs: [
       'For clinics, restaurants, real estate offices, coaching centers, salons, repair services, and retail showrooms, local visibility on Google Maps is often the single highest-ROI marketing channel available. Unlike social media scrolling, someone typing "dentist near Vaishali Nagar" or "best interior designer in Udaipur" already wants to buy or book today.',
       'Yet most local businesses set up a Google Business Profile once with half-filled fields, a wrong primary category, zero service descriptions, blurry photos, and an unlinked or slow website—losing leads daily to competitors who look more active and credible.',
@@ -394,7 +394,7 @@ export const SERVICES_PART_1: ServiceData[] = [
       'Great content cannot rank if Googlebot cannot crawl it cleanly or mobile visitors bounce from a 6-second load time. I diagnose and fix technical SEO issues directly at the code and server level.',
     answerBlockQuestion: 'What does a Technical SEO freelancer actually fix?',
     answerBlockText:
-      'As a Technical SEO freelancer, I fix crawl traps, indexation errors, duplicate canonicals, JavaScript rendering blocks, slow Core Web Vitals (LCP, INP, CLS), broken redirects, XML sitemaps, robots.txt rules, and JSON-LD structured data so search engines and AI crawlers index your site fast and accurately.',
+      'As a Technical SEO freelancer, I fix crawl traps, indexation errors, duplicate canonicals, JavaScript rendering blocks, slow Core Web Vitals (LCP, INP, CLS), broken redirects, XML sitemaps, robots.txt rules, and JSON-LD structured data so the fast websites and AI-assisted content systems I build stay indexable.',
     introParagraphs: [
       'Every week I inspect business websites that look polished on a laptop screen yet silently fail in Google Search Console. Common culprits include client-side JavaScript SPAs returning blank HTML to crawlers, unindexed staging pages, bloated WordPress page builders loading 4MB of unused scripts, missing canonical tags, or broken redirect chains.',
       'Even my own brand’s previous website suffered from this exact problem: a single-page JavaScript app with an empty root container meant Google and AI crawlers saw almost nothing beyond the homepage shell. Rebuilding cleanly with static HTML, proper trailing-slash URLs, and clean schema unlocks full crawlability.',

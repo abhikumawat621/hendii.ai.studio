@@ -44,6 +44,17 @@ export interface ServiceData {
   rajasthanHeading: string;
   rajasthanParagraphs: string[];
   timelineNote: string;
+  workflowTable?: {
+    caption: string;
+    headers: string[];
+    rows: string[][];
+  };
+  packageTable?: {
+    heading: string;
+    intro: string;
+    headers: string[];
+    rows: string[][];
+  };
   faqs: FAQItem[];
   relatedServices: string[];
   relatedBlogs: string[];

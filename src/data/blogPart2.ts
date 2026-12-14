@@ -7,7 +7,7 @@ export const BLOG_PART_2: BlogPostData[] = [
     category: 'Website & SEO',
     readTime: '8 min read',
     publishedDate: '2026-11-19',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-19',
     metaTitle: 'SEO-Friendly Website Design Checklist (2026) | Hendii',
     metaDescription:
       'Launch a website that actually ranks and converts. Explore my complete 2026 SEO-friendly web design checklist covering static HTML, speed, UX, and schema.',
@@ -138,7 +138,7 @@ export const BLOG_PART_2: BlogPostData[] = [
     category: 'Technical SEO',
     readTime: '9 min read',
     publishedDate: '2026-11-21',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-21',
     metaTitle: 'Technical SEO & Core Web Vitals Guide (2026) | Hendii',
     metaDescription:
       'Practical guide to fixing Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS) for faster Google Search rankings.',
@@ -270,7 +270,7 @@ export const BLOG_PART_2: BlogPostData[] = [
     category: 'AI & Automation',
     readTime: '8 min read',
     publishedDate: '2026-11-23',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-12-03',
     metaTitle: 'WhatsApp Automation Guide for Indian SMEs (2026) | Hendii',
     metaDescription:
       'Set up safe, ban-free WhatsApp automation for leads, bookings, and cart recovery in India using official API rules, DPDP consent, and practical workflows.',
@@ -393,7 +393,7 @@ export const BLOG_PART_2: BlogPostData[] = [
     category: 'GEO & AEO',
     readTime: '9 min read',
     publishedDate: '2026-11-25',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-25',
     metaTitle: 'GEO & AEO Guide: Rank in ChatGPT & AI Overviews | Hendii',
     metaDescription:
       'Learn Generative Engine Optimization (GEO) & Answer Engine Optimization (AEO). Structure entities, answer blocks, schema & llms.txt to get cited by AI.',

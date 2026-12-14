@@ -199,6 +199,55 @@ const whatsappServiceUrl = buildWhatsAppLink(
           </tbody>
         </table>
 
+        {service.workflowTable && (
+          <>
+            <h2>{service.workflowTable.caption}</h2>
+            <table>
+              <thead>
+                <tr>
+                  {service.workflowTable.headers.map((header) => (
+                    <th>{header}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {service.workflowTable.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+
+        {service.packageTable && (
+          <>
+            <h2>{service.packageTable.heading}</h2>
+            <p>{service.packageTable.intro}</p>
+            <table>
+              <thead>
+                <tr>
+                  {service.packageTable.headers.map((header) => (
+                    <th>{header}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {service.packageTable.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+
         <h2>{service.hinglishHeading}</h2>
         {service.hinglishParagraphs.map((p) => (
           <p>{p}</p>

@@ -7,7 +7,7 @@ export const BLOG_PART_3: BlogPostData[] = [
     category: 'Ecommerce SEO',
     readTime: '9 min read',
     publishedDate: '2026-11-26',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-12-09',
     metaTitle: 'Ecommerce SEO for Jewellery & Handicrafts India | Hendii',
     metaDescription:
       'Step-by-step Ecommerce SEO guide for Jaipur jewellery & Jodhpur handicraft brands. Optimize collections, Product schema & international buyer keywords.',
@@ -129,7 +129,7 @@ export const BLOG_PART_3: BlogPostData[] = [
     category: 'Paid Ads',
     readTime: '8 min read',
     publishedDate: '2026-11-27',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-27',
     metaTitle: 'Google Ads vs Meta Ads for Leads in India (2026) | Hendii',
     metaDescription:
       'Should you run Google Search Ads or Facebook/Instagram Meta Ads first? Honest ROI comparison, lead quality & budget split guide for Indian businesses.',
@@ -248,7 +248,7 @@ export const BLOG_PART_3: BlogPostData[] = [
     category: 'AI & Automation',
     readTime: '7 min read',
     publishedDate: '2026-11-28',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-12-03',
     metaTitle: '5 Practical AI Marketing Workflows for SMEs (2026) | Hendii',
     metaDescription:
       'Skip the AI hype. Explore 5 practical, low-cost AI marketing workflows for instant lead replies, ad creative hooks, local SEO briefs, and WhatsApp follow-ups.',
@@ -360,7 +360,7 @@ export const BLOG_PART_3: BlogPostData[] = [
     category: 'Local Growth',
     readTime: '8 min read',
     publishedDate: '2026-11-29',
-    updatedDate: '2026-11-30',
+    updatedDate: '2026-11-29',
     metaTitle: '9 Marketing Mistakes Rajasthan Businesses Make | Hendii',
     metaDescription:
       'Avoid the 9 costly marketing mistakes I see across Jaipur, Jodhpur, Kota, and Rajasthan businesses—from Boost Post waste to unindexed SPA JavaScript sites.',

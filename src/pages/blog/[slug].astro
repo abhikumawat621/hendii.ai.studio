@@ -62,7 +62,14 @@ const blogSchema = getBlogPostingSchema({
           <span class="px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6]">{post.category}</span>
           <span class="text-slate-600">{post.readTime}</span>
           <span aria-hidden="true" class="text-slate-400">•</span>
-          <span class="text-slate-600">Last updated: <time datetime={post.updatedDate}>{post.updatedDate}</time></span>
+          <span class="text-slate-600">
+            Published: <time datetime={post.publishedDate}>{post.publishedDate}</time>
+            {post.updatedDate !== post.publishedDate && (
+              <>
+                {' '}· Updated: <time datetime={post.updatedDate}>{post.updatedDate}</time>
+              </>
+            )}
+          </span>
         </div>
 
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">

@@ -1,8 +1,8 @@
 export const SITE = {
   brand: 'Hendii',
-  tagline: 'Digital Marketing & SEO Specialist in Rajasthan',
+  tagline: 'AI Automation, Web Development & Social Media Specialist in Jaipur',
   description:
-    'Hendii is an independent digital marketing and SEO freelancer based in Jaipur, Rajasthan, helping businesses across Rajasthan and India grow with SEO, websites, Meta Ads, Google Ads, and AI marketing automation.',
+    'Hendii is an independent freelancer in Jaipur offering AI automation, fast SEO-ready website development, and social media management for Indian businesses—supported by SEO and Meta/Google Ads.',
   url: 'https://hendii.com',
   email: 'abhikumawat621@gmail.com',
   phone: '+91 9782546371',
@@ -78,31 +78,31 @@ export function buildWhatsAppLink(customText: string): string {
 
 export const NAV_SERVICES_GROUPS = [
   {
-    heading: 'Search & Organic Growth',
+    heading: 'AI Automation & Web Builds',
+    items: [
+      { title: 'AI Marketing Automation', href: '/services/ai-marketing-automation/', desc: 'n8n workflows, lead routing & WhatsApp AI' },
+      { title: 'Website Development', href: '/services/website-development/', desc: 'Fast, SEO-first WordPress & static sites' },
+      { title: 'Email & WhatsApp Marketing', href: '/services/email-and-whatsapp-marketing/', desc: 'Automated follow-ups & retention flows' },
+      { title: 'AI Video & Reels', href: '/services/ai-video-and-reel-production/', desc: 'Short-form video scripts & AI reels' },
+    ],
+  },
+  {
+    heading: 'Social Media & Paid Ads',
+    items: [
+      { title: 'Social Media Management', href: '/services/social-media-management/', desc: 'Consistent content, calendars & growth' },
+      { title: 'Meta Ads Management', href: '/services/meta-ads-management/', desc: 'Facebook & Instagram lead & sales campaigns' },
+      { title: 'Google Ads (PPC)', href: '/services/google-ads-ppc/', desc: 'High-intent Search & Performance Max ads' },
+      { title: 'Branding & Creatives', href: '/services/branding-and-creatives/', desc: 'Scroll-stopping ad visuals & brand kits' },
+      { title: 'Content Marketing', href: '/services/content-marketing/', desc: 'Rank-ready English & Hinglish copy' },
+    ],
+  },
+  {
+    heading: 'SEO Support Services',
     items: [
       { title: 'SEO Services', href: '/services/seo-services/', desc: 'Full-stack rankings & organic traffic' },
       { title: 'Local SEO & Maps', href: '/services/local-seo/', desc: 'Google Business Profile & Top-3 map pack' },
       { title: 'Technical SEO', href: '/services/technical-seo/', desc: 'Core Web Vitals, schema & crawl health' },
       { title: 'Ecommerce SEO', href: '/services/ecommerce-seo/', desc: 'Shopify & WooCommerce product rankings' },
-    ],
-  },
-  {
-    heading: 'Paid Ads & Social Media',
-    items: [
-      { title: 'Meta Ads Management', href: '/services/meta-ads-management/', desc: 'Facebook & Instagram lead & sales campaigns' },
-      { title: 'Google Ads (PPC)', href: '/services/google-ads-ppc/', desc: 'High-intent Search & Performance Max ads' },
-      { title: 'Social Media Management', href: '/services/social-media-management/', desc: 'Consistent content, calendars & growth' },
-      { title: 'Branding & Creatives', href: '/services/branding-and-creatives/', desc: 'Scroll-stopping ad visuals & brand kits' },
-    ],
-  },
-  {
-    heading: 'Web, Content & AI Automation',
-    items: [
-      { title: 'Website Development', href: '/services/website-development/', desc: 'Fast, SEO-first WordPress & static sites' },
-      { title: 'AI Marketing Automation', href: '/services/ai-marketing-automation/', desc: 'Smart workflows, lead routing & n8n' },
-      { title: 'Email & WhatsApp Marketing', href: '/services/email-and-whatsapp-marketing/', desc: 'Automated follow-ups & retention flows' },
-      { title: 'Content Marketing', href: '/services/content-marketing/', desc: 'Rank-ready English & Hinglish copy' },
-      { title: 'AI Video & Reels', href: '/services/ai-video-and-reel-production/', desc: 'Short-form video scripts & AI reels' },
     ],
   },
 ];

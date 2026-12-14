@@ -6,91 +6,140 @@ import FAQAccordion from '@/components/FAQAccordion.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import { SITE } from '@/data/site';
 import { ALL_SERVICES } from '@/data/services';
-import { ALL_LOCATIONS } from '@/data/locations';
 import { ALL_INDUSTRIES } from '@/data/industries';
 import { ALL_BLOG_POSTS } from '@/data/blog';
-import { getFAQSchema } from '@/utils/schema';
+import { getBreadcrumbSchema, getFAQSchema, getServiceSchema } from '@/utils/schema';
 
 const homeFaqs = [
   {
-    question: 'Why should I hire Hendii instead of a digital marketing agency in Jaipur?',
-    questionHindi: 'जयपुर में डिजिटल मार्केटिंग एजेंसी के बजाय Hendii (फ्रीलांसर) क्यों चुनें?',
+    question: 'What does Hendii do?',
     answer:
-      'When you hire me, you work directly 1-on-1 with the exact specialist auditing your website, optimizing your SEO, and managing your Google & Meta Ads. You skip agency overhead, junior account-manager handoffs, and slow ticket queues—getting faster execution, transparent pricing, and direct WhatsApp accountability.',
+      'I work 1-on-1 as an independent freelance specialist helping Indian businesses with AI automation (n8n workflows, WhatsApp lead follow-up, CRM sync), fast SEO-ready website development, and social media management—supported by SEO, Local Maps, and Meta or Google Ads.',
   },
   {
-    question: 'What digital marketing and web services do you handle personally?',
+    question: 'How much does AI automation cost in India?',
     answer:
-      'I personally handle SEO (On-Page, Local SEO & Google Maps, Technical SEO, Ecommerce SEO), Meta Ads (Facebook & Instagram), Google Ads (PPC), Social Media Management, SEO-friendly Website Development (WordPress & Astro), Content Marketing, AI Marketing Automation, Email & WhatsApp Marketing, AI Video/Reels, and Branding/Creatives.',
+      'Pricing depends on how many tools, WhatsApp templates, and fallback rules your workflow needs. A focused lead-capture and WhatsApp follow-up flow is the simplest starting point, and I share a clear custom INR scope quote after a free 15-minute discovery call—with tool API costs paid directly at actuals.',
   },
   {
-    question: 'Do you work only in Jaipur, or across Rajasthan and India?',
+    question: 'How long does a website take to build?',
     answer:
-      'I am based in Jaipur, Rajasthan, and serve businesses across Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, and remotely across all of India via WhatsApp, phone, and Google Meet.',
+      'A focused 5-page starter business website typically launches in 5 to 7 working days once your core business details and visuals are shared. Pro SEO-structured sites launch in 7 to 10 working days, and custom WooCommerce or migration builds take 10 to 18 working days.',
   },
   {
-    question: 'How long does it take to build a new SEO-friendly website?',
+    question: 'What is included in social media management?',
     answer:
-      'A focused 5-to-8 page business website typically launches in 5 to 10 working days once your business details and visuals are ready. Larger ecommerce or multi-page custom builds take 10 to 18 working days.',
+      'My monthly social media management covers content calendars, branded static and carousel posts, English and Hinglish captions, 20–45 second Reel scripts and edits of your clips, profile and Google Business Profile updates, and monthly enquiry tracking across Instagram, Facebook, and LinkedIn.',
   },
   {
-    question: 'How soon do SEO and Meta/Google Ads start bringing inquiries?',
+    question: 'Do you work outside Jaipur?',
     answer:
-      'Google Ads and Meta Ads typically go live within 48 hours of onboarding and begin generating clicks/inquiries right away. Local SEO and organic Google rankings usually build initial movement within 3–6 weeks and compound over 3–6 months.',
+      'Yes. While Jaipur, Rajasthan is my base, I work remotely with founders, clinics, manufacturers, and service businesses across Jodhpur, Udaipur, Kota, Ajmer, Bhilwara, Sikar, and all of India via WhatsApp, phone, and Google Meet.',
   },
   {
-    question: 'How do I start working with you?',
+    question: 'How do we start?',
     answer:
-      'Message me directly on WhatsApp (+91 9782546371), request a Free SEO Audit, or book a free 15-minute discovery call on the Contact page. I will inspect your online presence first and recommend only what genuinely fits your goals.',
+      'Book a free 15-minute call on my Contact page or message me directly on WhatsApp (+91 9782546371). I review your current website, workflows, and social profiles manually before recommending a practical first step.',
   },
 ];
 
+const homeCoreServiceSchemas = [
+  getServiceSchema({
+    name: 'AI Marketing Automation',
+    serviceType: 'AI Marketing Automation',
+    description:
+      'WhatsApp lead follow-up, CRM sync, and daily marketing workflows built personally with n8n and AI for Indian businesses.',
+    url: '/services/ai-marketing-automation/',
+    areaServed: ['Jaipur', 'India'],
+  }),
+  getServiceSchema({
+    name: 'Website Development',
+    serviceType: 'Website Development',
+    description:
+      'Fast, mobile-first, SEO-ready WordPress, WooCommerce, and static websites engineered for Core Web Vitals and real leads.',
+    url: '/services/website-development/',
+    areaServed: ['Jaipur', 'India'],
+  }),
+  getServiceSchema({
+    name: 'Social Media Management',
+    serviceType: 'Social Media Management',
+    description:
+      'Instagram, Facebook, and LinkedIn content planning, carousels, Reel scripts, consistent posting, and monthly reporting.',
+    url: '/services/social-media-management/',
+    areaServed: ['Jaipur', 'India'],
+  }),
+];
+
+const heroServiceCards = [
+  {
+    title: 'AI Automation',
+    outcome: 'Save 10+ hours a week',
+    detail: 'WhatsApp follow-up, CRM sync & n8n workflows',
+    href: '/services/ai-marketing-automation/',
+  },
+  {
+    title: 'Web Development',
+    outcome: 'Launch in 5–10 days',
+    detail: 'Fast, mobile-first, SEO-ready websites',
+    href: '/services/website-development/',
+  },
+  {
+    title: 'Social Media Management',
+    outcome: 'Consistent posts, real enquiries',
+    detail: 'Instagram, Facebook & LinkedIn handled 1-on-1',
+    href: '/services/social-media-management/',
+  },
+];
+
+const heroTitleWords = ['AI', 'Automation,', 'Websites', '&', 'Social', 'Media', 'for', 'Indian', 'Businesses'];
 const toolsMarquee = [
+  'n8n & Make Automation',
+  'WhatsApp Business API',
+  'Astro Static Sites',
+  'WordPress & WooCommerce',
+  'Meta Ads Manager',
+  'Meta Conversions API',
   'Google Search Console',
   'Google Analytics 4',
   'Google Tag Manager',
-  'Meta Ads Manager',
-  'Meta Conversions API',
   'Google Ads',
-  'WordPress & WooCommerce',
   'Shopify',
-  'Astro Static Sites',
-  'Screaming Frog',
   'Ahrefs & SEMrush',
-  'n8n & Make Automation',
-  'WhatsApp Business API',
+  'Screaming Frog',
   'Figma & Canva',
 ];
-
-const heroTitleWords = ['AI-Powered', 'SEO', '&', 'Automation', 'Expert', 'for', 'Indian', 'SMBs'];
 ---
 
 <BaseLayout
-  title="Hendii | AI-Powered SEO & Automation for Indian SMBs"
-  description="Hire Hendii, an independent digital marketing and SEO freelancer in Jaipur, Rajasthan. 1-on-1 SEO, websites, Meta and Google Ads, plus AI workflows in India."
+  title="AI Automation, Websites & Social Media | Hendii Jaipur"
+  description="Hire Hendii for AI automation, fast SEO-ready websites and social media management. Freelance specialist in Jaipur, working 1-on-1 with Indian businesses."
   ogImage="/images/og/home.png"
   isHome={true}
-  schemas={[getFAQSchema(homeFaqs)]}
+  schemas={[
+    getBreadcrumbSchema([{ name: 'Home', url: '/' }]),
+    ...homeCoreServiceSchemas,
+    getFAQSchema(homeFaqs),
+  ]}
 >
   <!-- 1. HERO SECTION -->
-  <section class="hendii-soft-mesh border-b border-slate-200/80 pt-10 pb-16 sm:pt-14 sm:pb-22 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="hendii-soft-mesh border-b border-slate-200/80 pt-10 pb-14 sm:pt-14 sm:pb-18 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Left Copy -->
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#DDD6FE] shadow-sm text-xs font-bold text-[#5B21B6]">
             <span class="w-2 h-2 rounded-full bg-[#6D28D9]" aria-hidden="true"></span>
-            <span>Rank Higher. Convert Faster. Automate Growth.</span>
+            <span>AI Workflows • Fast Websites • Social Growth</span>
           </div>
 
           <div class="space-y-3">
             <p class="text-[#6D28D9] text-lg sm:text-xl font-bold">
-              Hi, I’m Hendii — Your 1-on-1 Partner in Jaipur, Rajasthan
+              Hi, I’m Hendii — Your 1-on-1 Specialist in Jaipur, Rajasthan
             </p>
             <h1
               data-split-reveal
-              aria-label="AI-Powered SEO & Automation Expert for Indian SMBs"
-              class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.08] tracking-tight"
+              aria-label="AI Automation, Websites & Social Media for Indian Businesses"
+              class="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold text-slate-900 leading-[1.08] tracking-tight"
             >
               {heroTitleWords.map((word, idx) => (
                 <>
@@ -100,37 +149,17 @@ const heroTitleWords = ['AI-Powered', 'SEO', '&', 'Automation', 'Expert', 'for',
               ))}
             </h1>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              I personally help businesses in Jaipur, across Rajasthan, and throughout India rank higher on Google &amp; AI search, launch fast SEO-friendly websites, run ROI-focused Meta &amp; Google Ads, and automate WhatsApp lead follow-ups—with zero agency middlemen.
+              I build AI workflows, fast websites and social systems that bring leads — based in Jaipur, working across India.
             </p>
           </div>
 
-          <!-- Key Solo Freelancer Proofs -->
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-medium text-slate-800">
-            <li class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
-              <span>I personally handle your project</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
-              <span>Direct WhatsApp &amp; phone access</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
-              <span>SEO + GEO/AEO + Fast Web</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
-              <span>Transparent scope, zero lock-ins</span>
-            </li>
-          </ul>
-
-          <!-- Primary Hero CTAs -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <!-- Primary Hero CTAs (Book a Call first, WhatsApp second, Audit third) -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
             <a
-              href="/free-seo-audit/"
+              href="/contact/"
               class="magnetic-btn px-7 py-4 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white font-bold text-sm shadow-xl shadow-violet-600/25 transition inline-flex items-center gap-2"
             >
-              <span>Get Your Free SEO Audit from Me</span>
+              <span>Book a free 15-min call</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -143,11 +172,23 @@ const heroTitleWords = ['AI-Powered', 'SEO', '&', 'Automation', 'Expert', 'for',
               class="px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#15803D] text-slate-900 font-bold text-sm transition inline-flex items-center gap-2"
             >
               <span class="w-2.5 h-2.5 rounded-full bg-[#15803D]" aria-hidden="true"></span>
-              <span>WhatsApp Me ({SITE.phone})</span>
+              <span>WhatsApp me ({SITE.phone})</span>
+            </a>
+
+            <a
+              href="/free-seo-audit/"
+              class="text-sm font-bold text-[#6D28D9] hover:underline px-2 py-2"
+            >
+              Get a free audit →
             </a>
           </div>
+
+          <!-- Honest Trust Strip -->
+          <p class="text-xs sm:text-sm font-semibold text-slate-700 pt-1">
+            1-on-1 with me · No agency layers · Jaipur-based, working across India
+          </p>
           <p class="text-xs text-slate-500">
-            Serving Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar &amp; pan-India • {SITE.hours}
+            Supported by SEO, Local Maps, Google Ads &amp; Meta Ads · {SITE.hours}
           </p>
         </div>
 
@@ -155,6 +196,26 @@ const heroTitleWords = ['AI-Powered', 'SEO', '&', 'Automation', 'Expert', 'for',
         <div class="lg:col-span-6">
           <Hero3D />
         </div>
+      </div>
+
+      <!-- 3 Main Pillar Service Cards right inside Hero -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2" data-reveal-group>
+        {heroServiceCards.map((card, idx) => (
+          <a
+            href={card.href}
+            data-reveal-item
+            class="card-3d-surface tilt-card rounded-2xl bg-white/95 border border-[#DDD6FE] p-5 flex flex-col justify-between gap-2.5 hover:border-[#6D28D9] transition group shadow-sm"
+          >
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-bold text-[#6D28D9]">
+                <span>0{idx + 1} · {card.title}</span>
+                <span aria-hidden="true" class="group-hover:translate-x-0.5 transition">→</span>
+              </div>
+              <p class="text-base font-extrabold text-slate-900">{card.outcome}</p>
+              <p class="text-xs text-slate-600">{card.detail}</p>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -425,41 +486,85 @@ const heroTitleWords = ['AI-Powered', 'SEO', '&', 'Automation', 'Expert', 'for',
     </div>
   </section>
 
-  <!-- 6. RAJASTHAN CITIES + INDUSTRIES -->
+  <!-- 6. PRICING SNAPSHOT + JAIPUR & INDUSTRIES -->
   <section class="py-16 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-      <!-- Locations -->
+      <!-- Pricing Snapshot (3 Core Pillars) -->
       <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2">
             <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
-              Rajasthan &amp; Pan-India Coverage
+              Transparent Solo Packages
             </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Dedicated Digital Marketing Strategies Across 9 Rajasthan Cities
+              How You Can Work With Me Directly
             </h2>
           </div>
-          <a href="/locations/" class="text-sm font-bold text-[#6D28D9] hover:underline">
-            Explore All Locations →
+          <a href="/pricing/" class="text-sm font-bold text-[#6D28D9] hover:underline">
+            Explore Full Packages &amp; Scope →
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-reveal-group>
-          {ALL_LOCATIONS.map((loc) => (
-            <a
-              href={`/locations/${loc.slug}/`}
-              data-reveal-item
-              class="card-3d-surface rounded-2xl p-5 flex flex-col justify-between gap-2 hover:border-[#6D28D9] transition group"
-            >
-              <div>
-                <div class="flex items-center justify-between">
-                  <h3 class="text-base font-bold text-slate-900 group-hover:text-[#6D28D9]">{loc.city}</h3>
-                  <span class="text-xs text-[#6D28D9] font-semibold">Explore →</span>
-                </div>
-                <p class="text-xs text-slate-600 mt-1">{loc.nickname}</p>
-              </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal-group>
+          <div data-reveal-item class="card-3d-surface rounded-2xl p-6 space-y-3 bg-white">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-bold">Core Focus 01</span>
+            <h3 class="text-lg font-bold text-slate-900">AI Automation Workflows</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              WhatsApp lead response, Google Sheet or CRM logging, and scheduled n8n follow-ups built in your own accounts—delivering in 3–14 days.
+            </p>
+            <a href="/services/ai-marketing-automation/" class="text-xs font-bold text-[#6D28D9] hover:underline inline-block">
+              View automation scope →
             </a>
-          ))}
+          </div>
+          <div data-reveal-item class="card-3d-surface rounded-2xl p-6 space-y-3 bg-white">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-bold">Core Focus 02</span>
+            <h3 class="text-lg font-bold text-slate-900">Fast SEO-Ready Websites</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Static HTML (Astro) or clean WordPress &amp; WooCommerce sites engineered for Core Web Vitals, schema markup, and 1-tap WhatsApp leads in 5–10 days.
+            </p>
+            <a href="/services/website-development/" class="text-xs font-bold text-[#6D28D9] hover:underline inline-block">
+              View website packages →
+            </a>
+          </div>
+          <div data-reveal-item class="card-3d-surface rounded-2xl p-6 space-y-3 bg-white">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-bold">Core Focus 03</span>
+            <h3 class="text-lg font-bold text-slate-900">Social Media Management</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Monthly Instagram, Facebook, and LinkedIn calendars, graphics, Reel scripts, and consistent enquiry-focused posting—with optional SEO &amp; Ads add-ons.
+            </p>
+            <a href="/services/social-media-management/" class="text-xs font-bold text-[#6D28D9] hover:underline inline-block">
+              View monthly scope →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jaipur Base + Link to All Cities (removed 9-city directory grid from Home) -->
+      <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs font-bold uppercase tracking-wider">
+            Jaipur Base · Pan-India Delivery
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Based in Jaipur, Working Across Rajasthan &amp; India
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            I work directly from Jaipur with local businesses, clinics, jewellers, handicraft exporters, and educators—while serving remote clients across Jodhpur, Udaipur, Kota, Ajmer, and major Indian cities via WhatsApp and Google Meet.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href="/locations/jaipur/"
+            class="px-5 py-3 rounded-xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-sm font-bold transition"
+          >
+            Jaipur Services →
+          </a>
+          <a
+            href="/locations/"
+            class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-sm font-bold transition"
+          >
+            Explore All Cities →
+          </a>
         </div>
       </div>
 
