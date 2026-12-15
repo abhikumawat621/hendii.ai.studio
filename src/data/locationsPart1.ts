@@ -216,9 +216,9 @@ export const LOCATIONS_PART_1: LocationData[] = [
     slug: 'udaipur',
     city: 'Udaipur',
     nickname: 'City of Lakes — Hospitality, Destination Weddings & Marble/Artisan Trade',
-    metaTitle: 'AI Automation, Web & Social Media in Udaipur | Hendii',
+    metaTitle: 'Digital Marketing & Local SEO Services in Udaipur | Hendii',
     metaDescription:
-      'Hire Hendii 1-on-1 in Udaipur for AI workflow automation, fast SEO-ready websites, social media management, and Local SEO for hotels, weddings & SMEs.',
+      'Looking for digital marketing services & local SEO in Udaipur? Work 1-on-1 with Hendii for SEO, websites, Meta Ads & AI automation—no agency overhead.',
     primaryKeyword: 'social media marketing service in udaipur',
     secondaryKeywords: [
       'Udaipur hotel & resort SEO',
@@ -226,7 +226,7 @@ export const LOCATIONS_PART_1: LocationData[] = [
       'local SEO udaipur',
       'website developer Udaipur',
     ],
-    heroHeadline: 'AI Automation, Websites & Social Media for Udaipur Brands',
+    heroHeadline: 'Digital Marketing, Local SEO & AI Automation in Udaipur',
     heroSubheadline:
       'Udaipur attracts high-spending travellers, destination wedding planners, and marble/mineral buyers from across India and the world. I help Udaipur businesses capture direct bookings and high-value inquiries 1-on-1.',
     answerBlockQuestion: 'How do Udaipur businesses win more direct bookings and leads online?',
