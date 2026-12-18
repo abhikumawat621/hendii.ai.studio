@@ -23,7 +23,7 @@ export const SITE = {
   officialProfiles: [
     {
       platform: 'Instagram',
-      handle: '@hendii_com',
+      handle: '@freelancer.hendii',
       url: 'https://www.instagram.com/freelancer.hendii/',
       ariaLabel: 'Hendii on Instagram',
     },
@@ -35,7 +35,7 @@ export const SITE = {
     },
     {
       platform: 'X',
-      handle: '@hendii_com',
+      handle: '@freelancer.hendii',
       url: 'https://x.com/hendii_com',
       ariaLabel: 'Hendii on X',
     },
@@ -44,6 +44,7 @@ export const SITE = {
     'https://www.instagram.com/freelancer.hendii/',
     'https://www.linkedin.com/in/hendii-freelancer-a1a93443a/',
     'https://x.com/hendii_com',
+    'https://maps.app.goo.gl/6EB1YLCf4jcfJQgm7',
   ] as string[],
   areaServedCities: [
     'Jaipur',
