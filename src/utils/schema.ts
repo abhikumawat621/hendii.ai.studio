@@ -21,7 +21,7 @@ export function getPersonSchema() {
     description:
       'Hendii is an independent digital marketing, SEO, website development, Meta Ads, and AI marketing automation freelancer based in Jaipur, Rajasthan, India.',
     url: `${SITE.url}/`,
-    image: `${SITE.url}/images/brand/hendii-logo.png`,
+    image: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
     email: SITE.email,
     telephone: SITE.phone,
     homeLocation: {
@@ -47,8 +47,8 @@ export function getProfessionalServiceSchema() {
     name: SITE.brand,
     alternateName: ['hendii.com', 'Hendii Digital', 'Hendii Jaipur'],
     url: `${SITE.url}/`,
-    image: `${SITE.url}/images/brand/hendii-logo.png`,
-    logo: `${SITE.url}/images/brand/hendii-logo.png`,
+    image: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
+    logo: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
     description:
       'Freelance AI automation, web development, and social media management for Indian businesses, based in Jaipur and supported by SEO and paid ads.',
     telephone: SITE.phone,
@@ -132,8 +132,8 @@ export function getWebSiteSchema() {
     url: `${SITE.url}/`,
     name: SITE.brand,
     alternateName: ['hendii.com', 'Hendii Digital Marketing', 'Hendii Jaipur'],
-    image: `${SITE.url}/images/brand/hendii-logo.png`,
-    logo: `${SITE.url}/images/brand/hendii-logo.png`,
+    image: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
+    logo: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
     description: SITE.description,
     inLanguage: 'en-IN',
     publisher: { '@id': `${SITE.url}/#person` },
