@@ -24,7 +24,7 @@ export const SITE = {
     {
       platform: 'Instagram',
       handle: '@hendii_com',
-      url: 'https://www.instagram.com/hendii_com',
+      url: 'https://www.instagram.com/freelancer.hendii/',
       ariaLabel: 'Hendii on Instagram',
     },
     {
@@ -41,7 +41,7 @@ export const SITE = {
     },
   ] as const,
   sameAs: [
-    'https://www.instagram.com/hendii_com',
+    'https://www.instagram.com/freelancer.hendii/',
     'https://www.linkedin.com/in/hendii-freelancer-a1a93443a/',
     'https://x.com/hendii_com',
   ] as string[],
