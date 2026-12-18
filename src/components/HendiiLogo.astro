@@ -5,16 +5,17 @@ interface Props {
 }
 
 const { compact = false, class: className = '' } = Astro.props;
-const size = compact ? 48 : 64;
+const width = compact ? 72 : 96;
+const height = compact ? 48 : 64;
 ---
 
 <span class={`inline-flex items-center select-none ${className}`}>
   <img
     src="/images/brand/hendii-official-logo.jpg"
     alt="Hendii Digital Marketing"
-    width={size}
-    height={size}
-    class={`shrink-0 rounded-xl object-contain mix-blend-multiply ${compact ? 'h-12 w-12' : 'h-16 w-16'}`}
+    width={width}
+    height={height}
+    class={`shrink-0 rounded-xl object-contain mix-blend-multiply ${compact ? 'h-12 w-auto' : 'h-16 w-auto'}`}
     loading="eager"
     decoding="async"
   />
