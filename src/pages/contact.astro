@@ -5,7 +5,7 @@ import AnswerBlock from '@/components/AnswerBlock.astro';
 import FAQAccordion from '@/components/FAQAccordion.astro';
 import SocialIcons from '@/components/SocialIcons.astro';
 import { SITE } from '@/data/site';
-import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+import { getBreadcrumbSchema, getContactPageSchema, getFAQSchema } from '@/utils/schema';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -45,7 +45,7 @@ const contactFaqs = [
   title="Contact Hendii | Book a Free Strategy Call or WhatsApp Me"
   description="Talk directly with Hendii in Jaipur, Rajasthan. Call or WhatsApp +91 9782546371, email abhikumawat621@gmail.com, or book a free 15-minute strategy call."
   ogImage="/images/og/contact.png"
-  schemas={[getBreadcrumbSchema(breadcrumbs), getFAQSchema(contactFaqs)]}
+  schemas={[getContactPageSchema(), getBreadcrumbSchema(breadcrumbs), getFAQSchema(contactFaqs)]}
 >
   <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">

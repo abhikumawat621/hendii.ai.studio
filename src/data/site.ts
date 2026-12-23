@@ -18,8 +18,8 @@ export const SITE = {
   bingVerification: '45000E34F3DD9BB92E29E74993928399',
   lastUpdated: '2026-11-30',
   lastUpdatedHuman: 'November 30, 2026',
-  updatedContentDate: '2026-12-09',
-  updatedContentDateHuman: 'December 9, 2026',
+  updatedContentDate: '2026-12-23',
+  updatedContentDateHuman: 'December 23, 2026',
   officialProfiles: [
     {
       platform: 'Instagram',
@@ -42,8 +42,14 @@ export const SITE = {
   ] as const,
   sameAs: [
     'https://www.instagram.com/freelancer.hendii/',
+    'https://www.linkedin.com/company/hendii/',
+    'https://www.linkedin.com/in/abhi-kumawat-861191247/',
     'https://www.linkedin.com/in/hendii-freelancer-a1a93443a/',
     'https://x.com/hendii_com',
+    'https://github.com/abhikumawat621',
+    'https://dev.to/freelancer_hendii',
+    'https://hashnode.com/@freelancer-hendii',
+    'https://peerlist.io/freelancerhendi',
     'https://maps.app.goo.gl/ZGxKKB7PMGJn2puDA',
   ] as string[],
   areaServedCities: [

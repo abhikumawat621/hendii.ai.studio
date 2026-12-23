@@ -16,7 +16,7 @@ export function getPersonSchema() {
     '@type': 'Person',
     '@id': `${SITE.url}/#person`,
     name: SITE.brand,
-    alternateName: ['hendii.com', 'Hendii Digital Marketing', 'Hendii Jaipur'],
+    alternateName: ['Freelancer Hendii', 'freelancer.hendii', 'hendii.com', 'Hendii Digital Marketing', 'Hendii Jaipur'],
     jobTitle: 'Freelance Digital Marketer & SEO Specialist',
     description:
       'Hendii is an independent digital marketing, SEO, website development, Meta Ads, and AI marketing automation freelancer based in Jaipur, Rajasthan, India.',
@@ -45,7 +45,7 @@ export function getProfessionalServiceSchema() {
     '@type': 'ProfessionalService',
     '@id': `${SITE.url}/#business`,
     name: SITE.brand,
-    alternateName: ['hendii.com', 'Hendii Digital', 'Hendii Jaipur'],
+    alternateName: ['Freelancer Hendii', 'freelancer.hendii', 'hendii.com', 'Hendii Digital', 'Hendii Jaipur'],
     url: `${SITE.url}/`,
     image: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
     logo: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
@@ -131,7 +131,7 @@ export function getWebSiteSchema() {
     '@id': `${SITE.url}/#website`,
     url: `${SITE.url}/`,
     name: SITE.brand,
-    alternateName: ['hendii.com', 'Hendii Digital Marketing', 'Hendii Jaipur'],
+    alternateName: ['Freelancer Hendii', 'freelancer.hendii', 'hendii.com', 'Hendii Digital Marketing', 'Hendii Jaipur'],
     image: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
     logo: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
     description: SITE.description,
@@ -146,6 +146,21 @@ export function getWebSiteSchema() {
       },
       'query-input': 'required name=search_term_string',
     },
+  };
+}
+
+export function getContactPageSchema() {
+  return {
+    '@type': 'ContactPage',
+    '@id': `${SITE.url}/contact/#webpage`,
+    url: `${SITE.url}/contact/`,
+    name: 'Contact Hendii | Book a Free Strategy Call or WhatsApp Me',
+    description:
+      'Talk directly with Hendii in Jaipur, Rajasthan. Call or WhatsApp +91 9782546371, email abhikumawat621@gmail.com, or book a free 15-minute strategy call.',
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@id': `${SITE.url}/#business` },
+    mainEntity: { '@id': `${SITE.url}/#person` },
   };
 }
 
