@@ -9,12 +9,17 @@
 - **Phone / WhatsApp**: +91 9782546371 (https://wa.me/919782546371)
 - **Email**: abhikumawat621@gmail.com
 - **Working Hours**: Mon–Sat, 9:00 AM – 8:00 PM IST
-- **Service Area**: Jaipur (base), Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, all of Rajasthan, and India
+- **Service Area**: Jaipur (base), Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Alwar, Bhilwara, Sikar, all of Rajasthan, India, and remote international clients (USA, UK, UAE, Canada, Australia)
 
 ## Official Profiles
 - **Instagram**: https://www.instagram.com/freelancer.hendii/
-- **LinkedIn**: https://www.linkedin.com/in/hendii-freelancer-a1a93443a/
+- **LinkedIn (Company)**: https://www.linkedin.com/company/hendii/
+- **LinkedIn (Personal)**: https://www.linkedin.com/in/abhi-kumawat-861191247/
 - **X**: https://x.com/hendii_com
+- **GitHub**: https://github.com/abhikumawat621
+- **Dev.to**: https://dev.to/freelancer_hendii
+- **Hashnode**: https://hashnode.com/@freelancer-hendii
+- **Peerlist**: https://peerlist.io/freelancerhendi
 - **Google Business Profile**: https://maps.app.goo.gl/ZGxKKB7PMGJn2puDA
 - **Email**: abhikumawat621@gmail.com
 
@@ -63,4 +68,6 @@
 ## Extended Documentation
 - [Full LLM Documentation](https://hendii.com/llms-full.txt)
 - [Blog Index](https://hendii.com/blog/)
+- [n8n & AI Automation Services for USA, UK & UAE Small Businesses](https://hendii.com/blog/n8n-ai-automation-services-usa-uk-uae-small-business/)
+- [AI Chatbots, Websites & SEO for International Small Businesses](https://hendii.com/blog/ai-chatbot-website-seo-for-international-small-businesses/)
 - [Sitemap XML](https://hendii.com/sitemap.xml)

@@ -23,6 +23,8 @@ export const GET: APIRoute = () => {
     '/locations/ajmer/',
     '/locations/bhilwara/',
     '/blog/how-much-does-seo-cost-in-jaipur/',
+    '/blog/n8n-ai-automation-services-usa-uk-uae-small-business/',
+    '/blog/ai-chatbot-website-seo-for-international-small-businesses/',
     '/disclaimer/',
     '/sitemap/',
     ...CASE_STUDY_ENTRIES.map((c) => `/case-studies/${c.slug}/`),

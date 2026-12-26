@@ -73,6 +73,10 @@ export function getProfessionalServiceSchema() {
       })),
       { '@type': 'State', name: 'Rajasthan' },
       { '@type': 'Country', name: 'India' },
+      ...SITE.internationalMarkets.map((country) => ({
+        '@type': 'Country',
+        name: country,
+      })),
     ],
     openingHoursSpecification: [
       {

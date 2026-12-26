@@ -18,8 +18,8 @@ export const SITE = {
   bingVerification: '45000E34F3DD9BB92E29E74993928399',
   lastUpdated: '2026-11-30',
   lastUpdatedHuman: 'November 30, 2026',
-  updatedContentDate: '2026-12-23',
-  updatedContentDateHuman: 'December 23, 2026',
+  updatedContentDate: '2026-12-26',
+  updatedContentDateHuman: 'December 26, 2026',
   officialProfiles: [
     {
       platform: 'Instagram',
@@ -62,6 +62,13 @@ export const SITE = {
     'Alwar',
     'Bhilwara',
     'Sikar',
+  ],
+  internationalMarkets: [
+    'United States',
+    'United Kingdom',
+    'United Arab Emirates',
+    'Canada',
+    'Australia',
   ],
   knowsAbout: [
     'Search Engine Optimization (SEO)',
