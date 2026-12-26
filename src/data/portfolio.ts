@@ -280,6 +280,26 @@ export const ALL_PORTFOLIO_ENTRIES: PortfolioEntry[] = [
     ],
     updatedDate: '2026-12-03',
   },
+  {
+    id: 'smart-cafe-automation',
+    entryType: 'automation',
+    label: 'Live hospitality & cafe demo',
+    title: 'Smart Cafe & Restaurant Automation System (QR + WhatsApp)',
+    category: 'Live automation demo • QR Ordering • Kitchen Display • WhatsApp',
+    problemSolved:
+      'Eliminates slow table-order handoffs, manual billing delays, and missed customer follow-ups for cafes and restaurants.',
+    summary:
+      'Interactive QR table ordering, live kitchen order tracking, digital menu management, and automated WhatsApp order receipts built for cafes and hospitality brands (live demo: https://brew-and-bite-dd24tz.freebuff.site/).',
+    steps: [
+      'Guest scans the table QR code to browse the mobile menu and place an order in seconds—no app download needed.',
+      'Order appears instantly on the live kitchen dashboard with real-time prep and ready status updates.',
+      'Automated WhatsApp receipt and order confirmation keep the guest informed and capture feedback/repeat visits.',
+    ],
+    stack: ['QR Ordering', 'Live Kitchen Dashboard', 'WhatsApp Receipts', 'n8n Workflows'],
+    schedule: '24/7 real-time cafe & table ordering demo',
+    pendingFillTodos: [],
+    updatedDate: '2026-12-26',
+  },
 ];
 
 export const CASE_STUDY_ENTRIES: CaseStudyEntry[] = ALL_PORTFOLIO_ENTRIES.filter(
