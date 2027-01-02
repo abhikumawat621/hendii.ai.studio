@@ -36,6 +36,7 @@
 - [FAQs](https://hendii.com/faq/): 32 English and Hinglish/Hindi questions and answers on SEO, websites, ads, and pricing.
 - [Resources & AI Strategy Tool](https://hendii.com/resources/): Interactive client-side marketing workflow tool, checklists, and glossary.
 - [Free WhatsApp Link Generator](https://hendii.com/whatsapp-link-generator/): Free browser-side wa.me pre-filled link, HTML chat button, and bulk outreach link generator.
+- [Free QR Code Generator](https://hendii.com/qr-code-generator/): Permanent static QR codes (PNG + SVG) for websites, WhatsApp, cafe menus, and Wi-Fi with zero expiry.
 
 ## Live Automations Built by Me (https://hendii.com/portfolio/#live-automations)
 - [WhatsApp AI Agent](https://hendii.com/portfolio/#whatsapp-ai-agent): Built in n8n; engages on WhatsApp and sends daily free AI and automation tool tips (Gemini first with Claude fallback).
