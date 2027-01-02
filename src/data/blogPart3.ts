@@ -653,11 +653,6 @@ export const BLOG_PART_3: BlogPostData[] = [
         url: 'https://www150.statcan.gc.ca/n1/pub/36-28-0001/2026004/article/00002-eng.htm',
       },
       {
-        title: 'Business Adoption of Artificial Intelligence in Australia',
-        publisher: 'Australian Bureau of Statistics',
-        url: 'https://www.abs.gov.au/media-centre/media-releases/business-adoption-artificial-intelligence-accelerates-2024-25',
-      },
-      {
         title: 'AI Usage in EU Enterprises',
         publisher: 'Eurostat',
         url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2',

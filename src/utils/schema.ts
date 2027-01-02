@@ -137,7 +137,6 @@ export function getWebSiteSchema() {
     name: SITE.brand,
     alternateName: ['Freelancer Hendii', 'freelancer.hendii', 'hendii.com', 'Hendii Digital Marketing', 'Hendii Jaipur'],
     image: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
-    logo: `${SITE.url}/images/brand/hendii-official-logo.jpg`,
     description: SITE.description,
     inLanguage: 'en-IN',
     publisher: { '@id': `${SITE.url}/#person` },
