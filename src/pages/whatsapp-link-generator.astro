@@ -1,0 +1,316 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTABanner from '@/components/CTABanner.astro';
+import { SITE } from '@/data/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Resources', url: '/resources/' },
+  { name: 'WhatsApp Link Generator', url: '/whatsapp-link-generator/' },
+];
+
+const softwareSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${SITE.url}/whatsapp-link-generator/#tool`,
+  name: 'Free WhatsApp Link & Pre-Filled Message Generator',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web Browser',
+  url: `${SITE.url}/whatsapp-link-generator/`,
+  description:
+    'Create instant click-to-chat wa.me links with custom pre-filled messages, website HTML buttons, and bulk lead links 100% locally in your browser with zero login.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  creator: { '@id': `${SITE.url}/#person` },
+};
+
+const toolFaqs = [
+  {
+    question: 'How does a WhatsApp wa.me link with a pre-filled message work?',
+    answer:
+      'WhatsApp uses the official https://wa.me/<countrycode><number>?text=<url-encoded-message> format. When a visitor clicks the link on mobile or desktop, it opens your WhatsApp chat directly with your custom inquiry message already typed in their input box.',
+  },
+  {
+    question: 'Is this WhatsApp link generator free and safe for client phone numbers?',
+    answer:
+      'Yes—100% free and runs purely in JavaScript inside your browser. Phone numbers and messages you enter are never stored, logged, or sent to any third-party server.',
+  },
+  {
+    question: 'Do I include the + sign or leading zeros in the wa.me URL?',
+    answer:
+      'No. Official wa.me links require only digits: your country code (for example, 91 for India, 1 for USA/Canada, 44 for UK, 971 for UAE) followed immediately by the mobile number without spaces, dashes, or +.',
+  },
+  {
+    question: 'Can I also automate WhatsApp replies after someone clicks my link?',
+    answer:
+      'Yes! Once a visitor clicks your wa.me link and sends that first message, you can automate instant AI replies, table/appointment booking, and Google Sheets CRM capture using n8n and the official WhatsApp Business Cloud API. Book a call with me to set this up for your business.',
+  },
+];
+---
+
+<BaseLayout
+  title="Free WhatsApp Link Generator (wa.me + Pre-Filled Message) | Hendii"
+  description="Create instant clickable wa.me WhatsApp links with pre-filled messages, HTML website buttons, and bulk outreach links for free—no signup, no API key needed."
+  ogImage="/images/og/resources.png"
+  schemas={[softwareSchema, getBreadcrumbSchema(breadcrumbs), getFAQSchema(toolFaqs)]}
+>
+  <section class="hendii-soft-mesh pt-10 pb-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold uppercase tracking-wider">
+        100% Free Browser Tool • Zero Login • Zero Data Saved
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 max-w-4xl leading-tight">
+        Free WhatsApp Link Generator With Pre-Filled Message
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        Generate official click-to-chat <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono">wa.me</code> links, website chat buttons, and bulk lead links in seconds—for Instagram bios, Meta Ads, websites, and client outreach.
+      </p>
+      <p class="text-xs text-slate-500">Built by Abhi, Founder of Hendii • Runs 100% locally in your browser</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <AnswerBlock
+        label="Instant Generator"
+        question="How do I create a clickable WhatsApp link with a custom pre-filled message?"
+        answer="Select your country code, enter your mobile number without spaces or +, type the welcome message your customer should send, and copy the generated https://wa.me/... link or ready-to-paste HTML button below."
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Controls -->
+        <div class="lg:col-span-6 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-5">
+          <div class="space-y-1">
+            <h2 class="text-xl font-bold text-slate-900">1. Build Your Single WhatsApp Link</h2>
+            <p class="text-xs text-slate-600">Pick a quick template or write your own custom message.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preset="Hi! I visited your website and want details about your services." class="preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#6D28D9] text-xs font-semibold text-slate-700 cursor-pointer">
+              Website Inquiry
+            </button>
+            <button type="button" data-preset="Hello! I would like to book an appointment / table for today." class="preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#6D28D9] text-xs font-semibold text-slate-700 cursor-pointer">
+              Salon / Cafe Booking
+            </button>
+            <button type="button" data-preset="Hi! I saw your Instagram / Meta ad and want pricing & demo details." class="preset-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#6D28D9] text-xs font-semibold text-slate-700 cursor-pointer">
+              Meta Ads / Instagram Bio
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="wa-cc" class="block text-xs font-bold text-slate-700 mb-1">Country Code</label>
+              <select id="wa-cc" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm text-slate-900">
+                <option value="91" selected>India (+91)</option>
+                <option value="1">USA / Canada (+1)</option>
+                <option value="44">UK (+44)</option>
+                <option value="971">UAE (+971)</option>
+                <option value="61">Australia (+61)</option>
+                <option value="30">Greece (+30)</option>
+                <option value="65">Singapore (+65)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="wa-phone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Phone Number *</label>
+              <input
+                id="wa-phone"
+                type="tel"
+                value="9782546371"
+                placeholder="e.g., 9876543210"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="wa-msg" class="block text-xs font-bold text-slate-700 mb-1">Pre-Filled Welcome Message</label>
+            <textarea
+              id="wa-msg"
+              rows="4"
+              placeholder="Type the message customers will see ready to send..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none"
+            >Hi! I saw your website and would like to know more about your services.</textarea>
+          </div>
+        </div>
+
+        <!-- Right: Live Generated Output -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-4">
+            <h2 class="text-xl font-bold text-slate-900">2. Your Ready WhatsApp Link &amp; HTML Code</h2>
+
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Clickable wa.me URL</p>
+              <div class="rounded-2xl bg-slate-900 text-emerald-300 p-4 text-xs sm:text-sm font-mono break-all" id="wa-url-out"></div>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="button" id="copy-wa-url" class="px-5 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-xs font-bold cursor-pointer transition">
+                  Copy WhatsApp Link
+                </button>
+                <a id="test-wa-url" href="https://wa.me/919782546371" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition">
+                  Test Link on WhatsApp →
+                </a>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-slate-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Ready HTML Button Snippet (For Any Website)</p>
+              <pre class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs font-mono text-slate-800 overflow-x-auto whitespace-pre-wrap" id="wa-html-out"></pre>
+              <button type="button" id="copy-wa-html" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#6D28D9] text-xs font-bold text-slate-800 cursor-pointer transition">
+                Copy HTML Snippet
+              </button>
+            </div>
+          </div>
+
+          <!-- Bulk Outreach Generator -->
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-7 space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Bonus: Bulk Lead Click-to-Chat Generator</h3>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Paste up to 30 lines as <code class="px-1 bg-white rounded">Name, PhoneWithCountryCode</code> to generate instant 1-click outreach links. Use <code class="px-1 bg-white rounded">{'{name}'}</code> in your message above!
+              </p>
+            </div>
+            <textarea
+              id="wa-bulk-input"
+              rows="3"
+              placeholder="Athena Cafe, 919876543210&#10;Qalaa Bistro, 919811122233"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono text-slate-900"
+            ></textarea>
+            <button type="button" id="gen-bulk-btn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-[#6D28D9] text-white text-xs font-bold cursor-pointer transition">
+              Generate Clickable Outreach Links
+            </button>
+            <div id="wa-bulk-output" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-converting Bridge CTA -->
+      <div class="rounded-3xl border border-[#DDD6FE] bg-[#F5F3FF] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Next Step: Automate Your Replies</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Want AI to Answer Those WhatsApp Leads 24/7 Automatically?</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            I build custom <strong>n8n + WhatsApp Business API</strong> agents, CRM lead syncs, and <a href="/portfolio/#smart-cafe-automation" class="text-[#6D28D9] font-semibold underline">Smart Cafe QR Ordering + Receipt Systems</a> so no lead waits for a manual reply.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/services/ai-marketing-automation/" class="px-5 py-3 rounded-2xl bg-[#6D28D9] hover:bg-[#7C3AED] text-white text-sm font-bold transition">
+            Explore AI Automation
+          </a>
+          <a href="/contact/" class="px-5 py-3 rounded-2xl bg-white border border-slate-300 hover:border-[#6D28D9] text-slate-900 text-sm font-bold transition">
+            Book a Free Call
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+    <FAQAccordion faqs={toolFaqs} heading="WhatsApp Link Generator FAQs" />
+    <div class="max-w-7xl mx-auto">
+      <CTABanner />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const ccEl = document.getElementById('wa-cc') as HTMLSelectElement | null;
+  const phoneEl = document.getElementById('wa-phone') as HTMLInputElement | null;
+  const msgEl = document.getElementById('wa-msg') as HTMLTextAreaElement | null;
+  const urlOut = document.getElementById('wa-url-out');
+  const htmlOut = document.getElementById('wa-html-out');
+  const testLink = document.getElementById('test-wa-url') as HTMLAnchorElement | null;
+  const copyUrlBtn = document.getElementById('copy-wa-url');
+  const copyHtmlBtn = document.getElementById('copy-wa-html');
+  const bulkInput = document.getElementById('wa-bulk-input') as HTMLTextAreaElement | null;
+  const bulkBtn = document.getElementById('gen-bulk-btn');
+  const bulkOutput = document.getElementById('wa-bulk-output');
+
+  const cleanDigits = (v: string) => v.replace(/\D+/g, '').replace(/^0+/, '');
+
+  const buildUrl = (fullNumber: string, text: string) => {
+    const cleanNum = cleanDigits(fullNumber) || '919782546371';
+    const trimmed = text.trim();
+    return trimmed
+      ? `https://wa.me/${cleanNum}?text=${encodeURIComponent(trimmed)}`
+      : `https://wa.me/${cleanNum}`;
+  };
+
+  const renderSingle = () => {
+    const cc = ccEl?.value || '91';
+    const num = cleanDigits(phoneEl?.value || '9782546371');
+    const full = num.startsWith(cc) && num.length > 10 ? num : `${cc}${num}`;
+    const url = buildUrl(full, msgEl?.value || '');
+    if (urlOut) urlOut.textContent = url;
+    if (testLink) testLink.href = url;
+    if (htmlOut) {
+      htmlOut.textContent = `<a href="${url}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>`;
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (msgEl && btn.dataset.preset) {
+        msgEl.value = btn.dataset.preset;
+        renderSingle();
+      }
+    });
+  });
+
+  [ccEl, phoneEl, msgEl].forEach((el) => el?.addEventListener('input', renderSingle));
+
+  copyUrlBtn?.addEventListener('click', () => {
+    if (!urlOut?.textContent) return;
+    navigator.clipboard.writeText(urlOut.textContent);
+    copyUrlBtn.textContent = 'Copied Link!';
+    setTimeout(() => (copyUrlBtn.textContent = 'Copy WhatsApp Link'), 1800);
+  });
+
+  copyHtmlBtn?.addEventListener('click', () => {
+    if (!htmlOut?.textContent) return;
+    navigator.clipboard.writeText(htmlOut.textContent);
+    copyHtmlBtn.textContent = 'Copied HTML!';
+    setTimeout(() => (copyHtmlBtn.textContent = 'Copy HTML Snippet'), 1800);
+  });
+
+  bulkBtn?.addEventListener('click', () => {
+    if (!bulkInput || !bulkOutput) return;
+    const lines = bulkInput.value
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .slice(0, 30);
+    if (lines.length === 0) {
+      bulkOutput.innerHTML = '<p class="text-slate-500">Enter at least one line like: Cafe Name, 919876543210</p>';
+      return;
+    }
+    const baseMsg = msgEl?.value || 'Hi {name}, quick question!';
+    bulkOutput.replaceChildren();
+    lines.forEach((line) => {
+      const parts = line.split(',');
+      const name = (parts[0] || 'there').trim();
+      const rawPhone = (parts[1] || parts[0] || '').trim();
+      const url = buildUrl(rawPhone, baseMsg.replace(/\{name\}/gi, name));
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-3.5 py-2';
+      const label = document.createElement('span');
+      label.className = 'font-semibold text-slate-800 truncate';
+      label.textContent = `${name} (+${cleanDigits(rawPhone)})`;
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      anchor.className = 'text-[#15803D] font-bold hover:underline shrink-0';
+      anchor.textContent = 'Open WhatsApp →';
+      row.append(label, anchor);
+      bulkOutput.appendChild(row);
+    });
+  });
+
+  renderSingle();
+</script>
